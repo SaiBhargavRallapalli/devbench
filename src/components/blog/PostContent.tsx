@@ -162,6 +162,91 @@ function JwtExplained() {
       <p className={prose}>
         JWTs are stateless — the server doesn't store anything. Sessions are stateful — the server stores session data and gives the client an opaque ID. JWTs scale horizontally without a shared session store, but can't be individually revoked (you have to wait for <code className={code}>exp</code> or implement a token blocklist — which adds state back anyway). For most applications, server-side sessions with a fast store (Redis) are simpler and more secure.
       </p>
+      <h2 className={h2}>Debugging JWTs: the five failures that waste hours</h2>
+      <p className={prose}>
+        Most JWT production bugs fall into five buckets. Knowing which one you are looking at turns a multi-hour investigation into a two-minute check. The fastest first step is always the same: paste the token into our <Link href="/jwt-debugger" className="text-accent hover:underline">JWT Debugger</Link> to see the decoded header, payload and <code className={code}>exp</code> as a readable date, then work through the failures below in order.
+      </p>
+
+      <h2 className={h2}>1. Expired tokens</h2>
+      <p className={prose}>
+        The most common failure by far. The API returns <code className={code}>401 Unauthorized</code> with a body like <code className={code}>{"{"}"error":"token_expired"{"}"}</code> or <code className={code}>TokenExpiredError: jwt expired</code> (Node.js jsonwebtoken). The signature is fine; the token simply outlived its <code className={code}>exp</code> claim.
+      </p>
+      <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">
+{`// What jsonwebtoken throws
+TokenExpiredError: jwt expired
+  expiredAt: 2026-11-29T04:30:00.000Z`}
+      </pre>
+      <p className={prose}>
+        The fix is never "make tokens live longer" alone. Access tokens should be short-lived (5 to 60 minutes); pair them with a long-lived <strong>refresh token</strong> stored in an httpOnly cookie. When the access token expires, the client silently exchanges the refresh token for a new access token. If you see users logged out mid-session, your refresh flow is what is broken, not the expiry itself.
+      </p>
+
+      <h2 className={h2}>2. Clock skew</h2>
+      <p className={prose}>
+        A token that works against your US server but fails against your EU server, or that fails for exactly the first minute after issue, is almost always clock skew. <code className={code}>exp</code>, <code className={code}>iat</code> and <code className={code}>nbf</code> are Unix timestamps compared against the <em>verifying server's</em> clock. If the issuer's clock runs 90 seconds ahead of the verifier, a token with <code className={code}>nbf = now</code> is "not yet valid" for 90 seconds.
+      </p>
+      <p className={prose}>
+        Two fixes, use both: sync every server with NTP (<code className={code}>chrony</code> or <code className={code}>systemd-timesyncd</code>; container base images often skip this), and configure a leeway in your verifier. Most libraries accept one:
+      </p>
+      <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">
+{`// Node.js (jsonwebtoken)
+jwt.verify(token, secret, { clockTolerance: 30 }); // seconds
+
+// Python (PyJWT)
+jwt.decode(token, secret, algorithms=["HS256"], leeway=30)`}
+      </pre>
+      <p className={prose}>
+        A 30 to 60 second leeway absorbs normal skew. If you need more than that, your clocks are the real bug.
+      </p>
+
+      <h2 className={h2}>3. Algorithm confusion, in practice</h2>
+      <p className={prose}>
+        This attack deserves more than a bullet point because it keeps working. Your API verifies RS256 tokens with a public key. That key is public, so an attacker has it. They forge a token whose header says <code className={code}>{"{"}"alg":"HS256"{"}"}</code> and sign it with your public key as the HMAC secret. If your verification code passes the algorithm from the token header into the verifier, the library happily verifies the HMAC with your public key. Forgery accepted.
+      </p>
+      <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">
+{`// Vulnerable: algorithm taken from the attacker-controlled header
+jwt.verify(token, publicKey);
+
+// Safe: algorithm pinned server-side
+jwt.verify(token, publicKey, { algorithms: ["RS256"] });`}
+      </pre>
+      <p className={prose}>
+        Pin the algorithm list on the server. Never let the token header choose it. Also reject <code className={code}>none</code> explicitly; several libraries accepted it by default in the past.
+      </p>
+
+      <h2 className={h2}>4. Key rotation</h2>
+      <p className={prose}>
+        The symptom: every token issued before your last deploy suddenly fails with <code className={code}>invalid signature</code>. You rotated the signing key, and every live token died with the old one. For HS256 shared secrets, rotation requires overlap: deploy a verifier that accepts <em>both</em> the old and new secret, wait one full token lifetime, then retire the old one.
+      </p>
+      <p className={prose}>
+        For RS256 and ES256, the standard answer is JWKS: the auth server publishes its public keys at a <code className={code}>/.well-known/jwks.json</code> endpoint, and each token header carries a <code className={code}>kid</code> (key ID) naming the key that signed it. Verifiers fetch the JWKS, pick the key by <code className={code}>kid</code>, and cache it. Rotation becomes routine: add the new key to the JWKS, start signing with it, remove the old key after the longest token lifetime.
+      </p>
+      <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">
+{`// Header with a key ID: the verifier looks this up in the JWKS
+{
+  "alg": "RS256",
+  "typ": "JWT",
+  "kid": "2026-11-key-1"
+}`}
+      </pre>
+      <p className={prose}>
+        The classic JWKS bug is caching forever: your service fetched the keys at boot and never re-fetched, so rotation still breaks verification. Cache with a TTL (10 to 60 minutes) and re-fetch on an unknown <code className={code}>kid</code>.
+      </p>
+
+      <h2 className={h2}>5. A debugging checklist</h2>
+      <p className={prose}>
+        When a JWT fails, in order:
+      </p>
+      <ul className={ul}>
+        <li><strong>Decode it.</strong> Read <code className={code}>exp</code>, <code className={code}>iat</code>, <code className={code}>nbf</code> as dates. Expired? That is the answer.</li>
+        <li><strong>Check the algorithm.</strong> Does the header <code className={code}>alg</code> match what your server expects? A mismatch means the token came from a different issuer or a downgrade attempt.</li>
+        <li><strong>Check issuer and audience.</strong> <code className={code}>iss</code> and <code className={code}>aud</code> must match your configuration exactly. A trailing slash difference is a common cause of "token works in staging, fails in prod".</li>
+        <li><strong>Compare clocks.</strong> If <code className={code}>nbf</code> or <code className={code}>iat</code> looks like the future, suspect skew before anything else.</li>
+        <li><strong>Verify the key.</strong> After a rotation or deploy, confirm the verifier is using the key you think it is, and that <code className={code}>kid</code> lookup works.</li>
+      </ul>
+      <p className={prose}>
+        Related reading: <Link href="/blog/http-status-codes-explained" className="text-accent hover:underline">HTTP status codes explained</Link> for the 401 vs 403 distinction your API returns when a token fails, and <Link href="/blog/jwt-decoder-without-uploading-to-server" className="text-accent hover:underline">why decoding JWTs client-side matters</Link> when the token contains personal data.
+      </p>
+
     </div>
   );
 }
@@ -3119,6 +3204,79 @@ SELECT
 FROM events
 WHERE email NOT LIKE '%@example.com'
 GROUP BY user_id;`}</code></pre>
+      <h2 className={h2}>Window functions</h2>
+      <p className={prose}>
+        Window functions pack a lot of logic into one expression. Break the <code className={code}>OVER</code> clause onto its own lines so the partitioning and ordering stay visible:
+      </p>
+      <pre className="bg-muted rounded-xl p-4 text-xs font-mono overflow-auto my-3"><code>{`SELECT
+    o.user_id
+  , o.total
+  , ROW_NUMBER() OVER (
+        PARTITION BY o.user_id
+        ORDER BY o.created_at DESC
+    ) AS recent_rank
+  , SUM(o.total) OVER (
+        PARTITION BY o.user_id
+    ) AS lifetime_value
+FROM orders o;`}</code></pre>
+      <p className={prose}>
+        One window function per line in the SELECT list, <code className={code}>PARTITION BY</code> and <code className={code}>ORDER BY</code> indented inside <code className={code}>OVER</code>. When the same window repeats, name it: <code className={code}>WINDOW w AS (PARTITION BY user_id)</code> then <code className={code}>OVER w</code>.
+      </p>
+
+      <h2 className={h2}>CASE expressions</h2>
+      <pre className="bg-muted rounded-xl p-4 text-xs font-mono overflow-auto my-3"><code>{`SELECT
+    u.plan
+  , CASE
+        WHEN u.trial_ends_at > NOW() THEN 'trial'
+        WHEN u.plan = 'free' THEN 'free'
+        ELSE 'paid'
+    END AS billing_state
+FROM users u;`}</code></pre>
+      <p className={prose}>
+        Align the <code className={code}>WHEN</code> clauses, keep each condition on one line, and put <code className={code}>END</code> at the same indent as <code className={code}>CASE</code>. A CASE that does not fit this shape in a few lines is usually a lookup table waiting to happen.
+      </p>
+
+      <h2 className={h2}>A complete before-and-after</h2>
+      <p className={prose}>
+        Every rule above applied to one realistic query:
+      </p>
+      <pre className="bg-muted rounded-xl p-4 text-xs font-mono overflow-auto my-3"><code>{`-- Before
+select u.id,u.name,count(o.id),sum(o.total) from users u left join orders o on o.user_id=u.id and o.created_at>now()-interval '90 days' where u.active=true and (u.plan='pro' or u.plan='team') group by u.id,u.name having count(o.id)>0 order by sum(o.total) desc limit 100;
+
+-- After
+SELECT
+    u.id
+  , u.name
+  , COUNT(o.id) AS order_count
+  , COALESCE(SUM(o.total), 0) AS revenue_90d
+FROM users u
+LEFT JOIN orders o
+    ON o.user_id = u.id
+   AND o.created_at > NOW() - INTERVAL '90 days'
+WHERE u.active = true
+  AND u.plan IN ('pro', 'team')
+GROUP BY
+    u.id
+  , u.name
+HAVING COUNT(o.id) > 0
+ORDER BY revenue_90d DESC
+LIMIT 100;`}</code></pre>
+      <p className={prose}>
+        The reformatted version is longer in lines and shorter in reading time. Notice what the formatting exposes that the original hid: the LEFT JOIN combined with <code className={code}>HAVING COUNT(o.id) &gt; 0</code> silently behaves like an INNER JOIN. That is a real bug that was invisible in the wall of text, and it is the point of a style guide: it makes logic visible.
+      </p>
+
+      <h2 className={h2}>Enforcing the style automatically</h2>
+      <p className={prose}>
+        A style guide that depends on reviewers remembering it will drift. Two levels of automation work well:
+      </p>
+      <ul className={ul}>
+        <li><strong>Formatters:</strong> sqlfluff (<code className={code}>sqlfluff fix</code>), pgFormatter, or your editor's SQL plugin normalize casing and indentation on save. For one-off cleanup of a pasted query, our <Link href="/tools/sql-formatter" className="text-accent hover:underline">SQL Formatter</Link> does it in the browser.</li>
+        <li><strong>CI linting:</strong> <code className={code}>sqlfluff lint</code> in a pre-commit hook or CI job fails the build on violations, the same way ESLint does for JavaScript. Pick a rule set, document it in the repo, and let the tool argue about commas so humans do not have to.</li>
+      </ul>
+      <p className={prose}>
+        Related reading: <Link href="/blog/regex-cheat-sheet-javascript" className="text-accent hover:underline">regex cheat sheet</Link> for the patterns inside <code className={code}>LIKE</code> and <code className={code}>SIMILAR TO</code>, and <Link href="/blog/json-to-csv" className="text-accent hover:underline">JSON to CSV</Link> for what to do with the export once the query runs.
+      </p>
+
     </div>
   );
 }
