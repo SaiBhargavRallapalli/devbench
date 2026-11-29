@@ -292,12 +292,12 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "jwt-explained",
-    title: "JWT Explained: Header, Payload, and Signature Decoded",
-    date: "2026-05-04",
+    title: "JWT Explained: Header, Payload, Signature, and Debugging",
+    date: "2026-11-29",
     excerpt:
-      "What actually goes inside a JSON Web Token? We break down every part of a JWT, explain the signature algorithm, and show the common pitfalls.",
+      "What actually goes inside a JSON Web Token? We break down every part of a JWT, explain the signature algorithm, and walk through the five debugging failures that waste the most hours: expired tokens, clock skew, algorithm confusion, key rotation, and a checklist for all of them.",
     tags: ["auth", "security", "jwt"],
-    readMinutes: 6,
+    readMinutes: 9,
     relatedToolSlug: "jwt-debugger",
     relatedToolLabel: "JWT Debugger",
     relatedToolHref: "/jwt-debugger",
@@ -601,11 +601,11 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "sql-formatting-best-practices",
     title: "SQL Formatting Best Practices: Write Queries Anyone Can Read",
-    date: "2026-06-27",
+    date: "2026-11-29",
     excerpt:
       "Unformatted SQL is one of the leading causes of production bugs and slow code reviews. A practical SQL style guide: keyword casing, indentation, alias conventions, JOIN formatting, subqueries, and how CTEs make complex queries maintainable.",
     tags: ["databases", "devtools", "reference"],
-    readMinutes: 6,
+    readMinutes: 8,
     relatedToolSlug: "sql-formatter",
     relatedToolLabel: "SQL Formatter",
     relatedToolHref: "/tools/sql-formatter",

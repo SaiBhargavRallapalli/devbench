@@ -32,6 +32,14 @@ const changelog: MonthGroup[] = [
     month: "November 2026",
     entries: [
       {
+        date: "November 29, 2026",
+        title: "Blog",
+        items: [
+          { tag: "improved", text: "JWT Explained expanded with a full debugging guide: expired tokens, clock skew, algorithm confusion, key rotation, and a checklist" },
+          { tag: "improved", text: "SQL Formatting Best Practices expanded with window functions, CASE expressions, a full before-and-after, and CI enforcement" },
+        ],
+      },
+      {
         date: "November 27, 2026",
         title: "Blog",
         items: [
