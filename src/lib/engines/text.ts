@@ -225,14 +225,50 @@ export function markdownToHtml(input: string): Result {
   return sanitizeHtml(html);
 }
 
+/** Remove every <tag ...> by scanning, one pass, no regex sanitizing. */
+function stripTagsScan(input: string): string {
+  let out = "";
+  let i = 0;
+  while (i < input.length) {
+    const ch = input[i];
+    if (ch === "<" && /[A-Za-z/!]/.test(input[i + 1] ?? "")) {
+      const end = input.indexOf(">", i);
+      if (end === -1) break;
+      i = end + 1;
+    } else {
+      out += ch;
+      i++;
+    }
+  }
+  return out;
+}
+
+/** Drop <name>...</name> blocks, case-insensitively, by scanning. */
+function removeElementBlocks(input: string, name: string): string {
+  const lower = input.toLowerCase();
+  const open = "<" + name;
+  const close = "</" + name;
+  let out = "";
+  let i = 0;
+  for (;;) {
+    const start = lower.indexOf(open, i);
+    if (start === -1) return out + input.slice(i);
+    out += input.slice(i, start);
+    const closeAt = lower.indexOf(close, start);
+    if (closeAt === -1) return out;
+    const gt = lower.indexOf(">", closeAt);
+    i = gt === -1 ? input.length : gt + 1;
+  }
+}
+
 export function htmlToMarkdown(input: string): Result {
   let md = input.replace(/\r\n/g, "\n");
   // Drop script and style blocks entirely.
-  md = md.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, "");
+  md = removeElementBlocks(removeElementBlocks(md, "script"), "style");
   // Fenced code blocks first, so their content is left alone.
   const blocks: string[] = [];
   md = md.replace(/<pre[^>]*>([\s\S]*?)<\/pre>/gi, (_m, inner: string) => {
-    const code = inner.replace(/<\/?code[^>]*>/gi, "").replace(/<[^>]+>/g, "");
+    const code = stripTagsScan(inner);
     blocks.push("\n\n```\n" + code.replace(/^\n|\n$/g, "") + "\n```\n\n");
     return `\u0000BLOCK${blocks.length - 1}\u0000`;
   });
@@ -250,7 +286,7 @@ export function htmlToMarkdown(input: string): Result {
     return `![${alt}](${src})`;
   });
   md = md.replace(/<blockquote[^>]*>([\s\S]*?)<\/blockquote>/gi, (_m, t: string) =>
-    "\n\n" + t.replace(/<[^>]+>/g, "").trim().split("\n").map((l) => "> " + l.trim()).join("\n") + "\n\n"
+    "\n\n" + stripTagsScan(t).trim().split("\n").map((l) => "> " + l.trim()).join("\n") + "\n\n"
   );
   // Lists: ordered lists are numbered, unordered use dashes.
   md = md.replace(/<ol[^>]*>([\s\S]*?)<\/ol>/gi, (_m, inner: string) => {

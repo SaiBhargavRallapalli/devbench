@@ -180,6 +180,9 @@ describe("htmlToMarkdown block handling", () => {
     const out = htmlToMarkdown("<h1>T</h1><p>Use <code>x</code></p><pre><code>a\nb</code></pre>");
     expect(out).toBe("# T\n\nUse `x`\n\n```\na\nb\n```");
   });
+  it("removes script and style blocks", () => {
+    expect(htmlToMarkdown("<p>a</p><SCRIPT>x()</SCRIPT><style>p{}</style><p>b</p>")).toBe("a\n\nb");
+  });
   it("converts images, blockquotes and entities", () => {
     expect(htmlToMarkdown('<img src="/a.png" alt="Logo">')).toBe("![Logo](/a.png)");
     expect(htmlToMarkdown("<blockquote>Hi &amp; bye</blockquote>")).toBe("> Hi & bye");
