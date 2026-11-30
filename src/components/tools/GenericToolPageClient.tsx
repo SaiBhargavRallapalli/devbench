@@ -788,6 +788,22 @@ function renderOptions(
           </div>
         </div>
       );
+    case "markdown-table-generator":
+      return (
+        <div className="mb-4">
+          <label htmlFor="opt-md-align" className="text-sm font-medium mr-2">Alignment:</label>
+          <select
+            id="opt-md-align"
+            value={(options.align as string) || "left"}
+            onChange={(e) => setOption("align", e.target.value)}
+            className={selectClass}
+          >
+            <option value="left">Left</option>
+            <option value="center">Center</option>
+            <option value="right">Right</option>
+          </select>
+        </div>
+      );
     case "whitespace-normalizer":
       return (
         <div className="mb-4">

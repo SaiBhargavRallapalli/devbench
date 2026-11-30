@@ -473,5 +473,24 @@ export const TOOL_EXTRA_CONTENT: Record<string, ToolExtraContent> = {
           "Encoding and decoding happen in your browser.",
           "A pasted string that is not valid Base64 shows an error."
       ]
+  },
+  "markdown-table-generator": {
+      "howTo": [
+          "Copy cells from a spreadsheet, or paste CSV text, into the input. Put the header row first.",
+          "Choose left, center or right alignment.",
+          "Run the tool and copy the Markdown table.",
+          "Paste it into a README, issue, pull request or docs page and check the preview."
+      ],
+      "example": {
+          "input": "name,role\nAda,Engineer\nLin,PM",
+          "output": "| name | role     |\n| ---- | -------- |\n| Ada  | Engineer |\n| Lin  | PM       |",
+          "caption": "Columns are padded to the widest cell so the table is easy to read in plain text as well as when rendered."
+      },
+      "notes": [
+          "The first row is always the header.",
+          "Quoted cells can contain commas. A pipe inside a cell is escaped so it does not split the column.",
+          "Standard Markdown has no merged cells and no line breaks inside a cell.",
+          "Alignment only affects how renderers show the column. The text padding stays the same."
+      ]
   }
 };

@@ -188,3 +188,27 @@ describe("htmlToMarkdown block handling", () => {
     expect(htmlToMarkdown("<blockquote>Hi &amp; bye</blockquote>")).toBe("> Hi & bye");
   });
 });
+
+describe("markdownTable", () => {
+  it("builds an aligned table from CSV", async () => {
+    const { markdownTable } = await import("./text");
+    expect(markdownTable("name,role\nAda,Engineer\nLin,PM")).toBe(
+      "| name | role     |\n| ---- | -------- |\n| Ada  | Engineer |\n| Lin  | PM       |"
+    );
+  });
+  it("reads tabs, quotes and pads short rows; escapes pipes", async () => {
+    const { markdownTable } = await import("./text");
+    expect(markdownTable('a\tb\n"x, y"\tp|q\nz')).toBe(
+      "| a    | b    |\n| ---- | ---- |\n| x, y | p\\|q |\n| z    |      |"
+    );
+  });
+  it("supports right and center alignment", async () => {
+    const { markdownTable } = await import("./text");
+    expect(markdownTable("a,b\n1,2", "right")).toBe("| a   | b   |\n| --: | --: |\n| 1   | 2   |");
+    expect(markdownTable("a,b\n1,2", "center")).toBe("| a   | b   |\n| :-: | :-: |\n| 1   | 2   |");
+  });
+  it("errors on empty input", async () => {
+    const { markdownTable } = await import("./text");
+    expect(markdownTable("  ")).toEqual({ output: "", error: "Paste at least a header row" });
+  });
+});

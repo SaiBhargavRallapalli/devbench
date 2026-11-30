@@ -52,6 +52,15 @@ export const faqsText: Record<string, Faq[]> = {
     { q: "Is my text safe here?", a: "Yes. Normalisation runs in your browser. Nothing is sent to a server." },
   ],
 
+  "markdown-table-generator": [
+    { q: "How do I turn a spreadsheet into a Markdown table?", a: "Select the cells in Excel or Google Sheets, copy them and paste them into the input. Copied cells are tab separated, which the tool detects. The first row becomes the header row of the table." },
+    { q: "Which separators does it understand?", a: "It looks at the first line. If that line contains a tab, tabs are used. Otherwise a comma is used, and a line with only pipes is read as pipe separated. Cells in double quotes can contain the separator, and a doubled quote inside them is read as one quote." },
+    { q: "What happens to a pipe character inside a cell?", a: "A pipe would end the cell in a Markdown table, so the tool writes it as a backslash followed by a pipe." },
+    { q: "Does it support column alignment?", a: "Yes. Choose left, center or right. This sets the colons in the separator row that GitHub and most renderers use to align columns." },
+    { q: "What if some rows have fewer cells than the header?", a: "Missing cells are filled with empty cells so every row has the same number of columns. Rows with extra cells make the table wider." },
+    { q: "Does Markdown support multi-line cells or merged cells?", a: "No. Standard Markdown tables have one line per row and no merged cells. For complex layouts use HTML." },
+  ],
+
   "string-reverse": [
     { q: "Does reversing preserve emoji?", a: "Most of the time. The reversal works on Unicode code points, so a single emoji such as \ud83c\udf89 stays intact. Emoji built from several code points, such as family or flag emoji, can come out broken or reordered." },
     { q: "What does the tool reverse?", a: "It reverses the whole text character by character, including line breaks, so the last character becomes the first. It does not have a separate mode for reversing only the order of lines." },
