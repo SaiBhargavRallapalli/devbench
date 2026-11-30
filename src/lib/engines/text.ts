@@ -419,7 +419,7 @@ export function markdownTable(input: string, align = "left"): Result {
     });
   }
   const width = Math.max(...rows.map((r) => r.length));
-  const norm = rows.map((r) => Array.from({ length: width }, (_, i) => (r[i] ?? "").replace(/\|/g, "\\|")));
+  const norm = rows.map((r) => Array.from({ length: width }, (_, i) => (r[i] ?? "").split("|").join("\\|")));
   const widths = Array.from({ length: width }, (_, c) => Math.max(3, ...norm.map((r) => r[c].length)));
   const fmt = (r: string[]) => "| " + r.map((c, i) => c.padEnd(widths[i])).join(" | ") + " |";
   const rule = (w: number) =>
