@@ -133,8 +133,8 @@ export const faqsDev: Record<string, Faq[]> = {
 
   "curl-formatter": [
     { q: "When do cURL commands become messy?", a: "cURL commands copied from browser DevTools ('Copy as cURL') are often single-line with inconsistent quoting, unordered headers, and shell-specific escaping. After passing through Slack, email, or documentation they accumulate extra characters. The formatter normalises all of this." },
-    { q: "What does the formatter change?", a: "It standardises: single quotes around header and data values, alphabetical header ordering, multi-line output with \\ continuation for readability, consistent use of --header instead of -H, and consistent --data instead of -d. No semantic changes are made." },
-    { q: "Can I use the output directly in a script?", a: "Yes. The formatted cURL uses standard bash escaping and long-form flags (--header, --request) which are more readable in scripts. Copy the output and paste into a shell script or documentation." },
+    { q: "What does the formatter change?", a: "It tokenizes the command and rewrites it with consistent quoting. Multi-line layout puts each flag and value on its own line with a backslash continuation. Single line layout joins them with spaces. The -d flag is written as --data-raw. The URL is moved to the end. Header order is kept as you wrote it." },
+    { q: "Can I use the output directly in a script?", a: "Yes, in a POSIX shell such as bash or zsh. Copy the output into a script or document. Check it once before running, and remove secrets from headers before sharing." },
     { q: "Is my cURL data safe here?", a: "Yes. Formatting runs in your browser. Nothing is sent to a server." },
   ],
 
