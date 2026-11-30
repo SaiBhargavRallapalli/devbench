@@ -46,15 +46,15 @@ export const faqsText: Record<string, Faq[]> = {
   ],
 
   "whitespace-normalizer": [
-    { q: "What is CRLF and why does it cause problems?", a: "CRLF (Carriage Return + Line Feed, \\r\\n) is the Windows line ending standard. Unix/macOS use LF (\\n) only. Mixed line endings cause issues in git diffs, shell scripts, and tools that expect a single style. The normaliser converts all line endings to LF." },
-    { q: "Why does pasted text from PDFs have extra spaces?", a: "PDF text extraction often inserts spaces between characters, words, or columns because it reconstructs text from glyph positions rather than character streams. The Whitespace Normaliser collapses multiple consecutive spaces to one, cleaning up these artefacts." },
-    { q: "Will this remove intentional indentation?", a: "It depends on the mode. 'Trim trailing whitespace' removes spaces and tabs at the end of each line only. 'Collapse multiple spaces' collapses runs of spaces inside lines. Indentation at the start of a line is preserved unless you enable 'Trim leading whitespace'." },
+    { q: "What is CRLF and why does it cause problems?", a: "CRLF (carriage return plus line feed) is the Windows line ending. Unix and macOS use LF only. Mixed endings cause noisy git diffs and script errors. This tool works on spaces and blank lines. It does not convert line endings, so use your editor or git settings for that." },
+    { q: "Why does pasted text from PDFs have extra spaces?", a: "PDF text extraction often inserts extra spaces and blank lines because it rebuilds text from glyph positions. The All normalizations mode trims every line, drops blank lines and collapses runs of spaces into one." },
+    { q: "Will this remove intentional indentation?", a: "Trim lines and All normalizations remove leading spaces on every line, so indentation is lost. Collapse spaces only changes runs of two or more spaces, which also affects indentation made of spaces. Do not run code or Markdown with meaningful indentation through those modes." },
     { q: "Is my text safe here?", a: "Yes. Normalisation runs in your browser. Nothing is sent to a server." },
   ],
 
   "string-reverse": [
-    { q: "Does reversing preserve emoji?", a: "Yes. The reversal uses Unicode-aware character iteration, so emoji and multi-codepoint sequences (e.g. family emoji) are treated as single units and not split into individual bytes or code units. 🎉 reversed is still 🎉." },
-    { q: "What does 'reverse line order' do?", a: "Instead of reversing characters within lines, it reverses the sequence of lines. If your input has 5 lines, line 5 becomes line 1, line 4 becomes line 2, and so on. Useful for reversing logs or numbered lists." },
+    { q: "Does reversing preserve emoji?", a: "Most of the time. The reversal works on Unicode code points, so a single emoji such as \ud83c\udf89 stays intact. Emoji built from several code points, such as family or flag emoji, can come out broken or reordered." },
+    { q: "What does the tool reverse?", a: "It reverses the whole text character by character, including line breaks, so the last character becomes the first. It does not have a separate mode for reversing only the order of lines." },
     { q: "What is a palindrome?", a: "A palindrome is a word, phrase, or sequence that reads the same forwards and backwards — for example, 'racecar', 'level', and 'A man a plan a canal Panama' (ignoring spaces and capitalisation). Use the reverser to check if a string is a palindrome." },
     { q: "Is my text safe here?", a: "Yes. Reversal runs in your browser. Nothing is sent to a server." },
   ],
@@ -67,15 +67,15 @@ export const faqsText: Record<string, Faq[]> = {
   ],
 
   "html-to-markdown": [
-    { q: "Why does some HTML not convert cleanly to Markdown?", a: "Markdown is a simpler format than HTML and does not support everything HTML does. Tables with complex spanning, nested lists with mixed content, inline styles (colour, font size), and custom HTML5 elements have no Markdown equivalent and are either simplified or left as raw HTML in the output." },
-    { q: "What HTML elements are preserved in Markdown?", a: "Headings (h1-h6), paragraphs, bold/strong, italic/em, inline code, fenced code blocks, links, images, unordered and ordered lists, blockquotes, and horizontal rules all convert cleanly. Tables convert to GFM pipe tables." },
+    { q: "Why does some HTML not convert cleanly to Markdown?", a: "Markdown is simpler than HTML. Tables, nested lists, inline styles and custom elements have no direct equivalent, so they are reduced to their text. Check those parts by hand after converting." },
+    { q: "What HTML elements are converted?", a: "Headings h1 to h6, paragraphs, bold and strong, italic and em, inline code, pre blocks as fenced code, links, images, blockquotes, ordered and unordered lists, line breaks and horizontal rules. Tables are not converted to Markdown tables." },
     { q: "Will inline styles be preserved?", a: "No. Markdown has no syntax for text colour, font size, or other visual styles. The converter strips style attributes and keeps only the structural content." },
     { q: "Is my data safe here?", a: "Yes. Conversion runs in your browser. Nothing is sent to a server." },
   ],
 
   "html-to-text": [
     { q: "What is the difference between 'strip tags' and 'render then extract'?", a: "Stripping tags removes angle-bracket HTML markup but leaves entities like &amp; encoded. Rendering first then extracting (what browsers do) also decodes entities and applies block-level spacing. This tool strips tags and decodes entities, giving clean readable text." },
-    { q: "Are links preserved in the plain text output?", a: "Link text is preserved but the URL is discarded unless you enable the 'show URLs' option, which appends the href in parentheses like this: Link text (https://example.com). This matches the output of text-based browsers like Lynx." },
+    { q: "Are links preserved in the plain text output?", a: "The link text is kept and the URL is dropped. If you need the addresses, convert to Markdown with the HTML to Markdown tool instead." },
     { q: "Why do some emails look garbled after stripping HTML?", a: "HTML emails often have text in a hidden element alongside an HTML version. Email clients show the HTML; the plain text alternative is a separate MIME part. Copy the HTML source of the email (not the plain text fallback) and strip it here for clean output." },
     { q: "Is my data safe here?", a: "Yes. Processing runs in your browser. Nothing is sent to a server." },
   ],

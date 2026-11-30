@@ -302,5 +302,176 @@ export const TOOL_EXTRA_CONTENT: Record<string, ToolExtraContent> = {
       "Fields that are sometimes missing need a question mark, which a single sample cannot show.",
       "Treat the output as a starting point, and compare it with the API documentation."
     ]
+  },
+  "whitespace-normalizer": {
+      "howTo": [
+          "Paste the text you want to clean into the input panel.",
+          "Pick a mode: Collapse spaces, Trim lines, Remove blank lines, Single space between words, or All normalizations.",
+          "Run the tool and copy the cleaned text.",
+          "Start with All normalizations for pasted text from PDFs or emails. Use a single mode when you only want one kind of change."
+      ],
+      "example": {
+          "input": "  hello    world  \n\n\n   second   line\t \n",
+          "output": "hello world\nsecond line",
+          "caption": "The All normalizations mode trims each line, drops empty lines and collapses runs of spaces into one."
+      },
+      "notes": [
+          "Collapse spaces only touches runs of two or more plain spaces. It leaves line breaks and tabs alone.",
+          "Trim lines removes spaces at the start and end of each line but keeps the blank lines.",
+          "Single space between words turns every run of whitespace, including line breaks and tabs, into one space. The result is a single line.",
+          "Source code and Markdown rely on indentation, so run this on code only if you want the indentation gone."
+      ]
+  },
+  "curl-formatter": {
+      "howTo": [
+          "Paste a cURL command, including ones copied from browser DevTools with line continuations.",
+          "Choose a layout: Multi-line for readable shell output, or Single line for a compact command.",
+          "Run the tool and copy the result into a terminal, a README or a ticket.",
+          "Check any secrets in headers before you share the output."
+      ],
+      "example": {
+          "input": "curl   -X POST https://api.example.com/v1/users -H 'Content-Type: application/json' -H 'Authorization: Bearer TOKEN' -d '{\"name\":\"Ada\"}'",
+          "output": "curl \\\n  -X \\\n  POST \\\n  -H \\\n  'Content-Type: application/json' \\\n  -H \\\n  'Authorization: Bearer TOKEN' \\\n  --data-raw \\\n  '{\"name\":\"Ada\"}' \\\n  'https://api.example.com/v1/users'",
+          "caption": "Each flag and value goes on its own line, the -d flag is written as --data-raw, and the URL moves to the end."
+      },
+      "notes": [
+          "The tool formats the text only. It does not send any request.",
+          "Extra spaces are removed and values are re-quoted so the command can be pasted into a POSIX shell.",
+          "Single line mode keeps the same flags and quoting but joins them with spaces.",
+          "Replace tokens and passwords with placeholders before you post a command in public."
+      ]
+  },
+  "lorem-ipsum": {
+      "howTo": [
+          "Set how many items you want and choose paragraphs, sentences or words.",
+          "Run the generator.",
+          "Copy the placeholder text into your design or template.",
+          "Replace it with real copy before you publish."
+      ],
+      "example": {
+          "input": "1 sentence",
+          "output": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "caption": "Words and sentences always start from the classic opening, so the same settings give the same text."
+      },
+      "notes": [
+          "The generator caps the count at 50.",
+          "Output is deterministic. It cycles through a fixed word and sentence list, so it is not random.",
+          "Paragraphs contain between four and six sentences.",
+          "Placeholder text left on a live page can look like unfinished content, so remove it before launch."
+      ]
+  },
+  "html-to-markdown": {
+      "howTo": [
+          "Paste an HTML snippet into the input panel.",
+          "Run the conversion.",
+          "Copy the Markdown into your README, docs or static site.",
+          "Read the result once, because complex HTML such as tables and nested lists is not fully converted."
+      ],
+      "example": {
+          "input": "<h2>Hi</h2>\n<p>A <b>bold</b> <a href=\"https://x.com\">link</a></p>\n<ul><li>one</li><li>two</li></ul>",
+          "output": "## Hi\n\nA **bold** [link](https://x.com)\n\n- one\n- two",
+          "caption": "Headings, paragraphs and list items each land on their own line."
+      },
+      "notes": [
+          "Supported: headings h1 to h6, bold, italic, inline code, pre blocks as fenced code, links, images, blockquotes, ordered and unordered lists, line breaks and horizontal rules.",
+          "Script and style blocks are removed.",
+          "Tables, nested lists and other tags are stripped to their text, so check those parts by hand.",
+          "Common entities such as &amp; and &lt; are decoded."
+      ]
+  },
+  "image-resizer": {
+      "howTo": [
+          "Choose a PNG, JPEG or WebP image from your device.",
+          "Enter a width or a height. With Lock aspect ratio on, the other side updates for you.",
+          "Pick the output format. For JPEG and WebP you can also set the quality.",
+          "Download the resized image."
+      ],
+      "example": {
+          "input": "1600 x 900 px photo, width set to 800",
+          "output": "800 x 450 px",
+          "caption": "With the aspect ratio locked, the height is the new width divided by the original ratio, rounded to the nearest pixel."
+      },
+      "notes": [
+          "Width and height accept values from 1 to 16000 pixels.",
+          "PNG output is lossless. The quality setting only applies to JPEG and WebP.",
+          "Making an image much larger than the original cannot add detail, so it will look soft.",
+          "The image is processed in your browser."
+      ]
+  },
+  "currency-converter": {
+      "howTo": [
+          "Enter an amount.",
+          "Choose the currency to convert from and the currency to convert to.",
+          "The result updates after a short pause and shows the date of the rate.",
+          "Check the rate date before using the number for anything that matters."
+      ],
+      "example": {
+          "input": "100 USD to EUR",
+          "output": "The converted amount in EUR, with the date of the rate",
+          "caption": "The amount depends on the day's published rate, so this page does not show a fixed number."
+      },
+      "notes": [
+          "Rates come from the Frankfurter API, which republishes European Central Bank reference rates. The tool sends your amount and currency pair to that service.",
+          "ECB reference rates are published once per working day, so they are not live market prices.",
+          "Banks and card providers add a margin, so the amount you actually receive will differ.",
+          "If the request fails, the tool shows an error. Try again or pick another currency."
+      ]
+  },
+  "world-clock": {
+      "howTo": [
+          "Leave the input empty to see the current time, or enter an ISO date and time such as 2026-12-01T09:00:00Z.",
+          "Run the tool.",
+          "Read the time in each listed city zone.",
+          "Use an explicit offset or Z in your input so the starting time is clear."
+      ],
+      "example": {
+          "input": "2026-12-01T09:00:00Z",
+          "output": "UTC, America/New_York, Europe/London, Asia/Kolkata and 10 more zones, each with weekday, date and time",
+          "caption": "One moment in time is shown in 14 zones, including Kolkata at UTC+5:30."
+      },
+      "notes": [
+          "The zones are UTC, New York, Chicago, Denver, Los Angeles, London, Paris, Berlin, Tokyo, Shanghai, Kolkata, Dubai, Sydney and Auckland.",
+          "Daylight saving time is applied for the date you enter, using your browser's time zone data.",
+          "An input without an offset is read in your browser's own time zone.",
+          "An invalid date shows an error instead of a list."
+      ]
+  },
+  "gradient-generator": {
+      "howTo": [
+          "Pick the start and end colors.",
+          "Move the angle slider to change the direction.",
+          "Watch the preview update.",
+          "Copy the CSS line and paste it into your stylesheet."
+      ],
+      "example": {
+          "input": "Angle 135, colors #6366f1 and #ec4899",
+          "output": "background: linear-gradient(135deg, #6366f1, #ec4899);",
+          "caption": "This is the CSS the tool copies for its default settings."
+      },
+      "notes": [
+          "The generator builds a two-color linear gradient.",
+          "Angle 0 points up, 90 points right, 180 points down.",
+          "Keep enough contrast between a gradient background and any text on top of it.",
+          "Add more color stops by hand in the copied CSS if you need them."
+      ]
+  },
+  "base64-image": {
+      "howTo": [
+          "On the Encode tab, drop an image or choose a file.",
+          "Copy the data URI or the raw Base64 string.",
+          "On the Decode tab, paste a Base64 string or data URI to see the image.",
+          "Use the data URI directly in an img src or a CSS url()."
+      ],
+      "example": {
+          "input": "A small PNG file",
+          "output": "data:image/png;base64,iVBORw0KGgo...",
+          "caption": "A data URI starts with the media type, then the Base64 text of the file."
+      },
+      "notes": [
+          "Base64 makes the data about one third larger than the file.",
+          "Data URIs suit small icons. Large images are better served as normal files.",
+          "Encoding and decoding happen in your browser.",
+          "A pasted string that is not valid Base64 shows an error."
+      ]
   }
 };

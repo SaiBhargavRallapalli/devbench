@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  htmlToMarkdown,
   caseConvert,
   slugify,
   wordCount,
@@ -164,5 +165,23 @@ describe("markdownToHtml", () => {
     const html = str(markdownToHtml("[x](javascript:alert(1))"));
     expect(html).toContain('href="#"');
     expect(html).not.toContain("javascript:");
+  });
+});
+
+describe("htmlToMarkdown block handling", () => {
+  it("keeps headings, paragraphs and lists on separate lines", () => {
+    const out = htmlToMarkdown('<h2>Hi</h2>\n<p>A <b>bold</b> <a href="https://x.com">link</a></p>\n<ul><li>one</li><li>two</li></ul>');
+    expect(out).toBe("## Hi\n\nA **bold** [link](https://x.com)\n\n- one\n- two");
+  });
+  it("numbers ordered lists", () => {
+    expect(htmlToMarkdown("<ol><li>a</li><li>b</li></ol>")).toBe("1. a\n2. b");
+  });
+  it("fences pre blocks and keeps inline code", () => {
+    const out = htmlToMarkdown("<h1>T</h1><p>Use <code>x</code></p><pre><code>a\nb</code></pre>");
+    expect(out).toBe("# T\n\nUse `x`\n\n```\na\nb\n```");
+  });
+  it("converts images, blockquotes and entities", () => {
+    expect(htmlToMarkdown('<img src="/a.png" alt="Logo">')).toBe("![Logo](/a.png)");
+    expect(htmlToMarkdown("<blockquote>Hi &amp; bye</blockquote>")).toBe("> Hi & bye");
   });
 });

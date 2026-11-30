@@ -226,19 +226,51 @@ export function markdownToHtml(input: string): Result {
 }
 
 export function htmlToMarkdown(input: string): Result {
-  let md = input;
-  md = md.replace(/<h1[^>]*>(.*?)<\/h1>/gi, "# $1");
-  md = md.replace(/<h2[^>]*>(.*?)<\/h2>/gi, "## $1");
-  md = md.replace(/<h3[^>]*>(.*?)<\/h3>/gi, "### $1");
-  md = md.replace(/<strong[^>]*>(.*?)<\/strong>/gi, "**$1**");
-  md = md.replace(/<b[^>]*>(.*?)<\/b>/gi, "**$1**");
-  md = md.replace(/<em[^>]*>(.*?)<\/em>/gi, "*$1*");
-  md = md.replace(/<i[^>]*>(.*?)<\/i>/gi, "*$1*");
-  md = md.replace(/<code[^>]*>(.*?)<\/code>/gi, "`$1`");
-  md = md.replace(/<a[^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/gi, "[$2]($1)");
-  md = md.replace(/<li[^>]*>(.*?)<\/li>/gi, "- $1");
+  let md = input.replace(/\r\n/g, "\n");
+  // Drop script and style blocks entirely.
+  md = md.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, "");
+  // Fenced code blocks first, so their content is left alone.
+  const blocks: string[] = [];
+  md = md.replace(/<pre[^>]*>([\s\S]*?)<\/pre>/gi, (_m, inner: string) => {
+    const code = inner.replace(/<\/?code[^>]*>/gi, "").replace(/<[^>]+>/g, "");
+    blocks.push("\n\n```\n" + code.replace(/^\n|\n$/g, "") + "\n```\n\n");
+    return `\u0000BLOCK${blocks.length - 1}\u0000`;
+  });
+  for (let n = 1; n <= 6; n++) {
+    const re = new RegExp(`<h${n}[^>]*>([\\s\\S]*?)<\\/h${n}>`, "gi");
+    md = md.replace(re, (_m, t: string) => `\n\n${"#".repeat(n)} ${t.trim()}\n\n`);
+  }
+  md = md.replace(/<(strong|b)(\s[^>]*)?>([\s\S]*?)<\/\1>/gi, "**$3**");
+  md = md.replace(/<(em|i)(\s[^>]*)?>([\s\S]*?)<\/\1>/gi, "*$3*");
+  md = md.replace(/<code[^>]*>([\s\S]*?)<\/code>/gi, "`$1`");
+  md = md.replace(/<a\s[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi, "[$2]($1)");
+  md = md.replace(/<img\s[^>]*>/gi, (tag) => {
+    const src = /src="([^"]*)"/i.exec(tag)?.[1] ?? "";
+    const alt = /alt="([^"]*)"/i.exec(tag)?.[1] ?? "";
+    return `![${alt}](${src})`;
+  });
+  md = md.replace(/<blockquote[^>]*>([\s\S]*?)<\/blockquote>/gi, (_m, t: string) =>
+    "\n\n" + t.replace(/<[^>]+>/g, "").trim().split("\n").map((l) => "> " + l.trim()).join("\n") + "\n\n"
+  );
+  // Lists: ordered lists are numbered, unordered use dashes.
+  md = md.replace(/<ol[^>]*>([\s\S]*?)<\/ol>/gi, (_m, inner: string) => {
+    let i = 0;
+    return "\n\n" + inner.replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (_x, t: string) => `${++i}. ${t.trim()}\n`) + "\n";
+  });
+  md = md.replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (_m, t: string) => `- ${t.trim()}\n`);
+  md = md.replace(/<\/?(ul|ol)[^>]*>/gi, "\n");
+  md = md.replace(/<hr\s*\/?>/gi, "\n\n---\n\n");
+  md = md.replace(/<br\s*\/?>/gi, "  \n");
+  md = md.replace(/<\/p>/gi, "\n\n").replace(/<p[^>]*>/gi, "");
   md = md.replace(/<\/?[^>]+(>|$)/g, "");
-  md = md.replace(/\n{3,}/g, "\n\n");
+  md = md
+    .replace(/&nbsp;/g, " ")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, "&");
+  md = md.replace(/\u0000BLOCK(\d+)\u0000/g, (_m, i: string) => blocks[Number(i)]);
+  md = md.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n");
   return md.trim();
 }
 

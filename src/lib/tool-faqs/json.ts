@@ -48,17 +48,17 @@ export const faqsJson: Record<string, Faq[]> = {
   ],
 
   "json-to-csv": [
-    { q: "What JSON structure can be converted to CSV?", a: "CSV represents a flat table, so the converter expects a JSON array of objects where each object has the same keys. Arrays of primitive values and deeply nested structures require flattening first. The converter flattens one level of nesting automatically using dot notation (e.g. user.name becomes a column header)." },
-    { q: "What happens if objects in the array have different keys?", a: "Missing keys produce empty cells in that row. Extra keys not present in the first object are added as additional columns. The converter uses the union of all keys across all objects as the column headers." },
-    { q: "How do I handle values that contain commas?", a: "The converter automatically wraps any value containing a comma, double quote, or newline in double quotes and escapes internal double quotes by doubling them (\"\"). This produces a valid RFC 4180 CSV that Excel, Google Sheets, and standard parsers handle correctly." },
-    { q: "Can I open the output CSV directly in Excel?", a: "Yes. Download the CSV file and open it in Excel. If accented characters appear garbled, save the file as UTF-8 with BOM — the BOM tells Excel to use UTF-8 encoding. In the converter, enable the 'UTF-8 BOM' option before downloading." },
+    { q: "What JSON structure can be converted to CSV?", a: "The converter expects a JSON array of objects. Each object becomes one row. Nested objects and arrays are not flattened into extra columns. They are written into the cell as a JSON string, so flatten deeply nested data first if you want separate columns." },
+    { q: "What happens if objects in the array have different keys?", a: "The converter uses the union of all keys across all objects as the column headers, in the order they first appear. An object that lacks a key gets an empty cell in that column." },
+    { q: "How are values with commas or quotes handled?", a: "Every value is wrapped in double quotes and any double quote inside a value is doubled (\"\"). Commas inside a value are therefore safe in Excel, Google Sheets and standard CSV parsers." },
+    { q: "Can I open the output CSV directly in Excel?", a: "Yes. Download or copy the CSV and open it in Excel or Google Sheets. If accented characters look garbled in Excel, import the file and choose UTF-8 as the encoding." },
     { q: "Is my JSON data safe to paste here?", a: "Yes. All conversion runs in your browser. No data is sent to any server." },
   ],
 
   "csv-to-json": [
-    { q: "Does the CSV need a header row?", a: "Yes, by default. The first row is used as the property names for each JSON object. If your CSV has no header row, enable 'No header' mode and the converter will use column indices (col0, col1, …) as keys." },
+    { q: "Does the CSV need a header row?", a: "Yes. The first row is used as the property names for each JSON object, and at least one data row must follow it. If your file has no header row, add one before converting." },
     { q: "What delimiters are supported besides comma?", a: "The converter splits on commas. Semicolon, tab and pipe separated files are not detected, so convert them to commas first. For tab separated data use the TSV to JSON tool." },
-    { q: "How are quoted CSV fields handled?", a: "Fields enclosed in double quotes are unquoted, and doubled double quotes (\"\") inside a quoted field are unescaped to a single double quote. This follows RFC 4180 — the same parsing Excel uses." },
+    { q: "How are quoted CSV fields handled?", a: "Fields in double quotes are unquoted, commas inside quotes are kept, and doubled double quotes (\"\") become one quote character. A line break inside a quoted field is not supported: it starts a new row, so remove embedded newlines first." },
     { q: "Does it convert numbers and booleans?", a: "No. Every value is written as a JSON string, so 36 becomes \"36\" and true becomes \"true\". Convert the types in your own code after parsing if you need real numbers or booleans." },
     { q: "Is my CSV data safe to paste here?", a: "Yes. All conversion runs in your browser. No data is sent to any server." },
   ],
