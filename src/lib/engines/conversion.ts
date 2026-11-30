@@ -696,3 +696,31 @@ export function convertUnits(value: number, from: string, to: string, category: 
     return { output: "", error: (e as Error).message };
   }
 }
+
+/**
+ * Convert CSS lengths between px and rem/em, one value per line.
+ * An optional first line "base=16" sets the root font size in px (default 16).
+ * A bare number is read as px. "24px" gives rem, "1.5rem" or "1.5em" gives px.
+ */
+export function pxRemConvert(input: string): Result {
+  const lines = input.replace(/\r\n/g, "\n").split("\n").map((l) => l.trim()).filter((l) => l !== "");
+  if (!lines.length) return { output: "", error: "Enter one value per line, for example 24px or 1.5rem" };
+  let base = 16;
+  if (/^base\s*=/i.test(lines[0])) {
+    base = Number(lines[0].split("=")[1]);
+    lines.shift();
+    if (!Number.isFinite(base) || base <= 0) return { output: "", error: "base must be a positive number of pixels, for example base=16" };
+  }
+  if (!lines.length) return { output: "", error: "Add at least one value after the base line" };
+  const trim = (n: number) => String(Math.round(n * 10000) / 10000);
+  const out: string[] = [];
+  for (const line of lines) {
+    const m = /^(-?\d*\.?\d+)\s*(px|rem|em)?$/i.exec(line);
+    if (!m) return { output: "", error: `Cannot read "${line}". Use a number with px, rem or em, such as 24px.` };
+    const n = Number(m[1]);
+    const unit = (m[2] || "px").toLowerCase();
+    if (unit === "px") out.push(`${trim(n)}px = ${trim(n / base)}rem`);
+    else out.push(`${trim(n)}${unit} = ${trim(n * base)}px`);
+  }
+  return out.join("\n");
+}

@@ -105,6 +105,14 @@ export const pageContentText: Record<string, ToolPageContent> = {
       "Email, URL and IP Extractor scans pasted text and lists every email address, web link or IPv4 address it finds, one per line, with duplicates removed and the original order kept. Use it on log files, exported pages, meeting notes or support threads when you need a clean list. The text stays in your browser while the tool reads it.",
   },
 
+  "px-to-rem": {
+    title: "PX to REM Converter: Pixels to rem and Back",
+    metaDescription:
+      "Convert CSS pixels to rem and rem or em back to pixels. Set your own root font size, convert many values at once. Free, no signup, runs in your browser.",
+    openingParagraph:
+      "PX to REM Converter turns CSS pixel values into rem and rem or em values back into pixels. Paste one value per line, such as 24px or 1.5rem. The root font size defaults to 16px, and you can change it with a first line like base=10. Use it when you move a design from pixel sizes to scalable units, or when you need to check what a rem value comes to.",
+  },
+
   "string-reverse": {
     title: "String Reverse — Reverse Any Text Online",
     metaDescription:
