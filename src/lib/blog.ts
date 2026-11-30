@@ -14,6 +14,19 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "px-vs-rem-vs-em",
+    title: "px vs rem vs em: Which CSS Unit to Use and How to Convert",
+    date: "2026-11-30",
+    excerpt:
+      "What px, rem and em actually measure, why rem respects user font settings, how em compounds when nested, and the formula for converting between them.",
+    tags: ["css", "frontend", "accessibility"],
+    readMinutes: 6,
+    relatedToolSlug: "px-to-rem",
+    relatedToolLabel: "PX to REM Converter",
+    relatedToolHref: "/tools/px-to-rem",
+    relatedBlogSlugs: ["markdown-tables-guide", "json-lines-ndjson-explained"],
+  },
+  {
     slug: "extract-emails-urls-from-text",
     title: "How to Extract Emails, URLs and IP Addresses from Text",
     date: "2026-11-30",

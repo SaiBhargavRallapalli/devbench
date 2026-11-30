@@ -91,6 +91,8 @@ export async function runTool(
       return engines.jsonlConvert(input);
     case "extract-emails-urls":
       return engines.extractFromText(input, (options.mode as string) || "emails");
+    case "px-to-rem":
+      return engines.pxRemConvert(input);
     case "string-reverse":
       return engines.reverseString(input);
     case "markdown-to-html":

@@ -530,5 +530,24 @@ export const TOOL_EXTRA_CONTENT: Record<string, ToolExtraContent> = {
           "The tool checks the shape of the text only. It does not verify that an address or site exists.",
           "If nothing is found, the tool says so instead of returning an empty box."
       ]
+  },
+  "px-to-rem": {
+      "howTo": [
+          "Type or paste one value per line, for example 24px or 1.5rem.",
+          "Optional: add base=10 as the first line if your root font size is not 16px.",
+          "Run the tool.",
+          "Copy the converted values into your stylesheet."
+      ],
+      "example": {
+          "input": "24px\n1.5rem\n10",
+          "output": "24px = 1.5rem\n1.5rem = 24px\n10px = 0.625rem",
+          "caption": "With the default root size of 16px, pixel values are divided by 16 and rem values are multiplied by 16. A number with no unit counts as pixels."
+      },
+      "notes": [
+          "The default root font size is 16px, which is the browser default. If your CSS sets a different font size on the html element, use that value in the base line.",
+          "Negative and decimal values work. Results are rounded to four decimals.",
+          "em values are converted as if the parent font size equals the base. In real CSS, em follows the parent element.",
+          "Media queries use the browser default size, not the root size set in your CSS, so check those separately."
+      ]
   }
 };

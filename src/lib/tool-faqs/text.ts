@@ -70,6 +70,15 @@ export const faqsText: Record<string, Faq[]> = {
     { q: "Should I use it to collect addresses for mailing?", a: "Only with permission. Sending marketing email to people who did not agree to it can break anti-spam laws in many countries." },
   ],
 
+  "px-to-rem": [
+    { q: "How do I convert px to rem?", a: "Divide the pixel value by the root font size. With the common default of 16px, 24px is 24 divided by 16, which is 1.5rem." },
+    { q: "How do I change the root font size?", a: "Put a line such as base=10 at the top of the input. Every value below it is converted with that root size. Without it, 16px is used." },
+    { q: "Does a number without a unit work?", a: "Yes. A bare number is read as pixels, so 10 is treated as 10px." },
+    { q: "What about em?", a: "A value in em is converted to pixels by multiplying with the base size, the same as rem. Real em units depend on the font size of the parent element, so use the result only when the parent is at the base size." },
+    { q: "Why use rem instead of px?", a: "A rem is relative to the root font size, so layouts and text scale when a user changes their browser font size. Pixel values do not scale that way." },
+    { q: "How are results rounded?", a: "Results are rounded to four decimal places, and trailing zeros are dropped." },
+  ],
+
   "string-reverse": [
     { q: "Does reversing preserve emoji?", a: "Most of the time. The reversal works on Unicode code points, so a single emoji such as \ud83c\udf89 stays intact. Emoji built from several code points, such as family or flag emoji, can come out broken or reordered." },
     { q: "What does the tool reverse?", a: "It reverses the whole text character by character, including line breaks, so the last character becomes the first. It does not have a separate mode for reversing only the order of lines." },

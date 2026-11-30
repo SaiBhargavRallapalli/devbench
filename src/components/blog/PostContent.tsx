@@ -259,6 +259,57 @@ function ExtractEmailsUrlsFromText() {
   );
 }
 
+function PxVsRemVsEm() {
+  return (
+    <div className="space-y-4">
+      <p className={prose}>
+        CSS gives you several ways to size text and spacing. The three you meet most are <code className={code}>px</code>, <code className={code}>rem</code> and <code className={code}>em</code>. They look similar, but they measure against different things, and the choice affects accessibility and how predictable your layout is.
+      </p>
+
+      <h2 className={h2}>px: a fixed CSS pixel</h2>
+      <p className={prose}>
+        A CSS pixel is an absolute unit. 16px is 16px wherever it appears. That is predictable, but a pixel font size set on text does not follow a user's chosen browser font size in the same way as relative units do, so people who raise their default size may see little change.
+      </p>
+
+      <h2 className={h2}>rem: relative to the root</h2>
+      <p className={prose}>
+        One rem equals the font size of the root element, the <code className={code}>html</code> tag. Browsers default that to 16px, so 1rem is usually 16px and 1.5rem is 24px. If a user sets a larger default font size, everything sized in rem grows with it. The value does not depend on where the element sits in the page, which makes rem easy to reason about.
+      </p>
+
+      <h2 className={h2}>em: relative to the parent</h2>
+      <p className={prose}>
+        An em is relative to the font size of the element itself for most properties, and for the <code className={code}>font-size</code> property it is relative to the parent. That makes em useful for components that should scale with their own text, such as a button whose padding grows with its font size. It also means nesting compounds the size: a list inside a list, each set to 1.2em, gets larger at each level.
+      </p>
+
+      <h2 className={h2}>The conversion formula</h2>
+      <p className={prose}>
+        Divide pixels by the root font size to get rem, and multiply rem by the root font size to get pixels. With a 16px root:
+      </p>
+      <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">
+{`24px  / 16 = 1.5rem
+0.75rem * 16 = 12px`}
+      </pre>
+      <p className={prose}>
+        If your CSS changes the root size, use that value instead of 16. The <Link href="/tools/px-to-rem" className="text-accent hover:underline">PX to REM Converter</Link> does this for a whole list at once. Put a line such as <code className={code}>base=10</code> first to set a different root size.
+      </p>
+
+      <h2 className={h2}>A practical rule set</h2>
+      <ul className="list-disc pl-5 space-y-2">
+        <li className={prose}>Use rem for font sizes and for spacing that should scale with the user's settings.</li>
+        <li className={prose}>Use em for spacing inside a component that should scale with that component's own text.</li>
+        <li className={prose}>Use px for thin details such as borders and shadows, where scaling is not wanted.</li>
+        <li className={prose}>Avoid setting the root font size in pixels. Leave it at the browser default, or use a percentage, so user preferences still apply.</li>
+        <li className={prose}>Media queries are evaluated with the browser default size and ignore the root size set in CSS, so test them separately.</li>
+      </ul>
+
+      <h2 className={h2}>Related tools</h2>
+      <p className={prose}>
+        For other CSS work, see the <Link href="/tools/css-box-shadow" className="text-accent hover:underline">CSS Box Shadow generator</Link> and the <Link href="/tools/css-minifier" className="text-accent hover:underline">CSS Minifier</Link>. If you are documenting your design tokens in a README, the <Link href="/blog/markdown-tables-guide" className="text-accent hover:underline">Markdown tables guide</Link> shows how to lay them out in a table.
+      </p>
+    </div>
+  );
+}
+
 function JwtExplained() {
   return (
     <div className="space-y-4">
@@ -5386,6 +5437,7 @@ export const POST_CONTENT: Record<string, React.ReactNode> = {
   "jwt-decoder-without-uploading-to-server": <JwtDecoderWithoutUploading />,
   "uuid-vs-ulid-vs-nanoid": <UuidVsUlidVsNanoid />,
   "jwt-explained": <JwtExplained />,
+  "px-vs-rem-vs-em": <PxVsRemVsEm />,
   "extract-emails-urls-from-text": <ExtractEmailsUrlsFromText />,
   "json-lines-ndjson-explained": <JsonLinesExplained />,
   "markdown-tables-guide": <MarkdownTablesGuide />,

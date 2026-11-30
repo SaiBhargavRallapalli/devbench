@@ -141,3 +141,24 @@ describe("convertBase", () => {
     expect(err(convertBase("ZZZ", 10, 16))).toMatch(/invalid/i);
   });
 });
+
+describe("pxRemConvert", () => {
+  it("converts px to rem and rem to px with base 16", async () => {
+    const { pxRemConvert } = await import("./conversion");
+    expect(pxRemConvert("24px\n1.5rem\n10")).toBe("24px = 1.5rem\n1.5rem = 24px\n10px = 0.625rem");
+  });
+  it("honours a base line and em", async () => {
+    const { pxRemConvert } = await import("./conversion");
+    expect(pxRemConvert("base=10\n15px\n2em")).toBe("15px = 1.5rem\n2em = 20px");
+  });
+  it("rounds to four decimals", async () => {
+    const { pxRemConvert } = await import("./conversion");
+    expect(pxRemConvert("base=3\n10px")).toBe("10px = 3.3333rem");
+  });
+  it("reports bad input", async () => {
+    const { pxRemConvert } = await import("./conversion");
+    expect((pxRemConvert("abc") as { error?: string }).error).toContain("Cannot read");
+    expect((pxRemConvert("base=0\n1px") as { error?: string }).error).toContain("base");
+    expect((pxRemConvert("") as { error?: string }).error).toBeTruthy();
+  });
+});
