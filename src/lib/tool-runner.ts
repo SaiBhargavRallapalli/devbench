@@ -87,6 +87,8 @@ export async function runTool(
       );
     case "markdown-table-generator":
       return engines.markdownTable(input, (options.align as string) || "left");
+    case "jsonl-converter":
+      return engines.jsonlConvert(input);
     case "string-reverse":
       return engines.reverseString(input);
     case "markdown-to-html":

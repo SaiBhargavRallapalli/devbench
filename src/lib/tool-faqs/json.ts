@@ -47,6 +47,15 @@ export const faqsJson: Record<string, Faq[]> = {
     { q: "Can YAML have comments?", a: "Yes. A # character starts a comment and everything after it on that line is ignored. JSON does not support comments, so comments are lost if you convert YAML to JSON." },
   ],
 
+  "jsonl-converter": [
+    { q: "What is JSON Lines?", a: "JSON Lines, also called NDJSON, stores one JSON value per line, separated by newline characters. Because each line stands alone, files can be read, appended to and processed one record at a time without loading the whole file." },
+    { q: "How does the tool decide which direction to convert?", a: "If the trimmed input starts with an opening square bracket, it is read as a JSON array and written as JSON Lines. Otherwise it is read as JSON Lines and written as a formatted array." },
+    { q: "What happens to blank lines?", a: "Blank lines are skipped when reading JSON Lines. The output of an array conversion has no blank lines." },
+    { q: "What if one line is invalid?", a: "The tool stops and names the first line that is not valid JSON, so you can fix it and run again." },
+    { q: "Does each line have to be an object?", a: "No. Each line can be any JSON value, such as an object, array, string or number. Objects are the most common in practice." },
+    { q: "Where is JSON Lines used?", a: "Log files, data exports, machine learning datasets and bulk APIs often use it, because records can be streamed and appended easily." },
+  ],
+
   "json-to-csv": [
     { q: "What JSON structure can be converted to CSV?", a: "The converter expects a JSON array of objects. Each object becomes one row. Nested objects and arrays are not flattened into extra columns. They are written into the cell as a JSON string, so flatten deeply nested data first if you want separate columns." },
     { q: "What happens if objects in the array have different keys?", a: "The converter uses the union of all keys across all objects as the column headers, in the order they first appear. An object that lacks a key gets an empty cell in that column." },

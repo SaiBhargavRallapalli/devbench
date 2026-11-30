@@ -41,6 +41,14 @@ export const pageContentJson: Record<string, ToolPageContent> = {
       "YAML Formatter validates and pretty-prints any YAML document, catching the errors that break deployments: tabs used instead of spaces, incorrect indentation levels, duplicate keys, and missing colons. Errors are reported with the exact line number and a plain-English explanation. Paste YAML from a Kubernetes manifest, CI pipeline, or Ansible playbook and get a clean, correctly formatted document in one click.",
   },
 
+  "jsonl-converter": {
+    title: "JSON Lines Converter: JSON Array to JSONL",
+    metaDescription:
+      "Convert a JSON array to JSON Lines (NDJSON) or JSON Lines back to a JSON array. Reports the line number of any error. Free, no signup, in your browser.",
+    openingParagraph:
+      "JSON Lines Converter switches between a JSON array and JSON Lines, also called NDJSON, where every line is one complete JSON value. Paste an array and get one record per line for log pipelines, bulk imports and streaming tools. Paste JSON Lines and get a formatted array back. If a line is invalid, the tool tells you which line number to fix.",
+  },
+
   "json-to-csv": {
     title: "JSON to CSV Converter — Free Online Tool",
     metaDescription:

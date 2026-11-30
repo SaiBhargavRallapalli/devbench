@@ -49,6 +49,7 @@ export const TOOLS: Tool[] = [
   { slug: "json-to-yaml", name: "JSON to YAML Converter", shortName: "JSON → YAML", description: "Convert JSON to YAML format — paste JSON, get clean YAML instantly", category: "json", icon: "→Y" },
   { slug: "yaml-to-json", name: "YAML to JSON Converter", shortName: "YAML → JSON", description: "Convert YAML to JSON — supports anchors, aliases, multi-document streams", category: "json", icon: "Y→" },
   { slug: "yaml-formatter", name: "YAML Formatter, Validator & Auto-Fix", shortName: "YAML", description: "Format, validate and auto-fix YAML — detects tabs, bad indentation, syntax errors with line numbers", category: "json", icon: "YML" },
+  { slug: "jsonl-converter", name: "JSON Lines Converter", shortName: "JSONL", description: "Convert a JSON array to JSON Lines (NDJSON) and back, one record per line", category: "json", icon: "{}", inputLabel: "JSON array or JSON Lines", outputLabel: "Converted output" },
   { slug: "json-to-csv", name: "JSON → CSV", shortName: "JSON → CSV", description: "Convert JSON arrays to CSV with automatic header extraction", category: "json", icon: "→C" },
   { slug: "csv-to-json", name: "CSV → JSON", shortName: "CSV → JSON", description: "Convert CSV to JSON with automatic type inference and header detection. Free online CSV to JSON converter", category: "json", icon: "C→" },
   { slug: "json-to-tsv", name: "JSON → TSV", shortName: "JSON → TSV", description: "Convert JSON arrays to tab-separated values for Excel & Sheets", category: "json", icon: "⇥" },
