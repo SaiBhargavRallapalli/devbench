@@ -14,6 +14,19 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "json-lines-ndjson-explained",
+    title: "JSON Lines (NDJSON) Explained: When It Beats a JSON Array",
+    date: "2026-11-30",
+    excerpt:
+      "What JSON Lines is, why log pipelines and bulk APIs prefer it to one big array, how to read and write it safely, and how to convert between the two formats.",
+    tags: ["json", "data", "devtools"],
+    readMinutes: 6,
+    relatedToolSlug: "jsonl-converter",
+    relatedToolLabel: "JSON Lines Converter",
+    relatedToolHref: "/tools/jsonl-converter",
+    relatedBlogSlugs: ["json-to-csv", "how-to-validate-json-online"],
+  },
+  {
     slug: "markdown-tables-guide",
     title: "Markdown Tables: Syntax, Alignment, Escaping and How to Generate Them",
     date: "2026-11-30",

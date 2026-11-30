@@ -492,5 +492,24 @@ export const TOOL_EXTRA_CONTENT: Record<string, ToolExtraContent> = {
           "Standard Markdown has no merged cells and no line breaks inside a cell.",
           "Alignment only affects how renderers show the column. The text padding stays the same."
       ]
+  },
+  "jsonl-converter": {
+      "howTo": [
+          "Paste a JSON array to get JSON Lines, or paste JSON Lines to get an array.",
+          "Run the tool.",
+          "Copy the result into your file, import job or pipeline.",
+          "If you see an error, fix the line number it names and run again."
+      ],
+      "example": {
+          "input": "[{\"id\":1,\"ok\":true},{\"id\":2,\"ok\":false}]",
+          "output": "{\"id\":1,\"ok\":true}\n{\"id\":2,\"ok\":false}",
+          "caption": "Each array item becomes one compact line. Pasting that output back gives the formatted array again."
+      },
+      "notes": [
+          "Each output line is compact JSON with no extra spaces.",
+          "Blank lines in JSON Lines input are skipped.",
+          "A top-level value that is not an array is only accepted as JSON Lines input, so wrap a single object in square brackets first if you want one line.",
+          "Very large files are better converted with a command line tool such as jq, because the page holds everything in memory."
+      ]
   }
 };

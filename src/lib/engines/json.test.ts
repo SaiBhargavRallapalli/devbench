@@ -136,3 +136,24 @@ describe("csvToJson", () => {
     expect(back).toContain("2");
   });
 });
+
+describe("jsonlConvert", () => {
+  it("converts an array to JSON Lines", async () => {
+    const { jsonlConvert } = await import("./json");
+    expect(jsonlConvert('[{"a":1},{"b":[2,3]},"x"]')).toBe('{"a":1}\n{"b":[2,3]}\n"x"');
+  });
+  it("converts JSON Lines to an array and skips blank lines", async () => {
+    const { jsonlConvert } = await import("./json");
+    expect(jsonlConvert('{"a":1}\n\n{"a":2}\r\n')).toBe(JSON.stringify([{ a: 1 }, { a: 2 }], null, 2));
+  });
+  it("reports the bad line number", async () => {
+    const { jsonlConvert } = await import("./json");
+    const r = jsonlConvert('{"a":1}\n{oops}') as { error?: string };
+    expect(r.error).toContain("Line 2");
+  });
+  it("errors on empty input and invalid arrays", async () => {
+    const { jsonlConvert } = await import("./json");
+    expect((jsonlConvert(" ") as { error?: string }).error).toBeTruthy();
+    expect((jsonlConvert("[1,") as { error?: string }).error).toContain("Invalid JSON");
+  });
+});

@@ -159,6 +159,63 @@ function MarkdownTablesGuide() {
   );
 }
 
+function JsonLinesExplained() {
+  return (
+    <div className="space-y-4">
+      <p className={prose}>
+        JSON Lines, also written NDJSON (newline-delimited JSON), is a text format where every line is one complete JSON value. There is no surrounding array and no commas between records. It looks like this:
+      </p>
+      <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">
+{`{"id":1,"event":"login"}
+{"id":2,"event":"purchase","amount":19.5}
+{"id":3,"event":"logout"}`}
+      </pre>
+      <p className={prose}>
+        The same data as a JSON array would be wrapped in square brackets with commas after the first two records. That small difference changes how you can process the file.
+      </p>
+
+      <h2 className={h2}>Why use it instead of an array</h2>
+      <ul className="list-disc pl-5 space-y-2">
+        <li className={prose}><strong>You can append.</strong> Adding a record means writing one more line. With an array you have to rewrite the closing bracket and manage commas.</li>
+        <li className={prose}><strong>You can stream.</strong> A reader can parse line by line and never hold the whole file in memory. A JSON array normally has to be parsed in full.</li>
+        <li className={prose}><strong>One bad record does not ruin the file.</strong> A broken line can be skipped or reported with its line number. A broken array usually fails to parse at all.</li>
+        <li className={prose}><strong>Unix tools work on it.</strong> Commands such as <code className={code}>wc -l</code>, <code className={code}>head</code>, <code className={code}>grep</code> and <code className={code}>split</code> treat each line as one record.</li>
+      </ul>
+
+      <h2 className={h2}>The trade-offs</h2>
+      <p className={prose}>
+        JSON Lines is not a good fit for a document you want to read as a whole, such as a configuration file, and it has no place for metadata about the whole set of records. Each record must fit on one line, so line breaks inside strings have to be written as the escape sequence for a newline, which any JSON writer does for you. Pretty-printed JSON cannot be used as JSON Lines unless it is compacted first.
+      </p>
+
+      <h2 className={h2}>Common uses</h2>
+      <p className={prose}>
+        Application logs, event streams, data exports and machine learning datasets are common examples, along with bulk import endpoints in some APIs. The file extension is usually <code className={code}>.jsonl</code> or <code className={code}>.ndjson</code>.
+      </p>
+
+      <h2 className={h2}>Reading and writing it in code</h2>
+      <p className={prose}>
+        Writing is one <code className={code}>JSON.stringify</code> call per record followed by a newline. Reading is a loop over lines that parses each one. In JavaScript:
+      </p>
+      <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">
+{`const records = text
+  .split("\n")
+  .filter((line) => line.trim() !== "")
+  .map((line) => JSON.parse(line));
+
+const out = records.map((r) => JSON.stringify(r)).join("\n");`}
+      </pre>
+      <p className={prose}>
+        Skip blank lines, since many files end with a trailing newline. Handle a parse error per line if you want to keep going after a bad record.
+      </p>
+
+      <h2 className={h2}>Convert between the two formats</h2>
+      <p className={prose}>
+        For a quick conversion, paste your data into the <Link href="/tools/jsonl-converter" className="text-accent hover:underline">JSON Lines Converter</Link>. A JSON array becomes one record per line, and JSON Lines becomes a formatted array. If a line is invalid, the tool names the line number. To check a single record first, use the <Link href="/tools/json-formatter" className="text-accent hover:underline">JSON Formatter</Link>. If you need a spreadsheet instead, the <Link href="/tools/json-to-csv" className="text-accent hover:underline">JSON to CSV</Link> tool works on arrays of objects, and our guide to <Link href="/blog/how-to-validate-json-online" className="text-accent hover:underline">validating JSON</Link> covers common syntax errors.
+      </p>
+    </div>
+  );
+}
+
 function JwtExplained() {
   return (
     <div className="space-y-4">
@@ -5286,6 +5343,7 @@ export const POST_CONTENT: Record<string, React.ReactNode> = {
   "jwt-decoder-without-uploading-to-server": <JwtDecoderWithoutUploading />,
   "uuid-vs-ulid-vs-nanoid": <UuidVsUlidVsNanoid />,
   "jwt-explained": <JwtExplained />,
+  "json-lines-ndjson-explained": <JsonLinesExplained />,
   "markdown-tables-guide": <MarkdownTablesGuide />,
   "encodeuricomponent-vs-encodeuri": <EncodeUriComponentVsEncodeUri />,
   "common-json-errors": <CommonJsonErrors />,

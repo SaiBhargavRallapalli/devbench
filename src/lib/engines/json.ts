@@ -672,3 +672,34 @@ function parseTomlValue(val: string): unknown {
   }
   return val;
 }
+
+/**
+ * Convert between a JSON array and JSON Lines (one JSON value per line).
+ * Input starting with "[" is treated as an array and written as JSON Lines.
+ * Anything else is read as JSON Lines and written as a pretty-printed array.
+ */
+export function jsonlConvert(input: string): Result {
+  const text = input.trim();
+  if (!text) return { output: "", error: "Paste a JSON array or JSON Lines" };
+  if (text.startsWith("[")) {
+    try {
+      const data = JSON.parse(text);
+      if (!Array.isArray(data)) return { output: "", error: "Input must be a JSON array" };
+      return data.map((item) => JSON.stringify(item)).join("\n");
+    } catch (e) {
+      return { output: "", error: `Invalid JSON: ${(e as Error).message}` };
+    }
+  }
+  const lines = text.replace(/\r\n/g, "\n").split("\n");
+  const out: unknown[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line) continue;
+    try {
+      out.push(JSON.parse(line));
+    } catch (e) {
+      return { output: "", error: `Line ${i + 1} is not valid JSON: ${(e as Error).message}` };
+    }
+  }
+  return JSON.stringify(out, null, 2);
+}

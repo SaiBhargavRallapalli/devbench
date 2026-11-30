@@ -75,6 +75,7 @@ const CURATED_RELATED: Partial<Record<string, readonly string[]>> = {
 
   "regex-tester": ["text-diff", "find-replace", "string-inspector", "markdown-preview"],
   "text-diff": ["json-diff", "regex-tester", "find-replace", "xml-suite"],
+  "jsonl-converter": ["json-formatter", "json-to-csv", "json-diff", "csv-to-json"],
   "markdown-table-generator": ["markdown-preview", "csv-to-json", "json-to-csv", "markdown-to-html"],
   "markdown-preview": ["html-to-pdf", "regex-tester", "word-counter", "slug-generator", "notepad-plus-plus"],
   "case-converter": ["slug-generator", "find-replace", "word-counter"],
