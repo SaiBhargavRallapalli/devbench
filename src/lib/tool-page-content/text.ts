@@ -89,6 +89,14 @@ export const pageContentText: Record<string, ToolPageContent> = {
       "Whitespace Normalizer cleans up messy text by trimming leading and trailing spaces from each line, collapsing multiple consecutive spaces to one, removing blank lines, and normalising Windows CRLF and mixed line endings to Unix LF. Paste text copied from PDFs, web pages, or legacy tools and get consistently formatted output in one click. Runs entirely in your browser.",
   },
 
+  "markdown-table-generator": {
+    title: "Markdown Table Generator: CSV to Markdown Table",
+    metaDescription:
+      "Turn CSV, TSV or pipe-separated rows into an aligned GitHub Markdown table. Left, center or right alignment. Free, no signup, runs in your browser.",
+    openingParagraph:
+      "Markdown Table Generator converts rows you copy from a spreadsheet or CSV file into a clean, aligned Markdown table. Paste the data with a header row, pick left, center or right alignment, and copy the result into a README, pull request or documentation page. Tabs, commas and quoted cells are handled, and pipe characters inside cells are escaped for you.",
+  },
+
   "string-reverse": {
     title: "String Reverse — Reverse Any Text Online",
     metaDescription:

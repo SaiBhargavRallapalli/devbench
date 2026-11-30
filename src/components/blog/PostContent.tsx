@@ -91,6 +91,74 @@ function UuidVsUlidVsNanoid() {
   );
 }
 
+function MarkdownTablesGuide() {
+  return (
+    <div className="space-y-4">
+      <p className={prose}>
+        Tables are not part of the original Markdown specification. GitHub-flavored Markdown (GFM) added them, and most tools you use today, including GitHub, GitLab, many static site generators and documentation platforms, support the same syntax. This guide covers how the syntax works, the details that trip people up, and how to avoid typing tables by hand.
+      </p>
+
+      <h2 className={h2}>The basic syntax</h2>
+      <p className={prose}>
+        A table is a header row, a separator row of dashes, and then one line per data row. Cells are divided by pipe characters.
+      </p>
+      <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">
+{`| name | role     |
+| ---- | -------- |
+| Ada  | Engineer |
+| Lin  | PM       |`}
+      </pre>
+      <p className={prose}>
+        The separator row is required. Without it the renderer shows plain text with pipes in it. The padding inside cells is optional, since renderers ignore it, but aligned columns are much easier to read and review in a diff.
+      </p>
+
+      <h2 className={h2}>Column alignment</h2>
+      <p className={prose}>
+        Colons in the separator row set the alignment. A colon on the left means left aligned, a colon on the right means right aligned, and colons on both sides center the column. With no colons the renderer uses its default, which is left aligned in most themes.
+      </p>
+      <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">
+{`| item | qty | price |
+| :--- | :-: | ----: |
+| pen  |  2  |  1.50 |`}
+      </pre>
+      <p className={prose}>
+        Right alignment is the usual choice for numbers, because the digits line up.
+      </p>
+
+      <h2 className={h2}>Things that break tables</h2>
+      <ul className="list-disc pl-5 space-y-2">
+        <li className={prose}><strong>A pipe inside a cell.</strong> It ends the cell early. Write it as <code className={code}>{"\\|"}</code> to show a literal pipe. Inside inline code, GitHub still needs the backslash.</li>
+        <li className={prose}><strong>A line break inside a cell.</strong> Each row must be on one line. If you need a break, many renderers accept an HTML <code className={code}>{"<br>"}</code> tag in the cell, but this depends on the platform.</li>
+        <li className={prose}><strong>Merged cells.</strong> GFM tables cannot span columns or rows. If you need that layout, write the table in HTML.</li>
+        <li className={prose}><strong>A missing blank line before the table.</strong> In some renderers a table that directly follows a paragraph is read as part of the paragraph. Leave an empty line above it.</li>
+        <li className={prose}><strong>Rows with different cell counts.</strong> Extra cells may be dropped and missing cells left empty, depending on the renderer. Keep every row the same width.</li>
+      </ul>
+
+      <h2 className={h2}>Generate the table instead of typing it</h2>
+      <p className={prose}>
+        Most tables start life in a spreadsheet or a CSV file. Typing the pipes and dashes by hand is slow and easy to get wrong, especially once a cell changes and every row needs re-padding. The <Link href="/tools/markdown-table-generator" className="text-accent hover:underline">Markdown Table Generator</Link> takes pasted cells, treats the first row as the header, pads every column to the widest cell, escapes pipes, and lets you choose left, center or right alignment. Cells copied from Excel or Google Sheets are tab separated and are detected automatically. CSV with quoted cells that contain commas works too.
+      </p>
+      <p className={prose}>
+        If your data starts as JSON, convert it to CSV first with the <Link href="/tools/json-to-csv" className="text-accent hover:underline">JSON to CSV</Link> tool, then paste the result into the table generator.
+      </p>
+
+      <h2 className={h2}>Check the result</h2>
+      <p className={prose}>
+        Paste the output into a preview before committing it. The <Link href="/tools/markdown-preview" className="text-accent hover:underline">Markdown Preview</Link> tool renders GFM tables, so you can confirm the columns line up and the alignment is what you wanted. For the rest of the syntax, see the <Link href="/blog/markdown-cheat-sheet" className="text-accent hover:underline">Markdown cheat sheet</Link>.
+      </p>
+
+      <h2 className={h2}>A short checklist</h2>
+      <ul className="list-disc pl-5 space-y-2">
+        <li className={prose}>Header row, separator row, then data rows, each on one line.</li>
+        <li className={prose}>Leave a blank line above the table.</li>
+        <li className={prose}>Escape literal pipes with a backslash.</li>
+        <li className={prose}>Right align numeric columns.</li>
+        <li className={prose}>Keep very wide tables short. If a table scrolls sideways on mobile, consider a list instead.</li>
+      </ul>
+    </div>
+  );
+}
+
 function JwtExplained() {
   return (
     <div className="space-y-4">
@@ -5218,6 +5286,7 @@ export const POST_CONTENT: Record<string, React.ReactNode> = {
   "jwt-decoder-without-uploading-to-server": <JwtDecoderWithoutUploading />,
   "uuid-vs-ulid-vs-nanoid": <UuidVsUlidVsNanoid />,
   "jwt-explained": <JwtExplained />,
+  "markdown-tables-guide": <MarkdownTablesGuide />,
   "encodeuricomponent-vs-encodeuri": <EncodeUriComponentVsEncodeUri />,
   "common-json-errors": <CommonJsonErrors />,
   "regex-cheat-sheet-javascript": <RegexCheatSheet />,

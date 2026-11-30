@@ -14,6 +14,19 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "markdown-tables-guide",
+    title: "Markdown Tables: Syntax, Alignment, Escaping and How to Generate Them",
+    date: "2026-11-30",
+    excerpt:
+      "How GitHub-flavored Markdown tables work, how column alignment is written, what to do with pipes and long cells, and the fastest way to turn a spreadsheet into a table.",
+    tags: ["markdown", "docs", "github"],
+    readMinutes: 6,
+    relatedToolSlug: "markdown-table-generator",
+    relatedToolLabel: "Markdown Table Generator",
+    relatedToolHref: "/tools/markdown-table-generator",
+    relatedBlogSlugs: ["markdown-cheat-sheet", "json-to-csv"],
+  },
+  {
     slug: "cors-explained-for-developers",
     title: "CORS Explained for Developers: Why the Browser Blocks Your fetch (and How to Actually Fix It)",
     date: "2026-11-27",

@@ -379,3 +379,51 @@ export function textDiff(a: string, b: string): Result {
   result.unshift(`@@ ${added} addition(s), ${removed} removal(s) @@`);
   return result.join("\n");
 }
+
+/** Split one delimited line, honouring double-quoted cells with "" escapes. */
+function splitDelimited(line: string, delim: string): string[] {
+  const cells: string[] = [];
+  let cur = "";
+  let q = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (q) {
+      if (c === '"') {
+        if (line[i + 1] === '"') { cur += '"'; i++; } else q = false;
+      } else cur += c;
+    } else if (c === '"' && cur === "") q = true;
+    else if (c === delim) { cells.push(cur); cur = ""; }
+    else cur += c;
+  }
+  cells.push(cur);
+  return cells;
+}
+
+/**
+ * Turn pasted CSV, TSV or pipe-separated rows into an aligned GitHub-flavored Markdown table.
+ * The first row is the header. Delimiter: tab if the first line has one, else comma.
+ * mode: "left" | "center" | "right" sets column alignment.
+ */
+export function markdownTable(input: string, align = "left"): Result {
+  const lines = input.replace(/\r\n/g, "\n").split("\n").filter((l) => l.trim() !== "");
+  if (lines.length < 1) return { output: "", error: "Paste at least a header row" };
+  const first = lines[0];
+  const delim = first.includes("\t") ? "\t" : first.includes(",") ? "," : first.includes("|") ? "|" : ",";
+  let rows = lines.map((l) => splitDelimited(l, delim).map((c) => c.trim()));
+  if (delim === "|") {
+    rows = rows.map((r) => {
+      const t = [...r];
+      if (t[0] === "") t.shift();
+      if (t.length && t[t.length - 1] === "") t.pop();
+      return t;
+    });
+  }
+  const width = Math.max(...rows.map((r) => r.length));
+  const norm = rows.map((r) => Array.from({ length: width }, (_, i) => (r[i] ?? "").split("|").join("\\|")));
+  const widths = Array.from({ length: width }, (_, c) => Math.max(3, ...norm.map((r) => r[c].length)));
+  const fmt = (r: string[]) => "| " + r.map((c, i) => c.padEnd(widths[i])).join(" | ") + " |";
+  const rule = (w: number) =>
+    align === "center" ? ":" + "-".repeat(w - 2) + ":" : align === "right" ? "-".repeat(w - 1) + ":" : "-".repeat(w);
+  const sep = "| " + widths.map(rule).join(" | ") + " |";
+  return [fmt(norm[0]), sep, ...norm.slice(1).map(fmt)].join("\n");
+}

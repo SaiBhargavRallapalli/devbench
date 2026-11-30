@@ -32,6 +32,15 @@ const changelog: MonthGroup[] = [
     month: "November 2026",
     entries: [
       {
+        date: "November 30, 2026",
+        title: "Tools",
+        items: [
+          { tag: "new", text: "Markdown Table Generator: turn CSV, TSV or spreadsheet cells into an aligned Markdown table" },
+          { tag: "fixed", text: "HTML to Markdown now keeps headings, paragraphs and list items on separate lines, and converts code blocks, ordered lists, images and blockquotes" },
+          { tag: "improved", text: "26 tool pages now include how-to steps, a worked example and edge cases. The CSV to JSON description now states that values stay strings" },
+        ],
+      },
+      {
         date: "November 29, 2026",
         title: "Blog",
         items: [

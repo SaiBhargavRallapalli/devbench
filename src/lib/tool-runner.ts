@@ -85,6 +85,8 @@ export async function runTool(
         input,
         (options.mode as string) || "collapse"
       );
+    case "markdown-table-generator":
+      return engines.markdownTable(input, (options.align as string) || "left");
     case "string-reverse":
       return engines.reverseString(input);
     case "markdown-to-html":
