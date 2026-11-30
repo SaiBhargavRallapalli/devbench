@@ -52,9 +52,9 @@ export const pageContentJson: Record<string, ToolPageContent> = {
   "csv-to-json": {
     title: "CSV to JSON Converter — Free Online Tool",
     metaDescription:
-      "Convert CSV to JSON online with automatic header detection and type inference for numbers and booleans. Copy or download. No signup, 100% in your browser.",
+      "Convert CSV to JSON online. The header row becomes the keys, each row becomes an object. Copy or download. No signup, 100% in your browser.",
     openingParagraph:
-      "CSV to JSON reads a comma-separated file with a header row and outputs a JSON array of objects — one object per data row, with header fields as keys. Numbers and boolean values are automatically inferred. Paste CSV from Excel, Google Sheets, or a database export and get ready-to-use JSON instantly. Everything runs in your browser — nothing is uploaded.",
+      "CSV to JSON reads a comma-separated file with a header row and outputs a JSON array of objects — one object per data row, with header fields as keys. Values are kept as strings. Paste CSV from Excel, Google Sheets, or a database export and get ready-to-use JSON instantly. Everything runs in your browser — nothing is uploaded.",
   },
 
   "json-to-typescript": {

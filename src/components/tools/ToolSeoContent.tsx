@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getToolBySlug, CATEGORIES } from "@/lib/tools-registry";
 import IqTestContent from "@/components/tools/IqTestContent";
+import ToolExtraGuide from "@/components/tools/ToolExtraGuide";
 
 const prose =
   "text-sm text-muted-foreground leading-relaxed";
@@ -1192,8 +1193,8 @@ function CsvToJsonContent() {
       <h2 className={h2}>CSV to JSON conversion</h2>
       <p className={prose}>
         Parses a CSV file (with or without a header row) and converts it to a
-        JSON array of objects. Type inference is applied — numeric strings become
-        numbers, <code className="font-mono text-xs">true</code>/<code className="font-mono text-xs">false</code> become booleans. Useful for
+        JSON array of objects. Values are kept as strings, so numbers and{" "}
+        <code className="font-mono text-xs">true</code>/<code className="font-mono text-xs">false</code> stay as text until your own code converts them. Useful for
         importing spreadsheet exports into a JavaScript application or MongoDB.
       </p>
       <p className={prose}>
@@ -6794,6 +6795,10 @@ export const CONTENT_MAP: Record<string, React.FC> = {
 
 export default function ToolSeoContent({ slug }: { slug: string }) {
   const Content = CONTENT_MAP[slug];
-  if (Content) return <Content />;
-  return <ToolFallbackExplainer slug={slug} />;
+  return (
+    <>
+      {Content ? <Content /> : <ToolFallbackExplainer slug={slug} />}
+      <ToolExtraGuide slug={slug} />
+    </>
+  );
 }
