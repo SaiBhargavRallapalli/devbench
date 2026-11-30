@@ -427,3 +427,42 @@ export function markdownTable(input: string, align = "left"): Result {
   const sep = "| " + widths.map(rule).join(" | ") + " |";
   return [fmt(norm[0]), sep, ...norm.slice(1).map(fmt)].join("\n");
 }
+
+/**
+ * Pull emails, web links or IPv4 addresses out of pasted text.
+ * Duplicates are removed and first-seen order is kept. Works token by token, no network calls.
+ */
+export function extractFromText(input: string, mode = "emails"): Result {
+  const tokens = input
+    .split(/[\s<>()[\]{}"'`,;|]+/)
+    .map((t) => t.replace(/^[.:!?]+/, "").replace(/[.:!?]+$/, ""))
+    .filter((t) => t.length > 0);
+  const found: string[] = [];
+  for (const t of tokens) {
+    if (mode === "urls") {
+      const low = t.toLowerCase();
+      if ((low.startsWith("http://") || low.startsWith("https://")) && t.length > 8) found.push(t);
+    } else if (mode === "ipv4") {
+      const parts = t.split(".");
+      if (parts.length === 4 && parts.every((p) => /^\d{1,3}$/.test(p) && Number(p) <= 255)) found.push(t);
+    } else {
+      const at = t.indexOf("@");
+      if (at < 1 || at !== t.lastIndexOf("@")) continue;
+      const local = t.slice(0, at);
+      const domain = t.slice(at + 1);
+      const labels = domain.split(".");
+      const tld = labels[labels.length - 1];
+      if (
+        /^[A-Za-z0-9._%+-]+$/.test(local) &&
+        labels.length >= 2 &&
+        labels.every((l) => /^[A-Za-z0-9-]+$/.test(l)) &&
+        /^[A-Za-z]{2,}$/.test(tld)
+      ) {
+        found.push(t);
+      }
+    }
+  }
+  const unique = [...new Set(found)];
+  if (!unique.length) return { output: "", error: "Nothing found. Check the mode and the pasted text." };
+  return unique.join("\n");
+}

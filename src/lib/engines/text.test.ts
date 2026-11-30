@@ -212,3 +212,22 @@ describe("markdownTable", () => {
     expect(markdownTable("  ")).toEqual({ output: "", error: "Paste at least a header row" });
   });
 });
+
+describe("extractFromText", () => {
+  it("extracts unique emails", async () => {
+    const { extractFromText } = await import("./text");
+    expect(extractFromText("Mail ada@example.com, or <lin@mail.example.org>. Again: ada@example.com! bad@x and @no.com")).toBe("ada@example.com\nlin@mail.example.org");
+  });
+  it("extracts http and https links and trims trailing punctuation", async () => {
+    const { extractFromText } = await import("./text");
+    expect(extractFromText("See https://a.com/x?y=1. Also (http://b.org/p) and ftp://no.com", "urls")).toBe("https://a.com/x?y=1\nhttp://b.org/p");
+  });
+  it("extracts valid IPv4 only", async () => {
+    const { extractFromText } = await import("./text");
+    expect(extractFromText("from 10.0.0.1 to 192.168.1.255, not 300.1.1.1 or 1.2.3", "ipv4")).toBe("10.0.0.1\n192.168.1.255");
+  });
+  it("reports when nothing is found", async () => {
+    const { extractFromText } = await import("./text");
+    expect((extractFromText("hello", "urls") as { error?: string }).error).toContain("Nothing found");
+  });
+});

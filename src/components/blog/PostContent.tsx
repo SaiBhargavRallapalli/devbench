@@ -216,6 +216,49 @@ const out = records.map((r) => JSON.stringify(r)).join("\n");`}
   );
 }
 
+function ExtractEmailsUrlsFromText() {
+  return (
+    <div className="space-y-4">
+      <p className={prose}>
+        You have a log file, a support thread or an exported web page, and you need the list of email addresses, links or IP addresses inside it. The usual answer is a regular expression, and the usual result is a pattern that almost works. This guide explains why, and what a simpler approach looks like.
+      </p>
+
+      <h2 className={h2}>Why one big regex is a poor fit</h2>
+      <p className={prose}>
+        The full email format in the standards is far more permissive than what people actually use, and the full pattern that matches it is long and hard to read. Short patterns are easy to write but miss valid cases or match text that only looks like an address. URLs are worse, because punctuation that belongs to a sentence, such as a closing bracket or a full stop, is also legal inside a link. Nested quantifiers in complex patterns can also make matching very slow on certain inputs, which is a known source of denial-of-service bugs.
+      </p>
+
+      <h2 className={h2}>A token-based approach</h2>
+      <p className={prose}>
+        A more reliable way for everyday text is to split the input on whitespace and common separators such as brackets, quotes and commas, trim sentence punctuation from the ends of each piece, and then test each piece with a few simple checks.
+      </p>
+      <ul className="list-disc pl-5 space-y-2">
+        <li className={prose}><strong>Email:</strong> exactly one at sign, a local part made of letters, digits and a few symbols, a domain with at least one dot, and a letters-only ending of two or more characters.</li>
+        <li className={prose}><strong>Link:</strong> starts with <code className={code}>http://</code> or <code className={code}>https://</code> and has something after it.</li>
+        <li className={prose}><strong>IPv4:</strong> four parts separated by dots, each a number from 0 to 255.</li>
+      </ul>
+      <p className={prose}>
+        This misses unusual cases, such as addresses with quoted local parts or links without a scheme, but it rarely returns junk, and its behavior is easy to explain.
+      </p>
+
+      <h2 className={h2}>Clean the results</h2>
+      <p className={prose}>
+        Raw matches usually contain repeats. Keep the first occurrence of each and preserve the original order. After that you may want to sort the list, which the <Link href="/tools/line-sorter" className="text-accent hover:underline">Line Sorter</Link> does, or compare two lists with the <Link href="/tools/text-diff" className="text-accent hover:underline">Text Diff</Link> tool.
+      </p>
+
+      <h2 className={h2}>Try it</h2>
+      <p className={prose}>
+        The <Link href="/tools/extract-emails-urls" className="text-accent hover:underline">Email, URL and IP Extractor</Link> applies exactly these checks. Pick a mode, paste your text and copy the list. It checks only the shape of each item and does not contact any server. If you are building your own pattern, the <Link href="/tools/regex-tester" className="text-accent hover:underline">Regex Tester</Link> lets you try it on sample text first. Results from JSON data can be listed one per line with the <Link href="/blog/json-lines-ndjson-explained" className="text-accent hover:underline">JSON Lines</Link> format.
+      </p>
+
+      <h2 className={h2}>A note on use</h2>
+      <p className={prose}>
+        Pulling addresses out of text is easy. Using them is regulated. Many countries require consent before you send marketing email, and addresses in a log or support thread were shared for another purpose. Use extracted contact details only for the reason they were given to you.
+      </p>
+    </div>
+  );
+}
+
 function JwtExplained() {
   return (
     <div className="space-y-4">
@@ -5343,6 +5386,7 @@ export const POST_CONTENT: Record<string, React.ReactNode> = {
   "jwt-decoder-without-uploading-to-server": <JwtDecoderWithoutUploading />,
   "uuid-vs-ulid-vs-nanoid": <UuidVsUlidVsNanoid />,
   "jwt-explained": <JwtExplained />,
+  "extract-emails-urls-from-text": <ExtractEmailsUrlsFromText />,
   "json-lines-ndjson-explained": <JsonLinesExplained />,
   "markdown-tables-guide": <MarkdownTablesGuide />,
   "encodeuricomponent-vs-encodeuri": <EncodeUriComponentVsEncodeUri />,

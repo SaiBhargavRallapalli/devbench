@@ -14,6 +14,19 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "extract-emails-urls-from-text",
+    title: "How to Extract Emails, URLs and IP Addresses from Text",
+    date: "2026-11-30",
+    excerpt:
+      "Why one big regex is a poor way to find emails and links, what a simple token-based approach catches and misses, and how to clean the results.",
+    tags: ["text", "regex", "devtools"],
+    readMinutes: 5,
+    relatedToolSlug: "extract-emails-urls",
+    relatedToolLabel: "Email, URL and IP Extractor",
+    relatedToolHref: "/tools/extract-emails-urls",
+    relatedBlogSlugs: ["json-lines-ndjson-explained", "markdown-tables-guide"],
+  },
+  {
     slug: "json-lines-ndjson-explained",
     title: "JSON Lines (NDJSON) Explained: When It Beats a JSON Array",
     date: "2026-11-30",

@@ -97,6 +97,14 @@ export const pageContentText: Record<string, ToolPageContent> = {
       "Markdown Table Generator converts rows you copy from a spreadsheet or CSV file into a clean, aligned Markdown table. Paste the data with a header row, pick left, center or right alignment, and copy the result into a README, pull request or documentation page. Tabs, commas and quoted cells are handled, and pipe characters inside cells are escaped for you.",
   },
 
+  "extract-emails-urls": {
+    title: "Extract Emails, URLs and IPs from Text Online",
+    metaDescription:
+      "Pull email addresses, http and https links or IPv4 addresses out of any pasted text. Duplicates removed, one result per line. Free, no signup, in your browser.",
+    openingParagraph:
+      "Email, URL and IP Extractor scans pasted text and lists every email address, web link or IPv4 address it finds, one per line, with duplicates removed and the original order kept. Use it on log files, exported pages, meeting notes or support threads when you need a clean list. The text stays in your browser while the tool reads it.",
+  },
+
   "string-reverse": {
     title: "String Reverse — Reverse Any Text Online",
     metaDescription:
