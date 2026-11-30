@@ -57,9 +57,9 @@ export const faqsJson: Record<string, Faq[]> = {
 
   "csv-to-json": [
     { q: "Does the CSV need a header row?", a: "Yes, by default. The first row is used as the property names for each JSON object. If your CSV has no header row, enable 'No header' mode and the converter will use column indices (col0, col1, …) as keys." },
-    { q: "What delimiters are supported besides comma?", a: "The converter auto-detects tabs (TSV), semicolons (common in European locales where comma is the decimal separator), and pipes. You can also override the delimiter manually." },
+    { q: "What delimiters are supported besides comma?", a: "The converter splits on commas. Semicolon, tab and pipe separated files are not detected, so convert them to commas first. For tab separated data use the TSV to JSON tool." },
     { q: "How are quoted CSV fields handled?", a: "Fields enclosed in double quotes are unquoted, and doubled double quotes (\"\") inside a quoted field are unescaped to a single double quote. This follows RFC 4180 — the same parsing Excel uses." },
-    { q: "Does it infer data types?", a: "Yes. Values that look like integers or floats are converted to JSON numbers, and 'true'/'false' (case-insensitive) become JSON booleans. Empty fields become null. Disable type inference if you want all values as strings." },
+    { q: "Does it convert numbers and booleans?", a: "No. Every value is written as a JSON string, so 36 becomes \"36\" and true becomes \"true\". Convert the types in your own code after parsing if you need real numbers or booleans." },
     { q: "Is my CSV data safe to paste here?", a: "Yes. All conversion runs in your browser. No data is sent to any server." },
   ],
 
