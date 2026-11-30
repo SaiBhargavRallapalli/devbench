@@ -89,6 +89,8 @@ export async function runTool(
       return engines.markdownTable(input, (options.align as string) || "left");
     case "jsonl-converter":
       return engines.jsonlConvert(input);
+    case "extract-emails-urls":
+      return engines.extractFromText(input, (options.mode as string) || "emails");
     case "string-reverse":
       return engines.reverseString(input);
     case "markdown-to-html":

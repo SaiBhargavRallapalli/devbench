@@ -804,6 +804,22 @@ function renderOptions(
           </select>
         </div>
       );
+    case "extract-emails-urls":
+      return (
+        <div className="mb-4">
+          <label htmlFor="opt-extract-mode" className="text-sm font-medium mr-2">Find:</label>
+          <select
+            id="opt-extract-mode"
+            value={(options.mode as string) || "emails"}
+            onChange={(e) => setOption("mode", e.target.value)}
+            className={selectClass}
+          >
+            <option value="emails">Email addresses</option>
+            <option value="urls">Web links (http, https)</option>
+            <option value="ipv4">IPv4 addresses</option>
+          </select>
+        </div>
+      );
     case "whitespace-normalizer":
       return (
         <div className="mb-4">

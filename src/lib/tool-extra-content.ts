@@ -511,5 +511,24 @@ export const TOOL_EXTRA_CONTENT: Record<string, ToolExtraContent> = {
           "A top-level value that is not an array is only accepted as JSON Lines input, so wrap a single object in square brackets first if you want one line.",
           "Very large files are better converted with a command line tool such as jq, because the page holds everything in memory."
       ]
+  },
+  "extract-emails-urls": {
+      "howTo": [
+          "Paste the text you want to search into the input.",
+          "Choose what to find: email addresses, web links or IPv4 addresses.",
+          "Run the tool.",
+          "Copy the list. Each item appears once, one per line."
+      ],
+      "example": {
+          "input": "Mail ada@example.com or <lin@mail.example.org>. Again: ada@example.com",
+          "output": "ada@example.com\nlin@mail.example.org",
+          "caption": "The repeated address is listed once, and the brackets and the final full stop are not part of the results."
+      },
+      "notes": [
+          "Links must start with http:// or https://. Text such as www.example.com without a scheme is not matched.",
+          "IPv4 addresses are checked so each part is between 0 and 255. A value like 300.1.1.1 is skipped.",
+          "The tool checks the shape of the text only. It does not verify that an address or site exists.",
+          "If nothing is found, the tool says so instead of returning an empty box."
+      ]
   }
 };

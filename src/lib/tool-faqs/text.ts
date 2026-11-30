@@ -61,6 +61,15 @@ export const faqsText: Record<string, Faq[]> = {
     { q: "Does Markdown support multi-line cells or merged cells?", a: "No. Standard Markdown tables have one line per row and no merged cells. For complex layouts use HTML." },
   ],
 
+  "extract-emails-urls": [
+    { q: "What can the extractor find?", a: "Three things, chosen with the mode selector: email addresses, web links that start with http:// or https://, and IPv4 addresses written as four numbers from 0 to 255 separated by dots." },
+    { q: "Are duplicates removed?", a: "Yes. Each item is listed once, in the order it first appears in your text." },
+    { q: "Why was an address I expected not listed?", a: "The tool splits text on spaces and common separators such as brackets, quotes and commas, then checks each piece. An email needs one at sign, a plain local part and a domain with a dot and a letters-only ending. Links must start with http:// or https://. Links without a scheme, such as www.example.com, are not matched." },
+    { q: "What happens to punctuation after a link?", a: "A full stop, colon, question mark or exclamation mark at the very end of an item is removed, so a link at the end of a sentence is listed without the full stop. A question mark in the middle of a link is kept." },
+    { q: "Does it check that an address really exists?", a: "No. It only checks the shape of the text. It does not contact any server or verify that a mailbox or site is real." },
+    { q: "Should I use it to collect addresses for mailing?", a: "Only with permission. Sending marketing email to people who did not agree to it can break anti-spam laws in many countries." },
+  ],
+
   "string-reverse": [
     { q: "Does reversing preserve emoji?", a: "Most of the time. The reversal works on Unicode code points, so a single emoji such as \ud83c\udf89 stays intact. Emoji built from several code points, such as family or flag emoji, can come out broken or reordered." },
     { q: "What does the tool reverse?", a: "It reverses the whole text character by character, including line breaks, so the last character becomes the first. It does not have a separate mode for reversing only the order of lines." },

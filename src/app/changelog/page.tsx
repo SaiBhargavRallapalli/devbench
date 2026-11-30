@@ -35,6 +35,7 @@ const changelog: MonthGroup[] = [
         date: "November 30, 2026",
         title: "Tools",
         items: [
+          { tag: "new", text: "Email, URL and IP Extractor: list the email addresses, web links or IPv4 addresses in any pasted text" },
           { tag: "new", text: "JSON Lines Converter: convert a JSON array to JSON Lines (NDJSON) and back, with the line number of any error" },
           { tag: "new", text: "Markdown Table Generator: turn CSV, TSV or spreadsheet cells into an aligned Markdown table" },
           { tag: "fixed", text: "HTML to Markdown now keeps headings, paragraphs and list items on separate lines, and converts code blocks, ordered lists, images and blockquotes" },
