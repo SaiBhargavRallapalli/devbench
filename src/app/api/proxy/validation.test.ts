@@ -192,14 +192,17 @@ describe("ProxyRequestSchema", () => {
 });
 
 
-describe("connection-time DNS validation", () => {
-  it("rejects an address that turns private at socket lookup", async () => {
-    const { safeLookup } = await import("./validation");
-    const { lookup } = await import("dns/promises");
-    vi.mocked(lookup).mockResolvedValueOnce([{ address: "127.0.0.1", family: 4 }] as never);
-    const result = await new Promise<Error | null>((resolve) => {
-      safeLookup("rebinding.example", { all: true }, (error) => resolve(error));
-    });
-    expect(result?.message).toMatch(/private/);
+describe("DNS-over-HTTPS validation", () => {
+  it("rejects a hostname that resolves to a private address", async () => {
+    const { assertHostnameResolvesPublic } = await import("./validation");
+    const doh = { Answer: [{ data: "127.0.0.1", type: 1 }] };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({ ok: true, json: async () => doh }) as unknown as Response),
+    );
+    const result = await assertHostnameResolvesPublic("rebinding.example");
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error).toMatch(/private/);
+    vi.unstubAllGlobals();
   });
 });
