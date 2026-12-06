@@ -5417,7 +5417,85 @@ export default {
   );
 }
 
+function AddSubtractDaysFromDate() {
+  return (
+    <div className="space-y-4">
+      <p className={prose}>
+        &quot;Add 30 days to this date&quot; sounds like the simplest programming task there is, until January 31 meets February, or a daylight saving weekend quietly turns a day into 23 hours. Most wrong answers in date code come from three traps. Here is what they are, and the order of operations that avoids them.
+      </p>
+
+      <h2 className={h2}>Trap 1: a day is not 86,400 seconds</h2>
+      <p className={prose}>
+        The classic shortcut is <code className={code}>date + n * 24 * 60 * 60 * 1000</code>. That works for exact timestamps, but not for calendar dates. On the day clocks spring forward, a calendar day has 23 hours; on the day they fall back, 25. Add 86,400,000 milliseconds to the morning of a transition day and you land at 09:00 or 11:00, and a <code className={code}>getDate()</code> call can now read the wrong day.
+      </p>
+      <p className={prose}>
+        Calendar arithmetic sidesteps this by moving the date fields instead of the clock: advance the day-of-month and let the month and year roll over. The time of day stays put, and the date you read back is the date you expected.
+      </p>
+
+      <h2 className={h2}>Trap 2: months have different lengths</h2>
+      <p className={prose}>
+        Add one month to January 31 and there is no February 31. Two conventions exist:
+      </p>
+      <ul className={ul}>
+        <li><strong>Clamping:</strong> the result snaps to the last day of the shorter month, so January 31 + 1 month = February 28 (February 29 in a leap year). This is what <code className={code}>relativedelta</code> in Python and most calendar libraries do.</li>
+        <li><strong>Rolling:</strong> the extra days spill into the next month, so January 31 + 1 month = March 2 or 3. Raw JavaScript <code className={code}>setMonth()</code> does this by default.</li>
+      </ul>
+      <p className={prose}>
+        Neither is wrong, but mixing them inside one system is. The <Link href="/date-calculator" className="text-accent hover:underline">date calculator</Link> clamps month overflow, so the answer to &quot;January 31 plus one month&quot; is the last day of February, never a date in March.
+      </p>
+      <table className={table}>
+        <thead>
+          <tr>
+            <th className={th}>Start</th>
+            <th className={th}>Change</th>
+            <th className={th}>Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td className={td}>January 31, 2026</td><td className={td}>+ 1 month</td><td className={td}>February 28, 2026 (clamped)</td></tr>
+          <tr><td className={td}>January 31, 2024</td><td className={td}>+ 1 month</td><td className={td}>February 29, 2024 (leap year)</td></tr>
+          <tr><td className={td}>March 31, 2026</td><td className={td}>- 1 month</td><td className={td}>February 28, 2026 (clamped)</td></tr>
+          <tr><td className={td}>December 15, 2026</td><td className={td}>+ 90 days</td><td className={td}>March 15, 2027</td></tr>
+        </tbody>
+      </table>
+
+      <h2 className={h2}>Trap 3: leap years make a &quot;year&quot; variable</h2>
+      <p className={prose}>
+        A year is 365 or 366 days, so year arithmetic has the same edge case as months, once every four years: February 29 plus one year has no exact answer. Libraries disagree here too. Some clamp to February 28; the DevBench calculator rolls forward to March 1, matching what JavaScript does natively. If your system has a rule for this case, write it down, because finance and legal code will eventually hit it.
+      </p>
+
+      <h2 className={h2}>The order that keeps it sane</h2>
+      <p className={prose}>
+        When a change mixes units, apply calendar units before day units: years, then months (with clamping), then weeks and days. The order matters because months are not a fixed number of days. &quot;One month and 30 days from January 31&quot; gives a different answer depending on whether the month or the days are added first, and the calendar-first order is the one most people mean.
+      </p>
+
+      <h2 className={h2}>In JavaScript</h2>
+      <p className={prose}>
+        The same pattern the calculator uses, in a few lines:
+      </p>
+      <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">{`function shiftDate(start, { years = 0, months = 0, weeks = 0, days = 0 }) {
+  const d = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+  d.setFullYear(d.getFullYear() + years);
+  const origDay = d.getDate();
+  d.setMonth(d.getMonth() + months);
+  if (d.getDate() < origDay) d.setDate(0); // clamp month overflow
+  d.setDate(d.getDate() + weeks * 7 + days);
+  return d;
+}`}</pre>
+      <p className={prose}>
+        Working with instants rather than calendar dates, or across time zones, is a different problem. Use a timestamp library and read our guides to <Link href="/blog/unix-timestamps-explained" className="text-accent hover:underline">Unix timestamps</Link> and <Link href="/blog/timezones-dst-for-developers" className="text-accent hover:underline">time zones and DST</Link> first.
+      </p>
+
+      <h2 className={h2}>Try it</h2>
+      <p className={prose}>
+        The <Link href="/date-calculator" className="text-accent hover:underline">date calculator</Link> adds or subtracts years, months, weeks and days from any date and shows the weekday of the result, using the clamping rules above. To count the gap between two dates instead, use <Link href="/tools/days-between-dates" className="text-accent hover:underline">Days Between Dates</Link>; to skip weekends, the <Link href="/tools/business-day-calculator" className="text-accent hover:underline">Business Day Calculator</Link>; and to see which week of the year a date falls in, the <Link href="/tools/week-number-calculator" className="text-accent hover:underline">Week Number Calculator</Link>. Everything runs in your browser, and nothing you type is sent to a server.
+      </p>
+    </div>
+  );
+}
+
 export const POST_CONTENT: Record<string, React.ReactNode> = {
+  "add-subtract-days-from-date": <AddSubtractDaysFromDate />,
   "cors-explained-for-developers": <CorsExplainedForDevelopers />,
   "websocket-vs-polling": <WebsocketVsPolling />,
   "git-rebase-vs-merge-explained": <GitRebaseVsMergeExplained />,
