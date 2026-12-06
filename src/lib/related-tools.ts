@@ -38,9 +38,9 @@ const CURATED_RELATED: Partial<Record<string, readonly string[]>> = {
 
   "base64-encode": ["base64-decode", "url-encode", "text-to-hex", "base64-image"],
   "base64-decode": ["base64-encode", "url-decode", "hex-to-text", "base64-image"],
-  "url-encode": ["url-decode", "base64-encode", "html-entity-encode"],
-  "url-decode": ["url-encode", "base64-decode", "html-entity-decode"],
-  "html-entity-encode": ["html-entity-decode", "url-encode", "base64-encode"],
+  "url-encode": ["url-decode", "base64-encode", "html-entity-encode", "string-escape"],
+  "url-decode": ["url-encode", "base64-decode", "html-entity-decode", "string-escape"],
+  "html-entity-encode": ["html-entity-decode", "url-encode", "base64-encode", "string-escape"],
   "html-entity-decode": ["html-entity-encode", "url-decode", "base64-decode"],
   "text-to-hex": ["hex-to-text", "text-to-binary", "base64-encode"],
   "hex-to-text": ["text-to-hex", "binary-to-text", "base64-decode"],
@@ -73,7 +73,7 @@ const CURATED_RELATED: Partial<Record<string, readonly string[]>> = {
   rot13: ["morse-code", "base64-encode", "text-to-hex"],
   "morse-code": ["rot13", "text-to-hex", "base64-encode"],
 
-  "regex-tester": ["text-diff", "find-replace", "string-inspector", "markdown-preview"],
+  "regex-tester": ["text-diff", "find-replace", "string-inspector", "string-escape", "markdown-preview"],
   "text-diff": ["json-diff", "regex-tester", "find-replace", "xml-suite"],
   "px-to-rem": ["unit-converter", "color-converter", "css-minifier", "css-box-shadow"],
   "extract-emails-urls": ["find-replace", "line-sorter", "regex-tester", "url-parser"],
@@ -84,6 +84,7 @@ const CURATED_RELATED: Partial<Record<string, readonly string[]>> = {
   "word-counter": ["case-converter", "markdown-preview", "lorem-ipsum"],
   "slug-generator": ["case-converter", "url-encode", "word-counter"],
   "find-replace": ["regex-tester", "text-diff", "case-converter"],
+  "string-escape": ["url-encode", "url-decode", "base64-encode", "html-entity-encode", "regex-tester"],
   "string-inspector": ["regex-tester", "text-to-hex", "word-counter"],
   "line-sorter": ["find-replace", "whitespace-normalizer", "text-diff"],
   "whitespace-normalizer": ["line-sorter", "find-replace", "text-diff"],
@@ -95,7 +96,7 @@ const CURATED_RELATED: Partial<Record<string, readonly string[]>> = {
   "jwt-debugger": ["hash-generator", "base64-decode", "json-formatter"],
   "aes-encrypt-decrypt": ["hash-generator", "password-generator", "base64-encode"],
   "cron-parser": ["unix-timestamp", "timezone-converter", "epoch", "date-calculator"],
-  "unix-timestamp": ["timezone-converter", "days-between-dates", "cron-parser"],
+  "unix-timestamp": ["timezone-converter", "days-between-dates", "cron-parser", "date-pattern"],
   "timezone-converter": ["unix-timestamp", "days-between-dates", "date-calculator"],
   "semver-compare": ["hash-generator", "uuid-generator", "json-diff"],
   "curl-formatter": ["curl-to-fetch", "json-formatter", "url-parser", "dotenv-parser"],
@@ -137,9 +138,9 @@ const CURATED_RELATED: Partial<Record<string, readonly string[]>> = {
 
   "loan-emi-calculator": ["compound-interest", "gst-calculator", "percentage-calc"],
   "compound-interest": ["loan-emi-calculator", "percentage-calc", "gst-calculator"],
-  "gst-calculator": ["loan-emi-calculator", "tip-calculator", "percentage-calc"],
+  "gst-calculator": ["loan-emi-calculator", "tip-calculator", "percentage-calc", "profit-loss-calculator"],
   "tip-calculator": ["gst-calculator", "currency-converter", "percentage-calc"],
-  "percentage-calc": ["loan-emi-calculator", "compound-interest", "tip-calculator"],
+  "percentage-calc": ["loan-emi-calculator", "compound-interest", "tip-calculator", "profit-loss-calculator"],
 
   "bmi-calculator": ["body-fat-calculator", "calorie-calculator", "water-intake-calculator"],
   "calorie-calculator": ["bmi-calculator", "water-intake-calculator", "bmr-calculator"],
@@ -163,7 +164,7 @@ const CURATED_RELATED: Partial<Record<string, readonly string[]>> = {
 
   "bmr-calculator": ["calorie-calculator", "bmi-calculator", "water-intake-calculator"],
   "countdown-calculator": ["days-between-dates", "date-calculator", "age-calculator"],
-  "week-number-calculator": ["days-between-dates", "date-calculator", "unix-timestamp"],
+  "week-number-calculator": ["days-between-dates", "date-calculator", "unix-timestamp", "date-pattern"],
   "due-date-calculator": ["days-between-dates", "date-calculator", "age-calculator"],
 
   "background-remover": ["image-format-converter", "image-compressor", "image-resizer"],
