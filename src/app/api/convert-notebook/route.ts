@@ -197,6 +197,10 @@ export async function POST(req: NextRequest) {
     const message = err instanceof Error ? err.message : "Conversion failed. Please try again.";
     return NextResponse.json({ error: message }, { status: 500 });
   } finally {
-    await Promise.allSettled([unlink(ipynbPath), unlink(htmlPath)]);
+    // Files are only written on the jupyter path (fs.unlink is unavailable
+    // on Cloudflare Workers, where the Browser Rendering path runs in-memory).
+    if (shouldTryJupyter()) {
+      await Promise.allSettled([unlink(ipynbPath), unlink(htmlPath)]);
+    }
   }
 }
