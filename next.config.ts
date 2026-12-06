@@ -68,7 +68,9 @@ const nextConfig: NextConfig = {
   // jsdom / Chromium must stay external (native / large binaries).
   // Do NOT externalize isomorphic-dompurify — on Vercel, requiring it as an
   // external hits ERR_REQUIRE_ESM via @exodus/bytes and breaks /api/convert-notebook.
-  serverExternalPackages: ["jsdom", "@sparticuz/chromium", "puppeteer-core"],
+  serverExternalPackages: process.env.OPENNEXT_STUB
+    ? ["jsdom"]
+    : ["jsdom", "@sparticuz/chromium", "puppeteer-core"],
   // Chromium resolves its compressed binaries dynamically; Next's tracer
   // otherwise omits them from the Vercel function bundle.
   outputFileTracingIncludes: {
@@ -84,7 +86,14 @@ const nextConfig: NextConfig = {
   // @imgly/background-removal fetches its ONNX model files from CDN at runtime,
   // so no special bundler rules are needed — an empty turbopack block suppresses
   // the "webpack config present but no turbopack config" warning in Next.js 16.
-  turbopack: {},
+  turbopack: process.env.OPENNEXT_STUB
+    ? {
+        resolveAlias: {
+          "puppeteer-core": "./stubs/puppeteer-core-stub.ts",
+          "@sparticuz/chromium": "./stubs/chromium-stub.ts",
+        },
+      }
+    : {},
 
   async headers() {
     const immutableYear = [

@@ -13,7 +13,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx opennextjs-cloudflare build
+      - run: OPENNEXT_STUB=1 npx opennextjs-cloudflare build
       - name: smoke test with wrangler dev
         run: |
           npx wrangler dev --port 8788 &
