@@ -35,6 +35,7 @@ const changelog: MonthGroup[] = [
         date: "December 6, 2026",
         title: "Blog",
         items: [
+          { tag: "new", text: "New guide: How to Merge Images Side by Side, Stacked, or in a Grid, covering layouts, mixed sizes, gap and background, and PNG vs JPEG vs WebP" },
           { tag: "new", text: "New guide: How to Add or Subtract Days, Weeks and Months from a Date, covering month clamping, leap years and daylight saving traps" },
         ],
       },

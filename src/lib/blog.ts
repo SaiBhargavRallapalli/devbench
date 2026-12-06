@@ -14,6 +14,22 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "merge-images-side-by-side",
+    title: "How to Merge Images Side by Side, Stacked, or in a Grid",
+    date: "2026-12-06",
+    excerpt:
+      "Which layout fits before/after shots, screenshot strips and multi-photo collages, what happens when the photos are different sizes, how gap and background colour work, and when to pick PNG, JPEG or WebP for the merged file.",
+    tags: ["image", "guide", "reference"],
+    readMinutes: 5,
+    relatedToolSlug: "image-merger",
+    relatedToolLabel: "Image Merger",
+    relatedToolHref: "/tools/image-merger",
+    relatedBlogSlugs: [
+      "compress-photo-under-50kb-for-forms",
+      "choosing-privacy-first-online-developer-tools",
+    ],
+  },
+  {
     slug: "add-subtract-days-from-date",
     title: "How to Add or Subtract Days, Weeks and Months from a Date",
     date: "2026-12-06",
