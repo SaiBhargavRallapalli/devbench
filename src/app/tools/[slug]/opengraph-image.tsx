@@ -1,5 +1,14 @@
 import { ImageResponse } from "next/og";
-import { getToolBySlug, CATEGORIES } from "@/lib/tools-registry";
+import { getToolBySlug, CATEGORIES, TOOLS } from "@/lib/tools-registry";
+
+// Prerender every tool's OG image at build time. Without this the route is
+// dynamic: each crawler fetch executes the function (x-vercel-cache: MISS)
+// and the response's route-set Cache-Control beats our headers() rule, so it
+// is never CDN-cached. Static output takes the day-long Cache-Control from
+// headers() and serves as a CDN HIT like the root /opengraph-image.
+export function generateStaticParams() {
+  return TOOLS.map((tool) => ({ slug: tool.slug }));
+}
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";

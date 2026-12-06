@@ -97,7 +97,15 @@ const nextConfig: NextConfig = {
       // Long-lived public assets
       { source: "/pdfjs/:path*", headers: immutableYear },
       { source: "/icon.svg", headers: immutableYear },
-      { source: "/opengraph-image", headers: [{ key: "Cache-Control", value: "public, max-age=86400" }] },
+      // OG images: the generator routes otherwise execute per request (every
+      // crawler fetch MISSes the Vercel CDN). A day-long Cache-Control lets
+      // Vercel's CDN serve them as cache HITs — proven by the root
+      // /opengraph-image rule below, which is HIT in production.
+      // NOTE: `export const revalidate` on these routes is ignored by Next 16
+      // (verified on the PR preview: repeat requests stayed x-vercel-cache
+      // MISS), so the header is the working mechanism.
+      { source: "/:path*/opengraph-image", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=86400" }] },
+      { source: "/:path*/twitter-image", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=86400" }] },
       { source: "/manifest.webmanifest", headers: [{ key: "Cache-Control", value: "public, max-age=86400" }] },
       // Service worker must revalidate promptly after deploys
       { source: "/sw.js", headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }] },
