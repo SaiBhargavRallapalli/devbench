@@ -70,6 +70,7 @@
     "@axe-core/playwright": "^4.11.3",
     "@lhci/cli": "^0.15.1",
     "@next/bundle-analyzer": "^16.2.6",
+    "@opennextjs/cloudflare": "^1.20.20",
     "@playwright/test": "^1.52.0",
     "@tailwindcss/postcss": "^4",
     "@types/diff": "^7.0.2",
@@ -85,6 +86,7 @@
     "eslint-config-next": "16.2.4",
     "jsdom": "^26.1.0",
     "tailwindcss": "^4",
-    "vitest": "^3.2.4"
+    "vitest": "^3.2.4",
+    "wrangler": "^4.171.0"
   }
 }

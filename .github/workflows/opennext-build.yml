@@ -1,0 +1,24 @@
+name: opennext-build
+on:
+  push:
+    branches: [feat/opennext-cloudflare]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx opennextjs-cloudflare build
+      - name: smoke test with wrangler dev
+        run: |
+          npx wrangler dev --port 8788 &
+          sleep 25
+          for p in / /tools/gst-calculator /tools/gst-calculator/opengraph-image /playground /ads.txt; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:8788$p" || true)
+            echo "$p -> $code"
+          done
