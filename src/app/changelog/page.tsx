@@ -29,6 +29,18 @@ interface MonthGroup {
 
 const changelog: MonthGroup[] = [
   {
+    month: "December 2026",
+    entries: [
+      {
+        date: "December 6, 2026",
+        title: "Blog",
+        items: [
+          { tag: "new", text: "New guide: How to Add or Subtract Days, Weeks and Months from a Date, covering month clamping, leap years and daylight saving traps" },
+        ],
+      },
+    ],
+  },
+  {
     month: "November 2026",
     entries: [
       {

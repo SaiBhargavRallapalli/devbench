@@ -14,6 +14,19 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "add-subtract-days-from-date",
+    title: "How to Add or Subtract Days, Weeks and Months from a Date",
+    date: "2026-12-06",
+    excerpt:
+      "Why adding 86,400 seconds breaks on daylight saving weekends, what happens when you add a month to January 31, how leap years change the answer, and the order of operations that keeps date math predictable.",
+    tags: ["date", "javascript", "reference"],
+    readMinutes: 6,
+    relatedToolSlug: "date-calculator",
+    relatedToolLabel: "Date Calculator",
+    relatedToolHref: "/date-calculator",
+    relatedBlogSlugs: ["timezones-dst-for-developers", "unix-timestamps-explained"],
+  },
+  {
     slug: "px-vs-rem-vs-em",
     title: "px vs rem vs em: Which CSS Unit to Use and How to Convert",
     date: "2026-11-30",
