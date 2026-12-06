@@ -5494,7 +5494,84 @@ function AddSubtractDaysFromDate() {
   );
 }
 
+function MergeImagesSideBySide() {
+  return (
+    <div className="space-y-4">
+      <p className={prose}>
+        Before-and-after photos, price comparisons, a receipt next to the invoice, four screenshots stitched into one strip: combining pictures into a single image is one of those jobs that comes up constantly, and most online tools make you upload your photos to a server to do it. Here is how to pick the right layout, what to watch for with mixed sizes, and which output format to choose.
+      </p>
+
+      <h2 className={h2}>Pick the layout for the job</h2>
+      <p className={prose}>
+        Three layouts cover almost every case:
+      </p>
+      <ul className={ul}>
+        <li><strong className="text-foreground">Side by side (horizontal)</strong> for comparisons: before/after edits, two product options, a screenshot next to the real page. Readers scan left to right, so put the &quot;before&quot; or the reference image first.</li>
+        <li><strong className="text-foreground">Stacked (vertical)</strong> for sequences: a chat conversation, a long receipt, or steps of a process. Vertical strips also survive social feeds better, because the combined image stays narrow enough to read on a phone.</li>
+        <li><strong className="text-foreground">Grid (two columns)</strong> when you have three or more photos of equal weight: a set of product shots, event photos, or a small portfolio. Two columns keep every image large enough to see detail.</li>
+      </ul>
+
+      <h2 className={h2}>What happens when the photos are different sizes</h2>
+      <p className={prose}>
+        Real photo sets are never uniform: one is 4000×3000 from a phone, another is a 1200×800 screenshot. A merger has to normalise them somehow, and the rule decides whether faces look stretched or tiny. The <Link href="/tools/image-merger" className="text-accent hover:underline">image merger</Link> scales proportionally, never stretches, and follows one rule per layout:
+      </p>
+      <table className={table}>
+        <thead>
+          <tr>
+            <th className={th}>Layout</th>
+            <th className={th}>Normalising rule</th>
+            <th className={th}>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td className={td}>Side by side</td><td className={td}>Every image is scaled to the height of the tallest one</td><td className={td}>3000px-tall photo + 800px-tall screenshot: both end up 3000px tall</td></tr>
+          <tr><td className={td}>Stacked</td><td className={td}>Every image is scaled to the width of the widest one</td><td className={td}>4000px-wide photo + 1200px-wide screenshot: both end up 4000px wide</td></tr>
+          <tr><td className={td}>Grid</td><td className={td}>Each image is scaled to its column&apos;s width; each row takes the tallest scaled height</td><td className={td}>A wide banner and a square icon in one row: the row is as tall as the scaled banner</td></tr>
+        </tbody>
+      </table>
+      <p className={prose}>
+        Scaling up the smallest image keeps the strip even, but it can enlarge a low-resolution screenshot until it looks soft. If one image is much smaller than the rest, either accept the softness or resize the big ones down first with the <Link href="/tools/image-resizer" className="text-accent hover:underline">image resizer</Link>, which also keeps the merged file smaller.
+      </p>
+
+      <h2 className={h2}>Gap and background colour</h2>
+      <p className={prose}>
+        The gap is the space between images, in pixels (8px by default). The background colour fills that gap and everything else the photos do not cover, including the transparent areas of any PNG you merge. That means the merged file is never transparent: pick white for documents and print, or a dark colour when the strip will sit on a dark website or slide.
+      </p>
+
+      <h2 className={h2}>PNG, JPEG or WebP for the merged file</h2>
+      <table className={table}>
+        <thead>
+          <tr>
+            <th className={th}>Format</th>
+            <th className={th}>Best for</th>
+            <th className={th}>Watch out for</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td className={td}>PNG</td><td className={td}>Screenshots, text, line art, anything with sharp edges</td><td className={td}>Largest files; no quality setting, it is always lossless</td></tr>
+          <tr><td className={td}>JPEG</td><td className={td}>Photos and collages where file size matters</td><td className={td}>Blurs fine text at low quality; use the quality slider (0.92 is a good default)</td></tr>
+          <tr><td className={td}>WebP</td><td className={td}>The middle ground: smaller than PNG, cleaner than JPEG at the same size</td><td className={td}>Some older tools cannot open it</td></tr>
+        </tbody>
+      </table>
+      <p className={prose}>
+        Rule of thumb: screenshots and receipts go out as PNG, photo collages as JPEG or WebP. If the merged PNG comes out too big for a form or email, run it through the <Link href="/tools/image-compressor" className="text-accent hover:underline">image compressor</Link> or convert it with the <Link href="/tools/image-format-converter" className="text-accent hover:underline">format converter</Link> instead of re-merging at a lower quality.
+      </p>
+
+      <h2 className={h2}>One hard limit: canvas size</h2>
+      <p className={prose}>
+        Browsers cap how big a single canvas can be. The merger stops at 16,384 pixels per side and about 50 megapixels in total, because bigger outputs crash tabs. Ten 12-megapixel phone photos side by side would produce a strip roughly 40,000 pixels wide, well past that cap. The fix is to resize the photos first: four 4000×3000 photos shrunk to 1200×900 each merge into a roughly 4800×900 strip that still looks sharp on any screen.
+      </p>
+
+      <h2 className={h2}>Try it</h2>
+      <p className={prose}>
+        The <Link href="/tools/image-merger" className="text-accent hover:underline">image merger</Link> combines two or more PNG, JPEG, WebP, GIF or BMP files side by side, stacked, or in a grid. Drag or use the arrows to reorder, set the gap and background, preview, and download as PNG, JPEG or WebP. To turn the result into a document, the <Link href="/tools/image-to-pdf" className="text-accent hover:underline">image to PDF converter</Link> is one step further. Everything runs in your browser, and your photos are never uploaded to a server.
+      </p>
+    </div>
+  );
+}
+
 export const POST_CONTENT: Record<string, React.ReactNode> = {
+  "merge-images-side-by-side": <MergeImagesSideBySide />,
   "add-subtract-days-from-date": <AddSubtractDaysFromDate />,
   "cors-explained-for-developers": <CorsExplainedForDevelopers />,
   "websocket-vs-polling": <WebsocketVsPolling />,
