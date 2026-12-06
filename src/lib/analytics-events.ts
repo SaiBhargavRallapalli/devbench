@@ -1,5 +1,9 @@
 // Copyright (c) 2026 DevBench contributors. MIT License.
-import { track } from "@vercel/analytics";
+// Vercel Analytics was removed for the Cloudflare migration (its events
+// endpoint does not exist off-Vercel; Cloudflare Web Analytics covers page
+// views via edge injection). Keep the call surface as a no-op so tool code
+// stays unchanged.
+const track = (_event: string, _props?: EventProps): void => {};
 
 // Vercel Analytics constrains property values to primitives. Keep the surface
 // narrow so we don't accidentally try to send objects or arrays.

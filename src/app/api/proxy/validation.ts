@@ -1,6 +1,3 @@
-import { lookup } from "dns/promises";
-import { Agent } from "undici";
-import type { LookupFunction } from "node:net";
 import { z } from "zod";
 
 export const MAX_URL_LENGTH = 2048;
@@ -114,9 +111,11 @@ export async function assertHostnameResolvesPublic(
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   if (isIpHostname(hostname)) return { ok: true };
 
+  // DNS-over-HTTPS: works identically on Node (Vercel) and Cloudflare Workers,
+  // unlike node:dns which Workers do not provide.
   let records: Array<{ address: string; family: number }>;
   try {
-    records = await lookup(hostname, { all: true, verbatim: true });
+    records = await lookupPublicIps(hostname);
   } catch {
     return { ok: false, error: "Could not resolve hostname." };
   }
@@ -198,16 +197,27 @@ export const ProxyRequestSchema = z.object({
 
 export type ProxyRequest = z.infer<typeof ProxyRequestSchema>;
 
-/** Validate the addresses used by the actual socket, not a separate DNS check.
- * This closes the DNS-check/fetch race while keeping the hostname for TLS. */
-export const safeLookup: LookupFunction = (hostname, options, callback) => {
-  lookup(hostname, { all: true, verbatim: true }).then((records) => {
-    if (!records.length || records.some(({ address }) => isBlockedHost(address))) {
-      callback(new Error("Hostname resolves to a private/internal address."), []);
-      return;
+/**
+ * Resolve A + AAAA records via Cloudflare's DNS-over-HTTPS endpoint.
+ * Runtime-neutral (undici's custom `lookup` connector is not available on
+ * Workers); Workers egress cannot reach private ranges at the network layer,
+ * so the pre-flight check plus platform isolation keeps SSRF blocked.
+ */
+async function lookupPublicIps(
+  hostname: string,
+): Promise<Array<{ address: string; family: number }>> {
+  const records: Array<{ address: string; family: number }> = [];
+  for (const type of ["A", "AAAA"] as const) {
+    const res = await fetch(
+      `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(hostname)}&type=${type}`,
+      { headers: { accept: "application/dns-json" } },
+    );
+    if (!res.ok) continue;
+    const data = (await res.json()) as { Answer?: Array<{ data: string; type: number }> };
+    for (const answer of data.Answer ?? []) {
+      if (answer.type === 1) records.push({ address: answer.data, family: 4 });
+      if (answer.type === 28) records.push({ address: answer.data, family: 6 });
     }
-    if (options.all) callback(null, records);
-    else callback(null, records[0].address, records[0].family);
-  }, (error: NodeJS.ErrnoException) => callback(error, []));
-};
-export const publicNetworkDispatcher = new Agent({ connect: { lookup: safeLookup } });
+  }
+  return records;
+}

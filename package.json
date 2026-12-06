@@ -23,13 +23,12 @@
     "devbench-cli": "./scripts/devbench-cli.mjs"
   },
   "dependencies": {
+    "@cloudflare/puppeteer": "^2.0.1",
     "@ffmpeg/ffmpeg": "^0.12.10",
     "@ffmpeg/util": "^0.12.2",
     "@imgly/background-removal": "^1.7.0",
     "@monaco-editor/react": "^4.7.0",
     "@sparticuz/chromium": "^147.0.0",
-    "@vercel/analytics": "^2.0.1",
-    "@vercel/speed-insights": "^2.0.0",
     "ajv": "^8.20.0",
     "diff": "^9.0.0",
     "exifr": "^7.1.3",
