@@ -7,8 +7,6 @@ import { TOOLS } from "@/lib/tools-registry";
 import LazyCommandPalette from "@/components/LazyCommandPalette";
 import DevbenchClientProviders from "@/components/DevbenchClientProviders";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import JsonLd from "@/components/JsonLd";
 import StatusToastHost from "@/components/StatusToastHost";
 import ConsentBanner from "@/components/ConsentBanner";
@@ -174,8 +172,6 @@ export default function RootLayout({
         <ServiceWorkerRegister />
         <StatusToastHost />
         <ConsentBanner />
-        <Analytics />
-        <SpeedInsights />
       </body>
       {/* AdSense — afterInteractive keeps FCP/LCP clean while still exposing the client tag for crawlers */}
       <Script

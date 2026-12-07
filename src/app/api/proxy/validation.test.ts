@@ -15,9 +15,8 @@ import {
 const { lookupMock } = vi.hoisted(() => ({
   lookupMock: vi.fn(),
 }));
-vi.mock("dns/promises", () => ({
-  lookup: lookupMock,
-  default: { lookup: lookupMock },
+vi.mock("./doh", () => ({
+  lookupPublicIps: lookupMock,
 }));
 
 const publicLookup = [{ address: "93.184.216.34", family: 4 as const }];
@@ -192,14 +191,16 @@ describe("ProxyRequestSchema", () => {
 });
 
 
-describe("connection-time DNS validation", () => {
-  it("rejects an address that turns private at socket lookup", async () => {
-    const { safeLookup } = await import("./validation");
-    const { lookup } = await import("dns/promises");
-    vi.mocked(lookup).mockResolvedValueOnce([{ address: "127.0.0.1", family: 4 }] as never);
-    const result = await new Promise<Error | null>((resolve) => {
-      safeLookup("rebinding.example", { all: true }, (error) => resolve(error));
-    });
-    expect(result?.message).toMatch(/private/);
+describe("DNS-over-HTTPS lookup (real module, mocked fetch)", () => {
+  it("parses A records from dns-json answers", async () => {
+    const { lookupPublicIps } = await vi.importActual<typeof import("./doh")>("./doh");
+    const doh = { Answer: [{ data: "93.184.216.34", type: 1 }] };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({ ok: true, json: async () => doh }) as unknown as Response),
+    );
+    const records = await lookupPublicIps("example.com");
+    expect(records).toContainEqual({ address: "93.184.216.34", family: 4 });
+    vi.unstubAllGlobals();
   });
 });

@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { exec } from "child_process";
 import { promisify } from "util";
-import { writeFile, readFile, unlink } from "fs/promises";
+import { writeFile, readFile, unlink, mkdtemp, rmdir } from "fs/promises";
 import { join } from "path";
 import { tmpdir } from "os";
-import { randomBytes } from "crypto";
 import { notebookToHtml, type Notebook } from "@/lib/notebook-to-html";
 import { clientIp, createAsyncRateLimiter, isAllowedOrigin } from "@/lib/api-guard";
 
@@ -47,10 +46,24 @@ export function parseNotebookJson(raw: string): Notebook | null {
 export function shouldTryJupyter(): boolean {
   if (process.env.DEVBENCH_SKIP_JUPYTER === "1") return false;
   if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME) return false;
+  // Cloudflare Workers have no child_process; use the Browser Rendering path.
+  if (typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers") return false;
   return true;
 }
 
 async function getBrowser() {
+  // Cloudflare Workers: render with the Browser Rendering binding (Chromium
+  // cannot run inside a Worker; @cloudflare/puppeteer drives a remote browser).
+  try {
+    const { getCloudflareContext } = await import("@opennextjs/cloudflare");
+    const { env } = await getCloudflareContext({ async: true });
+    if ((env as Record<string, unknown> | undefined)?.BROWSER) {
+      const puppeteer = await import("@cloudflare/puppeteer");
+      return puppeteer.default.launch((env as { BROWSER: never }).BROWSER);
+    }
+  } catch {
+    // Not running on Cloudflare — fall through to the Vercel/local path.
+  }
   // On Vercel / serverless: use the bundled compressed Chromium.
   // On a Linux server with a system Chromium: set CHROMIUM_PATH env var.
   // Falls back to sparticuz in all other cases.
@@ -86,10 +99,11 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const id = randomBytes(8).toString("hex");
-  const base = join(tmpdir(), `nb-${id}`);
-  const ipynbPath = `${base}.ipynb`;
-  const htmlPath = `${base}.html`;
+  // Temp paths are created with mkdtemp (atomic, 0700) on the jupyter path
+  // only; the Browser Rendering path on Workers runs fully in-memory.
+  let tempDir = "";
+  let ipynbPath = "";
+  let htmlPath = "";
 
   try {
     const form = await req.formData();
@@ -110,7 +124,6 @@ export async function POST(req: NextRequest) {
     }
 
     const ipynbBuffer = Buffer.from(bytes);
-    await writeFile(ipynbPath, ipynbBuffer);
 
     // Step 1: ipynb → HTML
     // Prefer jupyter nbconvert on bare-metal hosts (better fidelity).
@@ -119,6 +132,10 @@ export async function POST(req: NextRequest) {
     let jupyterAvailable = false;
 
     if (shouldTryJupyter()) {
+      tempDir = await mkdtemp(join(tmpdir(), "nb-"));
+      ipynbPath = join(tempDir, "notebook.ipynb");
+      htmlPath = join(tempDir, "notebook.html");
+      await writeFile(ipynbPath, ipynbBuffer);
       jupyterAvailable = await execAsync(
         `jupyter nbconvert --to html --output "${htmlPath}" "${ipynbPath}"`,
         { timeout: 120_000 },
@@ -183,6 +200,11 @@ export async function POST(req: NextRequest) {
     const message = err instanceof Error ? err.message : "Conversion failed. Please try again.";
     return NextResponse.json({ error: message }, { status: 500 });
   } finally {
-    await Promise.allSettled([unlink(ipynbPath), unlink(htmlPath)]);
+    // Files are only written on the jupyter path (fs.unlink is unavailable
+    // on Cloudflare Workers, where the Browser Rendering path runs in-memory).
+    if (tempDir) {
+      await Promise.allSettled([unlink(ipynbPath), unlink(htmlPath)]);
+      await rmdir(tempDir).catch(() => {});
+    }
   }
 }

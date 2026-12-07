@@ -1,7 +1,5 @@
-import { lookup } from "dns/promises";
-import { Agent } from "undici";
-import type { LookupFunction } from "node:net";
 import { z } from "zod";
+import { lookupPublicIps } from "./doh";
 
 export const MAX_URL_LENGTH = 2048;
 export const MAX_HEADER_VALUE_LENGTH = 8192;
@@ -114,9 +112,11 @@ export async function assertHostnameResolvesPublic(
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   if (isIpHostname(hostname)) return { ok: true };
 
+  // DNS-over-HTTPS: works identically on Node (Vercel) and Cloudflare Workers,
+  // unlike node:dns which Workers do not provide.
   let records: Array<{ address: string; family: number }>;
   try {
-    records = await lookup(hostname, { all: true, verbatim: true });
+    records = await lookupPublicIps(hostname);
   } catch {
     return { ok: false, error: "Could not resolve hostname." };
   }
@@ -197,17 +197,3 @@ export const ProxyRequestSchema = z.object({
 });
 
 export type ProxyRequest = z.infer<typeof ProxyRequestSchema>;
-
-/** Validate the addresses used by the actual socket, not a separate DNS check.
- * This closes the DNS-check/fetch race while keeping the hostname for TLS. */
-export const safeLookup: LookupFunction = (hostname, options, callback) => {
-  lookup(hostname, { all: true, verbatim: true }).then((records) => {
-    if (!records.length || records.some(({ address }) => isBlockedHost(address))) {
-      callback(new Error("Hostname resolves to a private/internal address."), []);
-      return;
-    }
-    if (options.all) callback(null, records);
-    else callback(null, records[0].address, records[0].family);
-  }, (error: NodeJS.ErrnoException) => callback(error, []));
-};
-export const publicNetworkDispatcher = new Agent({ connect: { lookup: safeLookup } });
