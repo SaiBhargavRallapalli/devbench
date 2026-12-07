@@ -5,9 +5,8 @@ import { NextRequest } from "next/server";
 const { lookupMock } = vi.hoisted(() => ({
   lookupMock: vi.fn(async () => [{ address: "93.184.216.34", family: 4 as const }]),
 }));
-vi.mock("dns/promises", () => ({
-  lookup: lookupMock,
-  default: { lookup: lookupMock },
+vi.mock("./doh", () => ({
+  lookupPublicIps: lookupMock,
 }));
 
 function makeRequest(body: unknown, ip = "1.2.3.4", origin?: string | null) {
