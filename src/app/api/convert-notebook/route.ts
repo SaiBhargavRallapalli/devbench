@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { exec } from "child_process";
 import { promisify } from "util";
-import { writeFile, readFile, unlink } from "fs/promises";
+import { writeFile, readFile, unlink, mkdtemp, rmdir } from "fs/promises";
 import { join } from "path";
 import { tmpdir } from "os";
-import { randomBytes } from "crypto";
 import { notebookToHtml, type Notebook } from "@/lib/notebook-to-html";
 import { clientIp, createAsyncRateLimiter, isAllowedOrigin } from "@/lib/api-guard";
 
@@ -100,10 +99,11 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const id = randomBytes(8).toString("hex");
-  const base = join(tmpdir(), `nb-${id}`);
-  const ipynbPath = `${base}.ipynb`;
-  const htmlPath = `${base}.html`;
+  // Temp paths are created with mkdtemp (atomic, 0700) on the jupyter path
+  // only; the Browser Rendering path on Workers runs fully in-memory.
+  let tempDir = "";
+  let ipynbPath = "";
+  let htmlPath = "";
 
   try {
     const form = await req.formData();
@@ -132,6 +132,9 @@ export async function POST(req: NextRequest) {
     let jupyterAvailable = false;
 
     if (shouldTryJupyter()) {
+      tempDir = await mkdtemp(join(tmpdir(), "nb-"));
+      ipynbPath = join(tempDir, "notebook.ipynb");
+      htmlPath = join(tempDir, "notebook.html");
       await writeFile(ipynbPath, ipynbBuffer);
       jupyterAvailable = await execAsync(
         `jupyter nbconvert --to html --output "${htmlPath}" "${ipynbPath}"`,
@@ -199,8 +202,9 @@ export async function POST(req: NextRequest) {
   } finally {
     // Files are only written on the jupyter path (fs.unlink is unavailable
     // on Cloudflare Workers, where the Browser Rendering path runs in-memory).
-    if (shouldTryJupyter()) {
+    if (tempDir) {
       await Promise.allSettled([unlink(ipynbPath), unlink(htmlPath)]);
+      await rmdir(tempDir).catch(() => {});
     }
   }
 }
