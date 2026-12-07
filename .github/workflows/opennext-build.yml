@@ -1,7 +1,9 @@
 name: opennext-build
 on:
   push:
-    branches: [feat/opennext-cloudflare]
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 jobs:
   build:
