@@ -25,7 +25,7 @@ export const pageContentPdf: Record<string, ToolPageContent> = {
   },
 
   "split-pdf": {
-    title: "Split PDF — Extract Pages Online Free",
+    title: "Split PDF Online Free — Extract Pages Instantly",
     metaDescription:
       "Split a PDF into individual pages online — each page saved as a separate PDF in a ZIP. No upload, no signup, 100% client-side in your browser.",
     openingParagraph:

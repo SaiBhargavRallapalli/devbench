@@ -26,7 +26,7 @@ export const pageContentDev: Record<string, ToolPageContent> = {
   },
 
   "hash-generator": {
-    title: "Hash Generator — MD5, SHA-1, SHA-256 Online",
+    title: "Hash Generator — MD5, SHA-1, SHA-256, SHA-512 Online",
     metaDescription:
       "Generate MD5, SHA-1, SHA-256, and SHA-512 hashes online. Hash any text or file instantly, compare hashes, client-side only. No signup. Runs 100% in your browser.",
     openingParagraph:

@@ -154,7 +154,7 @@ export const pageContentText: Record<string, ToolPageContent> = {
   },
 
   "unicode-checker": {
-    title: "Unicode Checker — Inspect Characters & Codepoints Online",
+    title: "Unicode Checker — Inspect Characters & Codepoints (Free)",
     metaDescription:
       "Inspect every character: Unicode codepoint, name, category, script, UTF-8 bytes, HTML entity. Detects invisible and dangerous characters. No signup, browser-only.",
     openingParagraph:

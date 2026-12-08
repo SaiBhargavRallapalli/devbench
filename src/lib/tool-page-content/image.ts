@@ -98,7 +98,7 @@ export const pageContentImage: Record<string, ToolPageContent> = {
   },
 
   "image-merger": {
-    title: "Merge Images Online — Combine Photos Side by Side, Free",
+    title: "Merge Images Online Free — Combine Photos Side by Side",
     metaDescription:
       "Merge images online — combine two or more photos side by side, stacked, or in a grid. Reorder, set gap and background, download PNG/JPEG/WebP. 100% in your browser.",
     openingParagraph:
