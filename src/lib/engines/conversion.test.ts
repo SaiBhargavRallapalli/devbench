@@ -3,6 +3,7 @@ import {
   convertTemperature,
   convertBytes,
   numberToWords,
+  numberToWordsAdvanced,
   toRomanNumeral,
   fromRomanNumeral,
 } from "./conversion";
@@ -160,5 +161,36 @@ describe("pxRemConvert", () => {
     expect((pxRemConvert("abc") as { error?: string }).error).toContain("Cannot read");
     expect((pxRemConvert("base=0\n1px") as { error?: string }).error).toContain("base");
     expect((pxRemConvert("") as { error?: string }).error).toBeTruthy();
+  });
+});
+
+describe("numberToWordsAdvanced", () => {
+  const f = (i: string, o = {}) => str(numberToWordsAdvanced(i, o));
+  it("international plain", () => {
+    expect(f("35560")).toBe("thirty-five thousand five hundred and sixty");
+    expect(f("1,234,567")).toBe("one million two hundred and thirty-four thousand five hundred and sixty-seven");
+  });
+  it("indian lakh and crore", () => {
+    expect(f("100000", { system: "indian" })).toBe("one lakh");
+    expect(f("12345678", { system: "indian" })).toBe("one crore twenty-three lakh forty-five thousand six hundred and seventy-eight");
+    expect(f("1000000000000", { system: "indian" })).toBe("one lakh crore");
+  });
+  it("currency cheque style", () => {
+    expect(f("1234.50", { style: "currency" })).toBe("One Thousand Two Hundred and Thirty-Four Rupees and Fifty Paise Only");
+    expect(f("1", { style: "currency", currency: "USD" })).toBe("One Dollar Only");
+    expect(f("0.01", { style: "currency" })).toBe("One Paisa Only");
+  });
+  it("ordinals", () => {
+    expect(f("21", { style: "ordinal" })).toBe("twenty-first");
+    expect(f("12", { style: "ordinal" })).toBe("twelfth");
+    expect(f("40", { style: "ordinal" })).toBe("fortieth");
+    expect(f("100", { style: "ordinal" })).toBe("one hundredth");
+  });
+  it("decimals, negatives and errors", () => {
+    expect(f("3.14")).toBe("three point one four");
+    expect(f("-5")).toBe("negative five");
+    expect(err(numberToWordsAdvanced("abc"))).toBeTruthy();
+    expect(err(numberToWordsAdvanced("1".repeat(22)))).toBeTruthy();
+    expect(err(numberToWordsAdvanced("1.234", { style: "currency" }))).toBeTruthy();
   });
 });

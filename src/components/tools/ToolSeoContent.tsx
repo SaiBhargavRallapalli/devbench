@@ -2249,8 +2249,18 @@ function NumberToWordsContent() {
         Converts any integer to its English word representation — for example{" "}
         <code className="font-mono text-xs">1,234,567</code> → &quot;one million
         two hundred and thirty-four thousand five hundred and sixty-seven&quot;.
-        Used in cheque/check writing, invoice generation, legal documents, and
-        accessibility labels for screen readers.
+        Whole numbers up to 21 digits and decimal fractions are supported.
+      </p>
+      <p className={prose}>
+        Three output formats cover the common uses: plain words for documents
+        and accessibility labels, cheque-style currency wording (&quot;One
+        Million Two Hundred and Thirty-Four Thousand Five Hundred and
+        Sixty-Seven Rupees Only&quot;, also available in dollars and cents),
+        and ordinals (&quot;twenty-first&quot;, &quot;one hundredth&quot;).
+        The numbering can follow the international system (million, billion)
+        or the Indian system — the same number in Indian mode reads
+        &quot;twelve lakh thirty-four thousand five hundred and
+        sixty-seven&quot;.
       </p>
     </Section>
   );

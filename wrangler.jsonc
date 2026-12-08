@@ -11,6 +11,14 @@
   "browser": {
     "binding": "BROWSER"
   },
+  "d1_databases": [
+    {
+      "binding": "devbench_ratings",
+      "database_name": "devbench-ratings",
+      "database_id": "18720d8a-10ad-48b0-8084-b6ea6435b0e6",
+      "migrations_dir": "migrations"
+    }
+  ],
   "triggers": {
     "crons": ["0 4 * * *"]
   }

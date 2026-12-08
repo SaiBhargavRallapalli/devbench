@@ -723,6 +723,43 @@ function renderOptions(
           })}
         </div>
       );
+    case "number-to-words":
+      return (
+        <div className="mb-4 flex flex-wrap items-center gap-3">
+          <label htmlFor="opt-ntw-system" className="text-sm font-medium">Numbering:</label>
+          <select
+            id="opt-ntw-system"
+            value={(options.system as string) || "international"}
+            onChange={(e) => setOption("system", e.target.value)}
+            className={selectClass}
+          >
+            <option value="international">International (million, billion)</option>
+            <option value="indian">Indian (lakh, crore)</option>
+          </select>
+          <label htmlFor="opt-ntw-style" className="text-sm font-medium">Format:</label>
+          <select
+            id="opt-ntw-style"
+            value={(options.style as string) || "words"}
+            onChange={(e) => setOption("style", e.target.value)}
+            className={selectClass}
+          >
+            <option value="words">Plain words</option>
+            <option value="currency">Currency (cheque style)</option>
+            <option value="ordinal">Ordinal (first, second)</option>
+          </select>
+          {options.style === "currency" && (
+            <select
+              aria-label="Currency"
+              value={(options.currency as string) || "INR"}
+              onChange={(e) => setOption("currency", e.target.value)}
+              className={selectClass}
+            >
+              <option value="INR">Rupees and paise</option>
+              <option value="USD">Dollars and cents</option>
+            </select>
+          )}
+        </div>
+      );
     case "string-escape":
       return (
         <div className="mb-4">

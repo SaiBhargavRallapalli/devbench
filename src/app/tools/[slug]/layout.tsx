@@ -6,6 +6,7 @@ import ToolSeoContent from "@/components/tools/ToolSeoContent";
 import ToolFaqSection from "@/components/tools/ToolFaqSection";
 import AffiliateRecommendations from "@/components/AffiliateRecommendations";
 import TrackToolVisit from "@/components/TrackToolVisit";
+import ToolRating from "@/components/ToolRating";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import CategoryBrowseMore from "@/components/CategoryBrowseMore";
@@ -161,6 +162,11 @@ export default async function ToolSlugLayout({
         />
       )}
       {children}
+      {tool && (
+        <div className="max-w-6xl mx-auto px-4 pt-4 w-full">
+          <ToolRating slug={slug} name={tool.name} />
+        </div>
+      )}
       {tool && (
         <div className="max-w-6xl mx-auto px-4 pb-6 w-full space-y-6 border-t border-border pt-8 mt-2">
           <CategoryBrowseMore

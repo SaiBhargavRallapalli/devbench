@@ -45,6 +45,116 @@ export function numberToWords(n: number): Result {
   return (neg ? "negative " : "") + numToWordsHelper(Math.abs(n));
 }
 
+export type NumberWordsOptions = {
+  system?: "international" | "indian";
+  style?: "words" | "currency" | "ordinal";
+  currency?: "INR" | "USD";
+};
+
+const BIG0 = BigInt(0);
+const BIG1 = BigInt(1);
+const BIG1000 = BigInt(1000);
+const BIG_CRORE = BigInt(10000000);
+const INTL_SCALES = ["", "thousand", "million", "billion", "trillion", "quadrillion", "quintillion"];
+const MAX_WORD_DIGITS = 21;
+
+function below1000(n: number): string {
+  return numToWordsHelper(n);
+}
+
+function intlWords(n: bigint): string {
+  if (n === BIG0) return "zero";
+  const parts: string[] = [];
+  let scale = 0;
+  while (n > BIG0) {
+    const group = Number(n % BIG1000);
+    if (group > 0) parts.unshift(below1000(group) + (INTL_SCALES[scale] ? " " + INTL_SCALES[scale] : ""));
+    n = n / BIG1000;
+    scale++;
+  }
+  return parts.join(" ");
+}
+
+function indianWords(n: bigint): string {
+  if (n === BIG0) return "zero";
+  const crore = n / BIG_CRORE;
+  const rest = Number(n % BIG_CRORE);
+  const parts: string[] = [];
+  if (crore > BIG0) parts.push(indianWords(crore) + " crore");
+  const lakh = Math.floor(rest / 100000);
+  const thousand = Math.floor((rest % 100000) / 1000);
+  const hundreds = rest % 1000;
+  if (lakh > 0) parts.push(below1000(lakh) + " lakh");
+  if (thousand > 0) parts.push(below1000(thousand) + " thousand");
+  if (hundreds > 0) parts.push(below1000(hundreds));
+  return parts.join(" ");
+}
+
+const ORDINAL_IRREGULAR: Record<string, string> = {
+  one: "first", two: "second", three: "third", five: "fifth", eight: "eighth",
+  nine: "ninth", twelve: "twelfth",
+};
+
+function toOrdinalWords(words: string): string {
+  const m = words.match(/^(.*?)([a-z]+)$/);
+  if (!m) return words;
+  const [, head, last] = m;
+  if (ORDINAL_IRREGULAR[last]) return head + ORDINAL_IRREGULAR[last];
+  if (last.endsWith("y")) return head + last.slice(0, -1) + "ieth";
+  return head + last + "th";
+}
+
+function titleCaseWords(words: string): string {
+  return words.replace(/[a-z]+/g, (w) => (w === "and" ? "and" : w[0].toUpperCase() + w.slice(1)));
+}
+
+/**
+ * Number to words with an international or Indian (lakh/crore) system, plus
+ * cheque-style currency wording and ordinals. Whole numbers up to 21 digits.
+ */
+export function numberToWordsAdvanced(input: string, opts: NumberWordsOptions = {}): Result {
+  const system = opts.system === "indian" ? "indian" : "international";
+  const style = opts.style ?? "words";
+  const raw = input.trim().replace(/[,\s_]/g, "");
+  if (!raw) return { output: "", error: "Enter a number, for example 35560." };
+  const m = raw.match(/^([+-]?)(\d+)(?:\.(\d+))?$/);
+  if (!m) return { output: "", error: "Enter digits only, with an optional minus sign and decimal point." };
+  const neg = m[1] === "-";
+  const intStr = m[2].replace(/^0+(?=\d)/, "");
+  const frac = m[3] ?? "";
+  if (intStr.length > MAX_WORD_DIGITS) {
+    return { output: "", error: `Numbers up to ${MAX_WORD_DIGITS} digits are supported.` };
+  }
+  const n = BigInt(intStr);
+  const words = (v: bigint) => (system === "indian" ? indianWords(v) : intlWords(v));
+
+  if (style === "ordinal") {
+    if (neg || frac) return { output: "", error: "Ordinal mode needs a non-negative whole number." };
+    return toOrdinalWords(words(n));
+  }
+
+  if (style === "currency") {
+    if (neg) return { output: "", error: "Currency mode needs a non-negative amount." };
+    if (frac.length > 2) return { output: "", error: "Currency mode supports up to 2 decimal places." };
+    const minor = frac ? BigInt(frac.padEnd(2, "0")) : BIG0;
+    const [major, majorOne, minorName, minorOne] =
+      opts.currency === "USD"
+        ? ["dollars", "dollar", "cents", "cent"]
+        : ["rupees", "rupee", "paise", "paisa"];
+    const segs: string[] = [];
+    if (n > BIG0 || minor === BIG0) segs.push(`${words(n)} ${n === BIG1 ? majorOne : major}`);
+    if (minor > BIG0) segs.push(`${words(minor)} ${minor === BIG1 ? minorOne : minorName}`);
+    return titleCaseWords(segs.join(" and ")) + " Only";
+  }
+
+  let out = (neg ? "negative " : "") + words(n);
+  if (frac) {
+    const digits = frac.split("").map((d) => (d === "0" ? "zero" : ONES[Number(d)]));
+    out += " point " + digits.join(" ");
+  }
+  return out;
+}
+
 export function toRomanNumeral(n: number): Result {
   if (n <= 0 || n > 3999) return { output: "", error: "Number must be between 1 and 3999" };
   const vals = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1];

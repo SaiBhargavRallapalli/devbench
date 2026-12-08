@@ -190,7 +190,11 @@ export async function runTool(
         (options.fromUnit as string) || "B"
       );
     case "number-to-words":
-      return engines.numberToWords(parseInt(input) || 0);
+      return engines.numberToWordsAdvanced(input, {
+        system: options.system as "international" | "indian" | undefined,
+        style: options.style as "words" | "currency" | "ordinal" | undefined,
+        currency: options.currency as "INR" | "USD" | undefined,
+      });
     case "roman-numerals": {
       if (/^\d+$/.test(input.trim())) {
         return engines.toRomanNumeral(parseInt(input));
