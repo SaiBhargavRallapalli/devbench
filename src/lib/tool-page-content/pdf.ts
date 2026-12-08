@@ -33,9 +33,9 @@ export const pageContentPdf: Record<string, ToolPageContent> = {
   },
 
   "organize-pdf": {
-    title: "Organize PDF — Rearrange & Reorder Pages Online Free",
+    title: "Rearrange PDF Pages Free — Reorder & Organize PDF Online",
     metaDescription:
-      "Rearrange PDF pages online — drag pages into a new order, then download the reorganised PDF. No upload, no signup, 100% client-side in your browser.",
+      "Rearrange PDF pages free online — drag pages into a new order and download the reorganised PDF. Reorder and organize pages with no upload, no signup, 100% in your browser.",
     openingParagraph:
       "Organize PDF lets you drag and drop pages into any order and download the reorganised document. Load a PDF, see page thumbnails, drag to reorder, and export the new PDF. Useful for fixing scanned documents with out-of-order pages and reordering report sections. All processing runs in your browser with pdf-lib — nothing is ever uploaded.",
   },
@@ -43,7 +43,7 @@ export const pageContentPdf: Record<string, ToolPageContent> = {
   "rotate-pdf": {
     title: "Rotate PDF Pages — Fix Orientation Online Free",
     metaDescription:
-      "Rotate all PDF pages by 90°, 180°, or 270° online. Fix portrait/landscape orientation on scanned PDFs. No upload, no signup, 100% client-side.",
+      "Rotate PDF online by 90°, 180°, or 270° — change PDF orientation to fix sideways or upside-down scanned pages. No upload, no signup, 100% client-side.",
     openingParagraph:
       "Rotate PDF corrects page orientation — rotate all pages by 90°, 180°, or 270° clockwise to fix scanned documents uploaded upside-down or sideways. The rotation is applied to PDF metadata, so text quality is preserved. Load a PDF, choose the rotation angle, and download the corrected file. Runs entirely in your browser — nothing is uploaded.",
   },
@@ -65,17 +65,17 @@ export const pageContentPdf: Record<string, ToolPageContent> = {
   },
 
   "pdf-page-numbers": {
-    title: "Add Page Numbers to PDF — Free Online Tool",
+    title: "PDF Page Numbers — Add Page Numbering to PDF Free",
     metaDescription:
-      "Add footer page numbers to a PDF online — centred or justified, with an optional 'Page X of Y' format. Free, no upload, 100% client-side in your browser.",
+      "Add page numbers to a PDF online — footer numbering centred or in 'Page X of Y' format. Free PDF numbering, no upload, no signup, 100% client-side.",
     openingParagraph:
       "PDF Page Numbers stamps a page number at the bottom center of every page — choose between a simple number or the 'Page X of Y' format. Useful for reports, proposals, and academic papers that need consistent page references. All processing runs in your browser with pdf-lib — your file is never uploaded to a server. Free, no account needed.",
   },
 
   "pdf-page-editor": {
-    title: "PDF Page Editor — Remove or Extract Pages Online",
+    title: "Remove Pages from PDF — PDF Page Remover & Extractor",
     metaDescription:
-      "Remove specific pages from a PDF or extract selected pages into a brand-new PDF online. Free page remover — no upload, no signup, runs in your browser.",
+      "Remove pages from a PDF online — delete unwanted pages or extract selected pages into a new PDF. Free PDF page remover, no upload, no signup, runs in your browser.",
     openingParagraph:
       "PDF Page Editor lets you select individual pages to remove from a PDF or extract into a new document. Load a PDF, toggle which pages to keep or remove, and download the result. Useful for trimming cover pages, removing blank pages, and extracting specific sections from large reports. All processing happens in your browser using pdf-lib — nothing is ever uploaded.",
   },

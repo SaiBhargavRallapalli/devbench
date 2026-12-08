@@ -10,9 +10,9 @@ export const pageContentEncoding: Record<string, ToolPageContent> = {
   },
 
   "base64-decode": {
-    title: "Base64 Decoder — Free Online Tool",
+    title: "Base64 Decode Online — Free Base64 Decoder",
     metaDescription:
-      "Decode Base64 strings back to plain text or binary instantly. Full UTF-8 support, URL-safe Base64URL input accepted. No signup. Runs 100% in your browser.",
+      "Base64 decode online: turn Base64 strings back into plain text or binary instantly. Full UTF-8 support, URL-safe Base64URL accepted. No signup, runs 100% in your browser.",
     openingParagraph:
       "Base64 Decode reverses Base64-encoded strings back to readable text or raw binary data entirely in your browser. Paste any Base64 or Base64URL string — including those with or without padding — and the decoded output appears instantly. Useful for decoding JWT payloads, API response tokens, email attachments, and data URIs. Nothing is sent to a server.",
   },

@@ -98,9 +98,9 @@ export const pageContentDev: Record<string, ToolPageContent> = {
   },
 
   "semver-compare": {
-    title: "SemVer Comparator — Compare npm Semantic Versions Online",
+    title: "Semver Checker — Compare & Validate npm Versions Online",
     metaDescription:
-      "Compare two semantic versions like npm: validate, prerelease-aware ordering, semver.diff major/minor/patch. Free browser tool — nothing uploaded.",
+      "Semver checker and comparator: validate two semantic versions and compare them like npm — prerelease-aware ordering, major/minor/patch diff. Free browser tool, nothing uploaded.",
     openingParagraph:
       "SemVer Comparator evaluates two version strings with the same semantics as npm and Node's semver package — including prereleases and v-prefix normalization. See whether A is older or newer than B, the numeric compare result, and whether the difference is a major, minor, or patch bump. Use it when triaging dependency upgrades, Git tags, or package.json ranges.",
   },

@@ -50,9 +50,9 @@ export const pageContentDatetime: Record<string, ToolPageContent> = {
   },
 
   "due-date-calculator": {
-    title: "Due Date Calculator — Pregnancy EDD from LMP",
+    title: "Pregnancy Due Date Calculator — EDD Calculator (LMP)",
     metaDescription:
-      "Calculate pregnancy due date (EDD) from last menstrual period (LMP) online using Naegele's rule. Shows trimester dates. No signup, 100% in your browser.",
+      "Pregnancy due date calculator: get your EDD from the last menstrual period (LMP) using Naegele's rule, with trimester dates. No signup, 100% in your browser.",
     openingParagraph:
       "Due Date Calculator estimates the expected delivery date (EDD) by adding 280 days (40 weeks) to the first day of the last menstrual period (LMP) using Naegele's rule — the standard method used by most healthcare providers. Shows the estimated due date, current gestational week, and trimester boundaries. This is an estimate; consult a healthcare provider for medical guidance. Runs in your browser.",
   },

@@ -2,9 +2,9 @@ import type { ToolPageContent } from "./_types";
 
 export const pageContentFinance: Record<string, ToolPageContent> = {
   "salary-hike-calculator": {
-    title: "Salary Hike Calculator — Raise % and Monthly Difference",
+    title: "Salary Hike Calculator — Hike Percentage & Increment",
     metaDescription:
-      "Compare old and new salary: percent hike, total increase, and per-month difference. Annual or monthly input. Free, runs in your browser — no data stored.",
+      "Salary hike and increment calculator: compare old and new salary to get the hike percentage, total increase, and monthly difference. Free, runs in your browser — no data stored.",
     openingParagraph:
       "Salary Hike Calculator shows the percentage change, absolute increase (or decrease), and monthly difference between your old and new package. Switch between annual and monthly figures to match how your offer letter is written. Handy for comparing counter-offers, promotion letters, and cost-of-living adjustments before you accept.",
   },
