@@ -70,4 +70,17 @@ export const faqsFinance: Record<string, Faq[]> = {
     { q: "Is my financial data uploaded anywhere?", a: "No. Every balance and transfer is computed in your browser. Names and amounts never leave your device, and nothing persists after you close the tab." },
     { q: "Can I share the settlement?", a: "Yes — one click copies a formatted settle-up summary listing each payment to make, ready to paste into a group chat or message." },
   ],
+
+  "sip-calculator": [
+    { q: "How is SIP maturity calculated?", a: "Each monthly installment compounds at the monthly rate (annual rate divided by 12) for the months it stays invested. The maturity value is FV = P x [((1+i)^n - 1) / i] x (1+i), where P is the monthly amount, i the monthly rate, and n the number of months. Example: Rs 5,000/month at 12% for 10 years grows to about Rs 11.62 lakh on Rs 6 lakh invested." },
+    { q: "What return rate should I use for a SIP?", a: "Long-run Indian equity index funds have historically returned around 10-12% annualised, while debt funds are closer to 6-7%. These are planning estimates, not guarantees — markets vary year to year. Try 10%, 12% and 14% to see a range of outcomes." },
+    { q: "Does the calculator account for expense ratio or tax?", a: "No. It shows the gross corpus from compounding. Actual mutual fund returns are net of the fund's expense ratio, and capital gains tax applies when you redeem — long-term equity gains above Rs 1.25 lakh per year are taxed at 12.5% (rules as of 2026)." },
+    { q: "Is my data safe here?", a: "Yes. The calculation runs in your browser. Nothing is sent to a server." },
+  ],
+  "fd-calculator": [
+    { q: "How is FD maturity calculated?", a: "Indian banks compound fixed deposits quarterly: maturity = P x (1 + r/400)^(4t), where P is the deposit, r the annual rate, and t the tenure in years. Example: Rs 1,00,000 at 7% for 5 years matures to about Rs 1,41,478, earning Rs 41,478 in interest." },
+    { q: "Why quarterly compounding?", a: "It is the standard for Indian bank FDs — interest is calculated and added to the deposit every quarter. Some banks offer monthly compounding on select products, which yields slightly more; the difference is small for typical rates and tenures." },
+    { q: "Is FD interest taxable?", a: "Yes. FD interest is added to your income and taxed at your slab rate, and banks deduct TDS when annual interest crosses the threshold (Rs 50,000 for most depositors, Rs 1 lakh for senior citizens, as of 2026 rules). This calculator shows the pre-tax maturity value." },
+    { q: "Is my data safe here?", a: "Yes. The calculation runs in your browser. Nothing is sent to a server." },
+  ],
 };

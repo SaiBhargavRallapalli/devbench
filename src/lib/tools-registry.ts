@@ -166,6 +166,8 @@ export const TOOLS: Tool[] = [
   { slug: "profit-loss-calculator", name: "Profit & Loss", shortName: "P&L", description: "Calculate profit, loss, gross margin and markup from revenue and cost. Free online profit and loss calculator", category: "finance", icon: "📊", inputLabel: "Values", outputLabel: "Analysis" },
   { slug: "compound-interest", name: "Compound Interest", shortName: "Compound", description: "Future value with compounding frequency — interactive form", category: "finance", icon: "📉" },
   { slug: "loan-emi-calculator", name: "Loan EMI Calculator", shortName: "EMI", description: "Monthly EMI, total interest, amortization-style summary", category: "finance", icon: "🏦" },
+  { slug: "sip-calculator", name: "SIP Calculator", shortName: "SIP", description: "SIP maturity: invested amount, gains, and corpus for monthly mutual fund SIPs", category: "finance", icon: "📊" },
+  { slug: "fd-calculator", name: "FD Calculator", shortName: "FD", description: "Fixed deposit maturity and interest with quarterly compounding", category: "finance", icon: "🏧" },
   { slug: "salary-hike-calculator", name: "Salary Hike Calculator", shortName: "Hike %", description: "Old vs new salary — percent raise, absolute bump, monthly difference", category: "finance", icon: "📈", inputLabel: "Salaries", outputLabel: "Hike %" },
 
   // Health & fitness
@@ -179,6 +181,7 @@ export const TOOLS: Tool[] = [
   { slug: "quadratic-solver", name: "Quadratic Solver", shortName: "x²", description: "Solve quadratic equations ax²+bx+c=0 for real or complex roots, with the working shown. Free online quadratic solver", category: "math", icon: "∆", inputLabel: "a= b= c=", outputLabel: "Roots" },
   { slug: "pythagorean-theorem", name: "Pythagorean Theorem", shortName: "△", description: "Find the missing side of a right triangle using the Pythagorean theorem, with steps. Free online Pythagorean calculator", category: "math", icon: "📐", inputLabel: "Two sides", outputLabel: "Third side" },
   { slug: "gcd-lcm-calculator", name: "GCD & LCM", shortName: "GCD", description: "Calculate the greatest common divisor and least common multiple of two or more numbers. Free online GCD and LCM calculator", category: "math", icon: "🔢", inputLabel: "a= b= or two integers", outputLabel: "GCD / LCM" },
+  { slug: "cgpa-to-percentage", name: "CGPA to Percentage Converter", shortName: "CGPA to %", description: "Convert CGPA to percentage (x9.5 CBSE rule) and back, custom multiplier supported", category: "math", icon: "🎓" },
 
   // Date & time utilities
   { slug: "age-calculator", name: "Age Calculator", shortName: "Age", description: "Exact age from a birth date — years, months and days, plus next birthday and day count. Free online age calculator", category: "datetime", icon: "🎂" },

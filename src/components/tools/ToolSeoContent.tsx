@@ -3864,6 +3864,52 @@ const HarAnalyzerContent: React.FC = () => (
   </Section>
 );
 
+function SipCalculatorContent() {
+  return (
+    <Section>
+      <h2 className={h2}>How SIP returns compound</h2>
+      <p className={prose}>
+        A Systematic Investment Plan invests a fixed amount every month, and
+        each installment compounds for the months it stays invested. The
+        maturity value follows FV = P × [((1+i)^n − 1) / i] × (1+i) — for
+        example ₹5,000 a month at 12% for 10 years grows to about ₹11.62
+        lakh on ₹6 lakh invested. The estimate is pre-tax and ignores fund
+        expense ratios; treat it as planning math, not a promise.
+      </p>
+    </Section>
+  );
+}
+
+function FdCalculatorContent() {
+  return (
+    <Section>
+      <h2 className={h2}>Fixed deposit maturity, the Indian bank way</h2>
+      <p className={prose}>
+        Indian banks compound fixed deposits quarterly, so maturity =
+        P × (1 + r/400)^(4t). A ₹1,00,000 deposit at 7% for 5 years matures
+        to about ₹1,41,478 — ₹41,478 of interest. The calculator shows the
+        pre-tax value; FD interest is taxed at your slab rate and banks
+        deduct TDS once annual interest crosses the threshold.
+      </p>
+    </Section>
+  );
+}
+
+function CgpaToPercentageContent() {
+  return (
+    <Section>
+      <h2 className={h2}>The CGPA multiplier</h2>
+      <p className={prose}>
+        CBSE and most Indian 10-point systems convert CGPA to percentage by
+        multiplying by 9.5 — an 8.2 CGPA is 77.9%. Some universities publish
+        their own factor (a few use 10), so the multiplier is adjustable.
+        Always use the rule printed on your transcript when a form asks for
+        an official conversion.
+      </p>
+    </Section>
+  );
+}
+
 export const CONTENT_MAP: Record<string, React.FC> = {
   "json-formatter": JsonFormatterContent,
   "random-number-generator": RandomNumberContent,
@@ -4038,6 +4084,9 @@ export const CONTENT_MAP: Record<string, React.FC> = {
   "compound-interest": CompoundInterestContent,
   "loan-emi-calculator": LoanEmiContent,
   "salary-hike-calculator": SalaryHikeContent,
+  "sip-calculator": SipCalculatorContent,
+  "fd-calculator": FdCalculatorContent,
+  "cgpa-to-percentage": CgpaToPercentageContent,
   // Health
   "bmi-calculator": BmiCalculatorContent,
   "bmr-calculator": BmrCalculatorContent,

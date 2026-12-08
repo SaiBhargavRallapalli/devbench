@@ -79,4 +79,19 @@ export const pageContentFinance: Record<string, ToolPageContent> = {
     openingParagraph:
       "Add the people who shared a bill, log each expense with who paid and who took part, and the splitter totals per-person balances automatically. Every expense is split evenly among its participants, people who owe are matched against people who are owed to produce the smallest set of transfers, and one click copies a clean settle-up summary you can paste into a group chat. The entire calculation runs in your browser.",
   },
+
+  "sip-calculator": {
+    title: "SIP Calculator — Mutual Fund SIP Returns Online",
+    metaDescription:
+      "Calculate SIP returns online: enter monthly amount, expected return and years to see maturity value, total invested and estimated gains. Free, no signup, runs in your browser.",
+    openingParagraph:
+      "SIP Calculator projects a monthly mutual fund SIP to maturity: enter the monthly investment, expected annual return, and duration to see the corpus, total invested and estimated gains instantly. Each installment compounds at the monthly rate — for example, Rs 5,000 a month at 12% for 10 years grows to about Rs 11.62 lakh on Rs 6 lakh invested. Planning estimates only, not investment advice. Runs entirely in your browser.",
+  },
+  "fd-calculator": {
+    title: "FD Calculator — Fixed Deposit Maturity & Interest Online",
+    metaDescription:
+      "Calculate fixed deposit maturity online with quarterly compounding (the Indian bank standard): deposit, rate and tenure in, maturity amount and interest earned out. Free, browser-only.",
+    openingParagraph:
+      "FD Calculator shows what a fixed deposit grows to under quarterly compounding, the standard for Indian banks: maturity = P x (1 + r/400)^(4t). A Rs 1,00,000 deposit at 7% for 5 years matures to about Rs 1,41,478, earning Rs 41,478. Values are pre-tax — FD interest is taxed at your slab rate. Everything computes in your browser, no signup.",
+  },
 };

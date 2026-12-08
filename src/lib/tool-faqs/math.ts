@@ -27,4 +27,11 @@ export const faqsMath: Record<string, Faq[]> = {
     { q: "When is LCM used in real life?", a: "Adding fractions with different denominators (find the LCD = LCM of denominators), scheduling events (if event A repeats every 4 days and B every 6 days, they coincide every LCM(4,6)=12 days), and gear ratio analysis in mechanical engineering." },
     { q: "Is my data safe here?", a: "Yes. Calculation runs in your browser. Nothing is sent to a server." },
   ],
+
+  "cgpa-to-percentage": [
+    { q: "How do I convert CGPA to percentage?", a: "Multiply your CGPA by your board's multiplier. CBSE and most Indian universities on the 10-point scale use 9.5: an 8.2 CGPA equals 8.2 x 9.5 = 77.9%. The converter defaults to 9.5 and lets you change the multiplier if your university specifies a different rule (some use 10)." },
+    { q: "Where does the 9.5 multiplier come from?", a: "CBSE derived it from the average marks of students who scored a given grade point. It is the officially prescribed factor for CBSE results and is widely accepted by colleges and employers for 10-point CGPA systems." },
+    { q: "How do I convert percentage back to CGPA?", a: "Divide the percentage by the same multiplier: 77.9% / 9.5 = 8.2 CGPA. To do it here, divide your percentage by the multiplier shown and read the CGPA." },
+    { q: "Is my data safe here?", a: "Yes. The calculation runs in your browser. Nothing is sent to a server." },
+  ],
 };

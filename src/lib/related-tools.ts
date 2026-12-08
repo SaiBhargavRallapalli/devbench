@@ -136,8 +136,10 @@ const CURATED_RELATED: Partial<Record<string, readonly string[]>> = {
   "byte-converter": ["base-converter", "unit-converter", "text-to-hex"],
   "currency-converter": ["tip-calculator", "loan-emi-calculator", "gst-calculator"],
 
-  "loan-emi-calculator": ["compound-interest", "gst-calculator", "percentage-calc"],
-  "compound-interest": ["loan-emi-calculator", "percentage-calc", "gst-calculator"],
+  "loan-emi-calculator": ["compound-interest", "sip-calculator", "fd-calculator", "gst-calculator", "percentage-calc"],
+  "sip-calculator": ["compound-interest", "fd-calculator", "loan-emi-calculator", "roi-calculator"],
+  "fd-calculator": ["compound-interest", "simple-interest", "sip-calculator", "loan-emi-calculator"],
+  "compound-interest": ["sip-calculator", "fd-calculator", "loan-emi-calculator", "percentage-calc", "gst-calculator"],
   "gst-calculator": ["loan-emi-calculator", "tip-calculator", "percentage-calc", "profit-loss-calculator"],
   "tip-calculator": ["gst-calculator", "currency-converter", "percentage-calc"],
   "percentage-calc": ["loan-emi-calculator", "compound-interest", "tip-calculator", "profit-loss-calculator"],
@@ -149,6 +151,7 @@ const CURATED_RELATED: Partial<Record<string, readonly string[]>> = {
 
   "quadratic-solver": ["percentage-calc", "gcd-lcm-calculator", "pythagorean-theorem"],
   "gcd-lcm-calculator": ["quadratic-solver", "percentage-calc", "pythagorean-theorem"],
+  "cgpa-to-percentage": ["percentage-calc", "quadratic-solver", "gcd-lcm-calculator", "salary-hike-calculator"],
   "pythagorean-theorem": ["quadratic-solver", "aspect-ratio", "percentage-calc"],
   "aspect-ratio": ["image-resizer", "pythagorean-theorem", "percentage-calc"],
   "graph-calculator": ["quadratic-solver", "gcd-lcm-calculator", "percentage-calc"],

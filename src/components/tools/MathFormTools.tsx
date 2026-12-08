@@ -239,12 +239,50 @@ function GcdLcmCalculator() {
 }
 
 // ─── Dispatcher ─────────────────────────────────────────────────────────────
+// ─── CGPA to Percentage ───────────────────────────────────────────────────
+function CgpaToPercentage() {
+  const [cgpa, setCgpa] = useState("8.2");
+  const [mult, setMult] = useState("9.5");
+
+  const out = useMemo(() => {
+    const c = parseFloat(cgpa);
+    const k = parseFloat(mult);
+    if (!isFinite(c) || !isFinite(k) || c < 0 || c > 10 || k <= 0) return null;
+    return { pct: c * k, back: (c * k) / k, k, c };
+  }, [cgpa, mult]);
+
+  return (
+    <div className="space-y-5">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label="CGPA (0-10)" hint="Your cumulative grade point average">
+          <input type="number" min={0} max={10} step={0.01} value={cgpa} onChange={(e) => setCgpa(e.target.value)} className={inp} />
+        </Field>
+        <Field label="Multiplier" hint="CBSE uses 9.5; some universities use 10 or their own rule">
+          <input type="number" min={0} step={0.1} value={mult} onChange={(e) => setMult(e.target.value)} className={inp} />
+        </Field>
+      </div>
+      {out ? (
+        <ResultBlock
+          title="Result"
+          rows={[
+            { label: "Percentage", value: `${out.pct.toFixed(2)}%` },
+            { label: "Rule used", value: `CGPA x ${out.k}` },
+          ]}
+        />
+      ) : (
+        <p className="text-sm text-destructive">Enter a CGPA between 0 and 10.</p>
+      )}
+    </div>
+  );
+}
+
 export default function MathFormTools({ tool }: { tool: Tool }) {
   const body = (() => {
     switch (tool.slug) {
       case "quadratic-solver":     return <QuadraticSolver />;
       case "pythagorean-theorem":  return <PythagoreanTheorem />;
       case "gcd-lcm-calculator":   return <GcdLcmCalculator />;
+      case "cgpa-to-percentage":   return <CgpaToPercentage />;
       default:                     return null;
     }
   })();

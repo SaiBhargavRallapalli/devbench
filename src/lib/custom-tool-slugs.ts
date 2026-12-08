@@ -8,6 +8,8 @@ export const FINANCE_TOOL_SLUGS = new Set([
   "roi-calculator",
   "profit-loss-calculator",
   "salary-hike-calculator",
+  "sip-calculator",
+  "fd-calculator",
 ]);
 
 export const HEALTH_TOOL_SLUGS = new Set([
@@ -21,6 +23,7 @@ export const MATH_TOOL_SLUGS = new Set([
   "quadratic-solver",
   "pythagorean-theorem",
   "gcd-lcm-calculator",
+  "cgpa-to-percentage",
 ]);
 
 export const DATETIME_TOOL_SLUGS = new Set([

@@ -105,6 +105,95 @@ function SimpleInterest() {
   );
 }
 
+// ─── SIP Calculator ───────────────────────────────────────────────────────
+function SipCalculator() {
+  const [monthly, setMonthly] = useState("5000");
+  const [rate, setRate] = useState("12");
+  const [years, setYears] = useState("10");
+
+  const out = useMemo(() => {
+    const P = parseFloat(monthly);
+    const r = parseFloat(rate);
+    const y = parseFloat(years);
+    if (!isFinite(P) || !isFinite(r) || !isFinite(y) || P <= 0 || r < 0 || y <= 0) return null;
+    const i = r / 12 / 100;
+    const n = Math.round(y * 12);
+    // Future value of a monthly SIP paid at the start of each month:
+    // FV = P x [((1+i)^n - 1) / i] x (1+i)
+    const fv = i === 0 ? P * n : P * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
+    const invested = P * n;
+    return { fv, invested, gains: fv - invested, n };
+  }, [monthly, rate, years]);
+
+  return (
+    <div className="space-y-5">
+      <div className="grid gap-4 sm:grid-cols-3">
+        <Field label="Monthly investment" hint="SIP amount per month">
+          <input type="number" min={0} value={monthly} onChange={(e) => setMonthly(e.target.value)} className={inp} />
+        </Field>
+        <Field label="Expected annual return (%)" hint="Long-run equity SIPs often use 10-12%">
+          <input type="number" min={0} step={0.1} value={rate} onChange={(e) => setRate(e.target.value)} className={inp} />
+        </Field>
+        <Field label="Duration (years)">
+          <input type="number" min={0} step={0.5} value={years} onChange={(e) => setYears(e.target.value)} className={inp} />
+        </Field>
+      </div>
+      {out ? (
+        <div className="grid gap-3 sm:grid-cols-3">
+          <StatCard label="Maturity value" value={fmt(out.fv)} accent />
+          <StatCard label="Total invested" value={fmt(out.invested)} />
+          <StatCard label="Estimated gains" value={fmt(out.gains)} />
+        </div>
+      ) : (
+        <p className="text-sm text-destructive">Enter a positive monthly amount and duration.</p>
+      )}
+    </div>
+  );
+}
+
+// ─── FD Calculator ────────────────────────────────────────────────────────
+function FdCalculator() {
+  const [principal, setPrincipal] = useState("100000");
+  const [rate, setRate] = useState("7");
+  const [years, setYears] = useState("5");
+
+  const out = useMemo(() => {
+    const P = parseFloat(principal);
+    const r = parseFloat(rate);
+    const y = parseFloat(years);
+    if (!isFinite(P) || !isFinite(r) || !isFinite(y) || P <= 0 || r < 0 || y <= 0) return null;
+    // Quarterly compounding, the standard for Indian bank FDs:
+    // A = P x (1 + r/400)^(4t)
+    const maturity = P * Math.pow(1 + r / 400, 4 * y);
+    return { maturity, interest: maturity - P };
+  }, [principal, rate, years]);
+
+  return (
+    <div className="space-y-5">
+      <div className="grid gap-4 sm:grid-cols-3">
+        <Field label="Deposit amount" hint="One-time fixed deposit principal">
+          <input type="number" min={0} value={principal} onChange={(e) => setPrincipal(e.target.value)} className={inp} />
+        </Field>
+        <Field label="Annual interest rate (%)" hint="Bank FD rate per year">
+          <input type="number" min={0} step={0.05} value={rate} onChange={(e) => setRate(e.target.value)} className={inp} />
+        </Field>
+        <Field label="Tenure (years)">
+          <input type="number" min={0} step={0.25} value={years} onChange={(e) => setYears(e.target.value)} className={inp} />
+        </Field>
+      </div>
+      {out ? (
+        <div className="grid gap-3 sm:grid-cols-3">
+          <StatCard label="Maturity amount" value={fmt(out.maturity)} accent />
+          <StatCard label="Interest earned" value={fmt(out.interest)} />
+          <StatCard label="Compounding" value="Quarterly" />
+        </div>
+      ) : (
+        <p className="text-sm text-destructive">Enter a positive deposit and tenure.</p>
+      )}
+    </div>
+  );
+}
+
 // ─── GST / VAT ──────────────────────────────────────────────────────────────
 function GstCalculator() {
   const [amount, setAmount] = useState("1000");
@@ -448,6 +537,8 @@ export default function FinanceFormTools({ tool }: { tool: Tool }) {
       case "roi-calculator":        return <RoiCalculator />;
       case "profit-loss-calculator":return <ProfitLossCalculator />;
       case "salary-hike-calculator": return <SalaryHikeCalculator />;
+      case "sip-calculator":         return <SipCalculator />
+      case "fd-calculator":          return <FdCalculator />
       default:                      return null;
     }
   })();

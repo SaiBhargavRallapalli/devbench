@@ -24,4 +24,12 @@ export const pageContentMath: Record<string, ToolPageContent> = {
     openingParagraph:
       "GCD & LCM Calculator finds the Greatest Common Divisor and Least Common Multiple for any two integers using the Euclidean algorithm. Shows the prime factorisation of each number and step-by-step working. Useful for fraction simplification, scheduling problems, and number theory exercises. Runs entirely in your browser.",
   },
+
+  "cgpa-to-percentage": {
+    title: "CGPA to Percentage Converter — x9.5 CBSE Rule Online",
+    metaDescription:
+      "Convert CGPA to percentage online using the CBSE 9.5 multiplier or your university's own factor. Instant, free, no signup — runs in your browser.",
+    openingParagraph:
+      "CGPA to Percentage Converter multiplies your cumulative grade point by the official factor — 9.5 for CBSE and most Indian 10-point systems, adjustable for universities that publish their own multiplier. An 8.2 CGPA becomes 77.9% at the default setting. Useful for job applications, higher-education forms, and scholarship cut-offs that ask for a percentage. Runs entirely in your browser.",
+  },
 };
