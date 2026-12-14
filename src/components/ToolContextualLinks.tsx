@@ -73,6 +73,19 @@ const TOOL_BLOG_LINKS: Record<string, { slug: string; title: string }[]> = {
   "merge-pdf": [
     { slug: "merge-pdf-online", title: "How to Merge PDFs Online for Free (Browser, macOS, CLI)" },
   ],
+  "split-pdf": [
+    { slug: "split-pdf-document", title: "How to Split a PDF Document in Your Browser (Free, No Upload)" },
+    { slug: "split-pdf-online", title: "How to Split a PDF with Preview, Python or Ghostscript (Desktop & CLI)" },
+  ],
+  "organize-pdf": [
+    { slug: "remove-page-from-pdf", title: "How to Remove a Page from a PDF in Your Browser (Free, No Upload)" },
+  ],
+  "pdf-page-editor": [
+    { slug: "remove-page-from-pdf", title: "How to Remove a Page from a PDF in Your Browser (Free, No Upload)" },
+  ],
+  "image-merger": [
+    { slug: "merge-images-side-by-side", title: "How to Merge Images Side by Side, Stacked, or in a Grid" },
+  ],
   "image-to-pdf": [
     { slug: "image-to-pdf", title: "How to Convert Images to PDF Online (JPG, PNG, HEIC — Free)" },
   ],
