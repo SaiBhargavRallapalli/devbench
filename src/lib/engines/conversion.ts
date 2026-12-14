@@ -1,5 +1,6 @@
 // Copyright (c) 2026 DevBench contributors. MIT License.
 import type { Result } from "./_shared";
+import { setOwn } from "./safe-keys";
 
 export function convertTemperature(value: number, from: "C" | "F" | "K"): Result {
   const c = from === "C" ? value : from === "F" ? ((value - 32) * 5) / 9 : value - 273.15;
@@ -313,7 +314,7 @@ function parseCalcKV(input: string): Record<string, string> {
     const line = raw.trim();
     if (!line || line.startsWith("#")) continue;
     const m = line.match(/^([a-zA-Z_][a-zA-Z0-9_]*)\s*[=:]\s*(.+)$/);
-    if (m) r[m[1].toLowerCase()] = m[2].trim();
+    if (m) setOwn(r, m[1].toLowerCase(), m[2].trim());
   }
   return r;
 }
