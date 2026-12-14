@@ -154,6 +154,47 @@ export default function DateCalculatorPage() {
             <p className="text-sm text-destructive">Enter a valid start date.</p>
           )}
         </div>
+        <section className="mt-12 space-y-8 border-t border-border pt-8">
+          <div>
+            <h2 className="text-lg font-semibold">Add days to a date</h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Enter a start date, set days to 30 and leave the other fields at zero. Starting from
+              1 January 2026 the result is 31 January 2026. The weekday of the result is shown
+              underneath, which is what you usually need when a deadline lands on a weekend.
+            </p>
+          </div>
+          <div>
+            <h2 className="text-lg font-semibold">Add months to a date</h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Month arithmetic is clamped to the end of the month, so adding one month to
+              31 January 2026 gives 28 February 2026, not 3 March. That matches how contracts,
+              subscriptions and notice periods count months.
+            </p>
+          </div>
+          <div>
+            <h2 className="text-lg font-semibold">Year calculator from date</h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Set years to 25 and the mode to subtract to find the date 25 years before a given
+              day — 14 December 2026 becomes 14 December 2001. Useful for anniversaries, age at a
+              date, and long warranty or lease terms.
+            </p>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            Need the gap between two dates instead of a shift? Use{" "}
+            <Link href="/tools/days-between-dates" className="text-accent hover:underline">
+              Days Between Dates
+            </Link>
+            . Working days rather than calendar days?{" "}
+            <Link href="/tools/business-day-calculator" className="text-accent hover:underline">
+              Business Day Calculator
+            </Link>
+            . Converting a timestamp rather than shifting a date?{" "}
+            <Link href="/epoch" className="text-accent hover:underline">
+              Unix Timestamp Converter
+            </Link>
+            .
+          </p>
+        </section>
       </main>
     </>
   );

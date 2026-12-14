@@ -2,6 +2,8 @@ import type { Faq } from "./_types";
 
 export const faqsConversion: Record<string, Faq[]> = {
   "number-to-words": [
+    { q: "What is 38999 in words?", a: "38999 in words is 'thirty-eight thousand nine hundred and ninety-nine'. Paste any number into the box and the words appear instantly, in international or Indian lakh/crore notation." },
+    { q: "What is 176000 in words?", a: "176000 in words is 'one hundred and seventy-six thousand'. In Indian notation it is 'one lakh seventy-six thousand'. The converter handles both formats, plus cheque-style currency wording and ordinals." },
     { q: "What is 35560 in words?", a: "35560 in words is 'thirty-five thousand five hundred and sixty'. The same converter works for any number — 12567 is 'twelve thousand five hundred and sixty-seven' and 28910 is 'twenty-eight thousand nine hundred and ten'. Type the digits and the words appear instantly." },
     { q: "How do I convert a number to words in English?", a: "Paste or type any number into the input field and the English word form appears instantly — for example, 1234567 becomes 'one million two hundred and thirty-four thousand five hundred and sixty-seven'. The converter handles whole numbers up to 21 digits and decimal fractions (3.14 becomes 'three point one four')." },
     { q: "How does the Indian numbering system (lakh/crore) work?", a: "In the Indian numbering system, 100,000 is written as 1 lakh (1,00,000) and 10,000,000 is written as 1 crore (1,00,00,000). Numbers are grouped differently from the international system: after the first three digits, groupings are in pairs of two — so 12,34,567 reads as 'twelve lakh thirty-four thousand five hundred and sixty-seven'. Enable Indian mode in the converter for this output." },
