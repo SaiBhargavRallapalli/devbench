@@ -97,6 +97,7 @@ export const faqsImage: Record<string, Faq[]> = {
   ],
 
   "image-merger": [
+    { q: "How do I merge images online?", a: "Open the image merger, drop in two or more photos, choose side by side, stacked or grid, then download the combined image as PNG, JPEG or WebP. Everything happens in your browser, so the photos are never uploaded." },
     { q: "How many images can I merge?", a: "There is no fixed limit, but very large images or dozens of files may hit browser memory limits. For best results, use a handful of reasonably sized photos (under a few megabytes each). The tool shows an error if the combined output exceeds safe pixel dimensions." },
     { q: "What layout options are available?", a: "Side by side aligns all images to the same height; stacked aligns them to the same width; grid arranges images in two columns left-to-right, top-to-bottom. Reorder thumbnails before merging to control the final sequence." },
     { q: "Can I merge images with transparent backgrounds?", a: "Yes. PNG and WebP images with alpha channels keep transparency where pixels are transparent. The background color fills any gap between images and any letterboxing in grid mode — set it to white or match your design." },

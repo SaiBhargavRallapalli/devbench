@@ -3316,6 +3316,19 @@ function SqlFormattingBestPractices() {
         A well-formatted SQL query communicates intent as clearly as the data it retrieves. Poorly formatted SQL — with mixed casing, unpredictable line breaks, and unexplained aliases — is one of the most common sources of slow code reviews and subtle production bugs. These conventions make queries easier to read, diff, and maintain.
       </p>
 
+      <h2 className={h2}>The short version: a SQL best-practices checklist</h2>
+      <p className={prose}>If you only remember one thing from this page, make it this list. It covers the formatting rules below plus the habits that matter most in review:</p>
+      <ul className={ul}>
+        <li>Keywords in UPPERCASE, identifiers in the same case as the schema.</li>
+        <li>One clause per line: SELECT, FROM, JOIN, WHERE, GROUP BY, ORDER BY, LIMIT.</li>
+        <li>One column per line for wide SELECT lists, with a leading comma so columns can be added or removed cleanly.</li>
+        <li>Always alias tables and qualify columns with that alias when more than one table is involved.</li>
+        <li>Use explicit JOIN ... ON syntax, never comma joins with the condition in WHERE.</li>
+        <li>Name aliases for meaning (<code className={code}>order_total</code>), not for brevity (<code className={code}>x</code>).</li>
+        <li>Prefer CTEs over deeply nested subqueries once a query needs more than one level.</li>
+        <li>Keep formatting consistent across the codebase — run the <Link href="/tools/sql-formatter" className="text-accent hover:underline">SQL Formatter</Link> rather than hand-aligning.</li>
+      </ul>
+
       <h2 className={h2}>Keyword casing — UPPERCASE</h2>
       <p className={prose}>
         SQL keywords are case-insensitive, but uppercase keywords are the near-universal convention. They visually separate the structure of a query from its data:

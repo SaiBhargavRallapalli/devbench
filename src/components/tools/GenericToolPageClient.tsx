@@ -240,6 +240,13 @@ export default function GenericToolPageClient({
       setState((s) => ({ ...s, input: shared.i, input2: shared.i2 ?? "" }));
       return;
     }
+    const preset = new URLSearchParams(window.location.search).get("number");
+    if (preset) {
+      shareHydrated.current = true;
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setState((s) => ({ ...s, input: preset }));
+      return;
+    }
     try {
       const saved = localStorage.getItem(persistKey);
       if (saved) {
