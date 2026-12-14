@@ -668,7 +668,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "semantic-versioning-explained",
-    title: "Semantic Versioning (SemVer) Explained: Major, Minor, Patch",
+    title: "Semantic Versioning (SemVer): Major, Minor, Patch Explained",
     date: "2026-06-27",
     excerpt:
       "Every npm package uses MAJOR.MINOR.PATCH versioning — but not every developer knows when to bump each number. A practical guide to SemVer: what each component means, pre-release tags, and the ~ and ^ npm range operators.",
@@ -681,7 +681,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "sql-formatting-best-practices",
-    title: "SQL Formatting Best Practices: Write Queries Anyone Can Read",
+    title: "SQL Best Practices: Formatting, Naming and Readable Queries",
     date: "2026-11-29",
     excerpt:
       "Unformatted SQL is one of the leading causes of production bugs and slow code reviews. A practical SQL style guide: keyword casing, indentation, alias conventions, JOIN formatting, subqueries, and how CTEs make complex queries maintainable.",

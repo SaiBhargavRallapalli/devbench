@@ -370,9 +370,9 @@ export const pageContentDev: Record<string, ToolPageContent> = {
   },
 
   "date-calculator": {
-    title: "Date Calculator — Add or Subtract Days, Months, Years",
+    title: "Date Calculator — Add Days, Months or Years to a Date",
     metaDescription:
-      "Add or subtract years, months, weeks and days from any date with calendar-safe arithmetic. Free online date calculator with month-end edge cases handled.",
+      "Add days, months or years to any date, or subtract them, with calendar-safe arithmetic. Free online date calculator with month-end edge cases handled.",
     openingParagraph:
       "Date Calculator performs calendar-safe addition and subtraction — add or subtract years, months, weeks, and days from any start date and get the resulting ISO date. Handles month-end edge cases (e.g. Jan 31 + 1 month). Pair with Days Between Dates for project planning and deadlines.",
   },

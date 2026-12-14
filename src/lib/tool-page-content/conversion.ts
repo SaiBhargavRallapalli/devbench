@@ -26,9 +26,9 @@ export const pageContentConversion: Record<string, ToolPageContent> = {
   },
 
   "number-to-words": {
-    title: "Number to Words Converter — Free, Instant (Lakh & Crore)",
+    title: "Number in Words Converter — Lakh, Crore & Cheque Amounts",
     metaDescription:
-      "Type a number, get it in words instantly — 35560 becomes thirty-five thousand five hundred sixty. Indian (lakh, crore) and international formats, cheque-ready currency wording, ordinals. Free, no signup, no upload.",
+      "38999 in words is thirty-eight thousand nine hundred ninety-nine. Convert any number to words instantly — Indian lakh and crore, cheque-ready wording, ordinals. Free, no signup.",
     openingParagraph:
       "Number to Words converts any number to its English word form — type 1234567 and get \"one million two hundred thirty-four thousand five hundred sixty-seven\" instantly. Supports the Indian numbering system (lakh and crore) for cheques and financial documents, currency mode for formal amounts, and ordinal output (first, second, third). Handles numbers up to the quadrillions. Runs entirely in your browser.",
   },
