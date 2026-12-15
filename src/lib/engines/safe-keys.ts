@@ -23,16 +23,16 @@ export function isUnsafeKey(key: string): boolean {
 
 /** Store `value` at `key` without ever touching the prototype chain. */
 export function setOwn<T>(target: Record<string, T>, key: string, value: T): void {
-  if (isUnsafeKey(key)) {
-    Object.defineProperty(target, key, {
-      value,
-      writable: true,
-      enumerable: true,
-      configurable: true,
-    });
-    return;
-  }
-  target[key] = value;
+  // Define an own property for every key, not only the unsafe ones. A computed
+  // assignment (`target[key] = value`) is the write CodeQL flags, even with a
+  // guard above it, because the analysis cannot see that the guard narrows the
+  // key. For ordinary keys this is the same write and it never walks the chain.
+  Object.defineProperty(target, key, {
+    value,
+    writable: true,
+    enumerable: true,
+    configurable: true,
+  });
 }
 
 /** Read `key` as an own property, so `__proto__` cannot resolve to the prototype. */
