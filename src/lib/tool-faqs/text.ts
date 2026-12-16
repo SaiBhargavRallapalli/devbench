@@ -130,8 +130,8 @@ export const faqsText: Record<string, Faq[]> = {
   ],
 
   "markdown-preview": [
-    { q: "What Markdown flavour does this preview use?", a: "The preview renders GitHub Flavored Markdown (GFM) — the same dialect used by GitHub READMEs, issues, and pull requests. This includes tables, task lists (- [x]), fenced code blocks with language tags, strikethrough, and auto-linked URLs." },
-    { q: "How do I preview a table in Markdown?", a: "Use pipe characters to define columns: | Col 1 | Col 2 | on the header row, | --- | --- | on the separator row, and | data | data | for each data row. The preview renders it as an HTML table." },
+    { q: "What Markdown does this preview render?", a: "The preview renders headings, bold, italic, inline code, links and bullet lists, updated as you type. The GitHub Flavored Markdown extensions (tables, task lists, strikethrough, fenced code blocks and auto-linked URLs) are not rendered yet, so they appear as plain text." },
+    { q: "Does the preview render Markdown tables?", a: "Not yet. Table syntax appears as plain text in the preview pane. The same applies to task lists, strikethrough, fenced code blocks and bare URLs; headings, bold, italic, inline code, links and bullet lists do render." },
     { q: "Can I export the HTML output?", a: "Yes. Click the 'Copy HTML' button to copy the rendered HTML to your clipboard. You can then paste it into a CMS, email template, or any tool that accepts HTML input." },
     { q: "Is my Markdown safe here?", a: "Yes. Rendering runs in your browser. Nothing is sent to a server." },
   ],

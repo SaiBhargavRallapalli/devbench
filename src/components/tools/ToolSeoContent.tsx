@@ -1986,13 +1986,13 @@ function MarkdownPreviewContent() {
       <h2 className={h2}>Live Markdown preview editor</h2>
       <p className={prose}>
         A split-pane editor that renders your Markdown in real time alongside
-        the source. Uses <strong>GitHub Flavored Markdown</strong> (GFM) —
-        the same dialect used by GitHub README files, GitLab, Notion, and
-        most modern documentation tools. Write Markdown on the left, see the
-        rendered result on the right instantly.
+        the source. Headings, bold, italic, inline code, links and bullet
+        lists render as you type. The GitHub Flavored Markdown extensions
+        (tables, task lists, strikethrough, fenced code blocks and auto-linked
+        URLs) are not rendered yet, so they appear as plain text.
       </p>
       <ul className={ul}>
-        <li>GFM tables, task lists, strikethrough, and fenced code blocks</li>
+        <li>Headings, bold, italic, inline code, links and bullet lists</li>
         <li>Copy the rendered HTML with one click for pasting into a CMS</li>
         <li>Great for drafting README files, blog posts, and API documentation</li>
       </ul>

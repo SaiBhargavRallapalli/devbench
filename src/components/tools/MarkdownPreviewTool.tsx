@@ -12,31 +12,13 @@ Write **Markdown** on the left — see the rendered output on the right, live.
 
 ## Formatting
 
-- **Bold**, *italic*, ~~strikethrough~~
-- \`inline code\`, [links](https://example.com)
-- > Blockquotes
+- **Bold** and *italic*
+- \`inline code\`
+- [A link](https://example.com)
 
-## Code blocks
+## What renders today
 
-\`\`\`javascript
-function greet(name) {
-  return \`Hello, \${name}!\`;
-}
-\`\`\`
-
-## Tables
-
-| Feature      | Supported |
-|--------------|-----------|
-| GFM tables   | ✅        |
-| Task lists   | ✅        |
-| Fenced code  | ✅        |
-
-## Task list
-
-- [x] Write Markdown
-- [x] See live preview
-- [ ] Ship something great
+Headings, bold, italic, inline code, links and bullet lists. Table syntax, task lists, strikethrough, fenced code blocks and bare URLs appear as plain text in the preview.
 `;
 
 type View = "split" | "edit" | "preview";
