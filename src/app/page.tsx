@@ -171,10 +171,6 @@ export default function HomePage() {
           <AdSenseSlot placement="home" />
         </div>
 
-        <div className="max-w-3xl mx-auto px-4 pb-8">
-          <AffiliateRecommendations />
-        </div>
-
         <EngagementHome />
 
         {/* Supporting content after tool discovery */}
@@ -238,6 +234,17 @@ export default function HomePage() {
             </section>
           </div>
         </section>
+
+        {/* Editorial affiliate recommendations: after the tools and the
+            supporting content, immediately above the footer, so the homepage
+            does not open with monetisation and the strip is not stacked
+            against the ad slot. Same component, disclosure and rel as the
+            tool pages. */}
+        <div className="border-t border-border">
+          <div className="max-w-6xl mx-auto px-4 py-12">
+            <AffiliateRecommendations categories={["hosting", "domains"]} />
+          </div>
+        </div>
       </main>
       <Footer />
 
