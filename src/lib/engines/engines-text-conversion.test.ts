@@ -131,6 +131,98 @@ describe("markdownToHtml", () => {
   it("converts bold", () => {
     expect(out(markdownToHtml("**bold**"))).toContain("<strong>");
   });
+
+  it("renders a GFM table as table markup", () => {
+    const html = out(markdownToHtml("| Col A | Col B |\n| --- | --- |\n| 1 | 2 |"));
+    expect(html).toContain("<table>");
+    expect(html).toContain("<th>Col A</th>");
+    expect(html).toContain("<td>1</td>");
+    expect(html).toContain("<tbody>");
+    expect(html).not.toContain("<p>|");
+  });
+
+  it("renders a table without outer pipes", () => {
+    const html = out(markdownToHtml("A | B\n--- | ---\n1 | 2"));
+    expect(html).toContain("<th>A</th>");
+    expect(html).toContain("<td>2</td>");
+  });
+
+  it("keeps alignment from the delimiter row", () => {
+    const html = out(markdownToHtml("| L | C | R |\n| :--- | :---: | ---: |\n| 1 | 2 | 3 |"));
+    expect(html).toContain('class="md-align-left"');
+    expect(html).toContain('class="md-align-center"');
+    expect(html).toContain('class="md-align-right"');
+  });
+
+  it("applies inline formatting inside cells", () => {
+    const html = out(markdownToHtml("| a | b |\n| --- | --- |\n| **bold** | `code` |"));
+    expect(html).toContain("<strong>bold</strong>");
+    expect(html).toContain("<code>code</code>");
+  });
+
+  it("does not treat a pipe paragraph as a table", () => {
+    const html = out(markdownToHtml("one | two\nthree | four"));
+    expect(html).not.toContain("<table>");
+  });
+
+  it("stops the table at a row with the wrong column count", () => {
+    const html = out(markdownToHtml("| a | b |\n| --- | --- |\n| 1 | 2 |\n| 3 |\nAfter"));
+    expect(html).toContain("<td>1</td>");
+    expect(html).not.toContain("<td>3</td>");
+  });
+
+  it("renders a table between paragraphs", () => {
+    const html = out(markdownToHtml("before\n\n| a | b |\n| --- | --- |\n| 1 | 2 |\n\nafter"));
+    expect(html).toContain("<p>before</p>");
+    expect(html).toContain("<table>");
+    expect(html).toContain("<p>after</p>");
+  });
+
+  it("renders strikethrough", () => {
+    expect(out(markdownToHtml("~~gone~~"))).toContain("<del>gone</del>");
+  });
+
+  it("turns a bare URL into a link", () => {
+    const html = out(markdownToHtml("see https://example.com/a for details"));
+    expect(html).toContain('<a href="https://example.com/a"');
+    expect(html).toContain(">https://example.com/a</a>");
+  });
+
+  it("does not link the URL inside an existing link", () => {
+    const html = out(markdownToHtml("[https://example.com](https://example.com)"));
+    expect(html.match(/<a /g)?.length).toBe(1);
+  });
+
+  it("renders task list items with a checked and an empty box", () => {
+    const html = out(markdownToHtml("- [x] done\n- [ ] todo"));
+    expect(html).toContain('class="task-item"');
+    expect(html).toContain("\u2611");
+    expect(html).toContain("\u2610");
+    expect(html).toContain("done");
+    expect(html).toContain("todo");
+    expect(html).toContain("<ul>");
+  });
+
+  it("renders a fenced code block with its language", () => {
+    const html = out(markdownToHtml("```js\nconst a = 1;\n```"));
+    expect(html).toContain("<pre>");
+    expect(html).toContain('class="language-js"');
+    expect(html).toContain("const a = 1;");
+  });
+
+  it("keeps markdown characters inside a fenced block literal", () => {
+    const html = out(markdownToHtml("```\n**not bold** | not a table\n- not a list\n```"));
+    expect(html).toContain("<pre>");
+    expect(html).not.toContain("<strong>");
+    expect(html).not.toContain("<table>");
+    expect(html).not.toContain("<li>");
+  });
+
+  it("keeps escaped HTML inside cells and code inert", () => {
+    const html = out(markdownToHtml("| a |\n| --- |\n| <img src=x onerror=alert(1)> |\n\n```\n<script>alert(1)</script>\n```"));
+    expect(html).not.toContain("<img");
+    expect(html).not.toContain("<script");
+  });
 });
 
 describe("htmlToText", () => {

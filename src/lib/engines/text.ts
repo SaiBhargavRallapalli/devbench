@@ -203,25 +203,166 @@ function sanitizeMarkdownHref(href: string): string {
   return trimmed;
 }
 
+/** Inline Markdown rules, applied to paragraph text and to table cells. */
+function renderInlineMarkdown(text: string): string {
+  let out = text;
+  out = out.replace(/~~(.+?)~~/g, "<del>$1</del>");
+  out = out.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  out = out.replace(/\*(.+?)\*/g, "<em>$1</em>");
+  out = out.replace(/`(.+?)`/g, "<code>$1</code>");
+  out = out.replace(/\[(.+?)\]\((.+?)\)/g, (_, label, href) => {
+    const safeHref = sanitizeMarkdownHref(String(href));
+    return `<a href="${escapeHtmlAttr(safeHref)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+  });
+  // Bare URLs become links, but never inside an href or an anchor's own text:
+  // the match must start at a line start, whitespace or an opening bracket.
+  out = out.replace(/(^|[\s(])(https?:\/\/[^\s<"]+)/g, (whole, lead: string, url: string) => {
+    const trailing = /[.,;:!?)\]]+$/.exec(url)?.[0] ?? "";
+    const clean = trailing ? url.slice(0, -trailing.length) : url;
+    const safeHref = sanitizeMarkdownHref(clean);
+    if (safeHref === "#") return whole;
+    return `${lead}<a href="${escapeHtmlAttr(safeHref)}" target="_blank" rel="noopener noreferrer">${clean}</a>${trailing}`;
+  });
+  return out;
+}
+
+const CODE_PLACEHOLDER = /\u0000CODE(\d+)\u0000/g;
+const TABLE_PLACEHOLDER = /\u0000TBL(\d+)\u0000/g;
+
+function escapeHtmlText(value: string): string {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+/**
+ * Pull fenced code blocks out before anything escapes or rewrites them, so the
+ * code keeps its own characters and the inline rules cannot touch it.
+ */
+function extractFencedCode(input: string, blocks: string[]): string {
+  const lines = input.split("\n");
+  const kept: string[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    const open = /^\s*```+\s*([A-Za-z0-9_+-]*)\s*$/.exec(lines[i]);
+    if (!open) {
+      kept.push(lines[i]);
+      continue;
+    }
+    const body: string[] = [];
+    let next = i + 1;
+    let closed = false;
+    for (; next < lines.length; next++) {
+      if (/^\s*```+\s*$/.test(lines[next])) {
+        closed = true;
+        break;
+      }
+      body.push(lines[next]);
+    }
+    if (!closed) {
+      kept.push(lines[i]);
+      continue;
+    }
+    const language = open[1];
+    const className = language ? ` class="language-${language}"` : "";
+    blocks.push(`<pre><code${className}>${escapeHtmlText(body.join("\n"))}</code></pre>`);
+    kept.push(`\u0000CODE${blocks.length - 1}\u0000`);
+    i = next;
+  }
+  return kept.join("\n");
+}
+
+/** Split a table row into trimmed cells, or null when the line has no pipes. */
+function splitTableRow(line: string): string[] | null {
+  const trimmed = line.trim();
+  if (!trimmed.includes("|")) return null;
+  let inner = trimmed;
+  if (inner.startsWith("|")) inner = inner.slice(1);
+  if (inner.endsWith("|")) inner = inner.slice(0, -1);
+  const cells = inner.split("|").map((c) => c.trim());
+  return cells.length ? cells : null;
+}
+
+const TABLE_DELIMITER_CELL = /^:?-{1,}:?$/;
+
+/** Parse the | --- | :---: | row, returning one alignment per column. */
+function parseTableDelimiter(line: string, columns: number): (string | null)[] | null {
+  const cells = splitTableRow(line);
+  if (!cells || cells.length !== columns) return null;
+  const aligns: (string | null)[] = [];
+  for (const cell of cells) {
+    if (!TABLE_DELIMITER_CELL.test(cell)) return null;
+    const left = cell.startsWith(":");
+    const right = cell.endsWith(":");
+    aligns.push(left && right ? "center" : left ? "left" : right ? "right" : null);
+  }
+  return aligns;
+}
+
+/**
+ * Pull GFM tables out of the document and swap them for placeholders, so the
+ * line-oriented passes below cannot wrap table markup in paragraphs.
+ */
+function extractTables(html: string, tables: string[]): string {
+  const lines = html.split("\n");
+  const kept: string[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    const header = splitTableRow(lines[i]);
+    const align = header ? parseTableDelimiter(lines[i + 1] ?? "", header.length) : null;
+    if (!header || !align) {
+      kept.push(lines[i]);
+      continue;
+    }
+    const rows: string[][] = [];
+    let next = i + 2;
+    while (next < lines.length) {
+      const row = splitTableRow(lines[next]);
+      if (!row || row.length !== header.length) break;
+      rows.push(row);
+      next++;
+    }
+    // The sanitizer drops presentational attributes, so alignment travels as a
+    // class the preview styles. Copied HTML keeps the class and renders plainly.
+    const cellAlign = (index: number) => (align[index] ? ` class="md-align-${align[index]}"` : "");
+    const head = header
+      .map((cell, index) => `<th${cellAlign(index)}>${renderInlineMarkdown(cell)}</th>`)
+      .join("");
+    const body = rows
+      .map(
+        (row) =>
+          "<tr>" +
+          row.map((cell, index) => `<td${cellAlign(index)}>${renderInlineMarkdown(cell)}</td>`).join("") +
+          "</tr>"
+      )
+      .join("\n");
+    const table =
+      `<table>\n<thead>\n<tr>${head}</tr>\n</thead>` +
+      (rows.length ? `\n<tbody>\n${body}\n</tbody>` : "") +
+      `\n</table>`;
+    tables.push(table);
+    kept.push(`\u0000TBL${tables.length - 1}\u0000`);
+    i = next - 1;
+  }
+  return kept.join("\n");
+}
+
 export function markdownToHtml(input: string): Result {
-  // Escape HTML entities first to prevent XSS injection via raw HTML tags
-  let html = input
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+  const codeBlocks: string[] = [];
+  const withoutCode = extractFencedCode(input.replace(/\r\n/g, "\n"), codeBlocks);
+  // Escape HTML entities before any rule runs: no raw tags can survive.
+  let html = escapeHtmlText(withoutCode);
+  const tables: string[] = [];
+  html = extractTables(html, tables);
   html = html.replace(/^### (.+)$/gm, "<h3>$1</h3>");
   html = html.replace(/^## (.+)$/gm, "<h2>$1</h2>");
   html = html.replace(/^# (.+)$/gm, "<h1>$1</h1>");
-  html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-  html = html.replace(/\*(.+?)\*/g, "<em>$1</em>");
-  html = html.replace(/`(.+?)`/g, "<code>$1</code>");
-  html = html.replace(/\[(.+?)\]\((.+?)\)/g, (_, text, href) => {
-    const safeHref = sanitizeMarkdownHref(String(href));
-    return `<a href="${escapeHtmlAttr(safeHref)}" target="_blank" rel="noopener noreferrer">${text}</a>`;
+  html = renderInlineMarkdown(html);
+  html = html.replace(/^- \[( |x|X)\] (.+)$/gm, (_, mark: string, text: string) => {
+    const box = mark === " " ? "\u2610" : "\u2611";
+    return `<li class="task-item"><span class="task-box" aria-hidden="true">${box}</span> ${renderInlineMarkdown(text)}</li>`;
   });
   html = html.replace(/^- (.+)$/gm, "<li>$1</li>");
-  html = html.replace(/(<li>.*<\/li>\n?)+/g, (m) => `<ul>\n${m}</ul>\n`);
-  html = html.replace(/^(?!<[hulo])((?!^\s*$).+)$/gm, "<p>$1</p>");
+  html = html.replace(/(<li[^>]*>.*<\/li>\n?)+/g, (m) => `<ul>\n${m}</ul>\n`);
+  html = html.replace(/^(?!<[hulo]|\u0000TBL|\u0000CODE)((?!^\s*$).+)$/gm, "<p>$1</p>");
+  html = html.replace(TABLE_PLACEHOLDER, (_, index) => tables[Number(index)] ?? "");
+  html = html.replace(CODE_PLACEHOLDER, (_, index) => codeBlocks[Number(index)] ?? "");
   return sanitizeHtml(html);
 }
 
