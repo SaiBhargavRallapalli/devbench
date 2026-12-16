@@ -75,7 +75,7 @@ export const TOOLS: Tool[] = [
 
   // Text Tools
   { slug: "string-inspector", name: "String Inspector", shortName: "Inspect", description: "Deep-inspect any string — length, bytes, Unicode codepoints, char frequency, entropy", category: "text", icon: "🔬" },
-  { slug: "markdown-preview", name: "Markdown Preview", shortName: "MD Live", description: "Live side-by-side Markdown editor and rendered HTML preview", category: "text", icon: "MD" },
+  { slug: "markdown-preview", name: "Markdown Preview", shortName: "MD Live", description: "Live side-by-side Markdown editor and rendered HTML preview with GFM support", category: "text", icon: "MD" },
   { slug: "regex-tester", name: "Regex Tester", shortName: "Regex", description: "Test regular expressions with live match highlighting, group capture view, and substitution", category: "text", icon: "/.*/", },
   { slug: "case-converter", name: "Case Converter", shortName: "Cases", description: "Convert text to camelCase, PascalCase, snake_case, kebab-case, and more", category: "text", icon: "Aa" },
   { slug: "text-diff", name: "Text Diff", shortName: "Text Diff", description: "Compare two texts and highlight differences line by line. Free online text diff checker", category: "text", icon: "±" },
@@ -89,7 +89,7 @@ export const TOOLS: Tool[] = [
   { slug: "extract-emails-urls", name: "Email, URL and IP Extractor", shortName: "Extract", description: "Pull email addresses, web links or IPv4 addresses out of any pasted text, with duplicates removed", category: "text", icon: "@", inputLabel: "Text to search", outputLabel: "Extracted items" },
   { slug: "px-to-rem", name: "PX to REM Converter", shortName: "px/rem", description: "Convert CSS pixels to rem and rem or em back to pixels, with a custom root font size", category: "dev", icon: "px", inputLabel: "One value per line, e.g. 24px or 1.5rem (optional first line: base=16)", outputLabel: "Converted values" },
   { slug: "string-reverse", name: "String Reverse", shortName: "Reverse", description: "Reverse any string with full Unicode support — emoji stay intact. Free online text reverser", category: "text", icon: "↔" },
-  { slug: "markdown-to-html", name: "Markdown → HTML", shortName: "MD → HTML", description: "Convert Markdown to HTML", category: "text", icon: "M→" },
+  { slug: "markdown-to-html", name: "Markdown → HTML", shortName: "MD → HTML", description: "Convert Markdown to HTML with GFM support", category: "text", icon: "M→" },
   { slug: "html-to-markdown", name: "HTML → Markdown", shortName: "HTML → MD", description: "Convert HTML back to Markdown — headings, lists, links and code blocks preserved. Free online HTML to Markdown converter", category: "text", icon: "←M" },
   { slug: "html-to-text", name: "HTML → Plain Text", shortName: "HTML → Text", description: "Strip all HTML tags and return plain text", category: "text", icon: "←H" },
   { slug: "strip-markdown", name: "Strip Markdown", shortName: "Strip MD", description: "Remove all Markdown formatting and keep the plain text. Free online Markdown stripper", category: "text", icon: "✕M" },

@@ -26,11 +26,11 @@ export const pageContentText: Record<string, ToolPageContent> = {
   },
 
   "markdown-preview": {
-    title: "Markdown Preview Editor — Live Markdown Renderer",
+    title: "Markdown Preview Editor — Live GFM Renderer",
     metaDescription:
-      "Live side-by-side Markdown editor with instant rendering. Headings, bold, italic, inline code, links and bullet lists. Copy HTML output. No signup.",
+      "Live side-by-side Markdown editor with GitHub Flavored Markdown rendering: tables, task lists, strikethrough, fenced code blocks and auto-linked URLs. Copy HTML output. No signup.",
     openingParagraph:
-      "Markdown Preview is a split-pane editor that renders Markdown in real time alongside the source. Write on the left, see the rendered result on the right as you type. It renders headings, bold, italic, inline code, links and bullet lists. Table syntax, task lists, strikethrough, fenced code blocks and bare URLs are not rendered yet and appear as plain text. Copy the rendered HTML output for pasting into a CMS, or download the Markdown source as a .md file.",
+      "Markdown Preview is a split-pane editor that renders GitHub Flavored Markdown (GFM) in real time alongside the source. Write on the left, see the rendered result on the right as you type: headings, bold, italic, inline code, links and lists, plus tables with per-column alignment, task lists with checked and unchecked boxes, strikethrough, fenced code blocks tagged with their language, and bare URLs turned into links. Copy the rendered HTML output for pasting into a CMS, or download the Markdown source as a .md file.",
   },
 
   "case-converter": {
@@ -124,9 +124,9 @@ export const pageContentText: Record<string, ToolPageContent> = {
   "markdown-to-html": {
     title: "Markdown to HTML Converter — Free Online Tool",
     metaDescription:
-      "Convert Markdown to HTML online. Headings, bold, italic, inline code, links and bullet lists. Copy the HTML output. No signup, 100% in your browser.",
+      "Convert Markdown to HTML online with GitHub Flavored Markdown: tables, task lists, strikethrough, fenced code blocks and auto-linked URLs. Copy the HTML output. No signup, 100% in your browser.",
     openingParagraph:
-      "Markdown to HTML converts a Markdown document to HTML in your browser. It handles headings, bold, italic, inline code, links and bullet lists. Table syntax, task lists, strikethrough, fenced code blocks and bare URLs are not converted yet and come through as plain text. Copy the raw HTML output for pasting into CMS platforms, email templates, or static site generators.",
+      "Markdown to HTML converts a Markdown document to HTML in your browser: headings, bold, italic, inline code, links and bullet lists, plus tables with per-column alignment, task lists with checked and unchecked boxes, strikethrough, fenced code blocks tagged with their language, and bare URLs turned into links. Copy the raw HTML output for pasting into CMS platforms, email templates, or static site generators.",
   },
 
   "html-to-markdown": {
