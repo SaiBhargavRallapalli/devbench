@@ -1,6 +1,7 @@
 // Copyright (c) 2026 DevBench contributors. MIT License.
 import semver from "semver";
 import { requireSubtleCrypto } from "./_shared";
+import { setOwn } from "./safe-keys";
 import type { Result } from "./_shared";
 
 export function decodeJwt(input: string): {
@@ -764,7 +765,7 @@ export function curlToFetch(input: string): Result {
     const headerMatches = args.matchAll(/-H\s+['"]([^'"]+)['"]/g);
     for (const m of headerMatches) {
       const [key, ...val] = m[1].split(":");
-      headers[key.trim()] = val.join(":").trim();
+      setOwn(headers, key.trim(), val.join(":").trim());
     }
 
     const bodyMatch = args.match(/(?:-d|--data|--data-raw)\s+['"]([^'"]+)['"]/);

@@ -1,6 +1,7 @@
 // Copyright (c) 2026 DevBench contributors. MIT License.
 import yaml from "js-yaml";
 import { requireSubtleCrypto } from "./_shared";
+import { safeGet, setOwn } from "./safe-keys";
 import type { Result } from "./_shared";
 
 export function formatJson(input: string, indent = 2): Result {
@@ -70,7 +71,7 @@ export function csvToJson(input: string): Result {
       const values = parseCsvLine(line);
       const obj: Record<string, string> = {};
       headers.forEach((h, i) => {
-        obj[h] = values[i] || "";
+        setOwn(obj, h, values[i] || "");
       });
       return obj;
     });
@@ -122,7 +123,7 @@ export function tsvToJson(input: string): Result {
       const values = parseTsvLine(line);
       const obj: Record<string, string> = {};
       headers.forEach((h, i) => {
-        obj[h] = values[i] ?? "";
+        setOwn(obj, h, values[i] ?? "");
       });
       return obj;
     });
@@ -309,6 +310,15 @@ function toXml(obj: unknown, tag: string): string {
 
 export function xmlToJson(input: string): Result {
   try {
+    // Internal entity declarations are how "billion laughs" style expansion
+    // works: one entity referencing many others, each defined in the DTD. The
+    // converter has no use for them, so refuse rather than expand.
+    if (/<!ENTITY/i.test(input)) {
+      return {
+        output: "",
+        error: "XML with internal entity declarations is not supported — remove the <!ENTITY> definitions and inline the text.",
+      };
+    }
     const parser = new DOMParser();
     const doc = parser.parseFromString(input, "text/xml");
     const errorNode = doc.querySelector("parsererror");
@@ -343,12 +353,13 @@ function xmlNodeToObj(node: Element): unknown {
   const childMap: Record<string, unknown[]> = {};
   for (const child of Array.from(node.children)) {
     const key = child.tagName;
-    if (!childMap[key]) childMap[key] = [];
-    childMap[key].push(xmlNodeToObj(child));
+    const bucket = safeGet<unknown[]>(childMap, key);
+    if (bucket) bucket.push(xmlNodeToObj(child));
+    else setOwn(childMap, key, [xmlNodeToObj(child)]);
   }
 
   for (const [key, values] of Object.entries(childMap)) {
-    obj[key] = values.length === 1 ? values[0] : values;
+    setOwn(obj, key, values.length === 1 ? values[0] : values);
   }
 
   return obj;
@@ -560,8 +571,12 @@ export function tomlToJson(input: string): Result {
         const path = tableMatch[1].split(".");
         let obj = result;
         for (const key of path) {
-          if (!obj[key]) obj[key] = {};
-          obj = obj[key] as Record<string, unknown>;
+          let next = safeGet<Record<string, unknown>>(obj, key);
+          if (!next) {
+            next = {};
+            setOwn(obj, key, next);
+          }
+          obj = next;
         }
         currentTable = obj;
         continue;
@@ -571,7 +586,7 @@ export function tomlToJson(input: string): Result {
       if (kvMatch) {
         const key = kvMatch[1].trim().replace(/^["']|["']$/g, "");
         const val = kvMatch[2].trim();
-        currentTable[key] = parseTomlValue(val);
+        setOwn(currentTable, key, parseTomlValue(val));
       }
     }
 
