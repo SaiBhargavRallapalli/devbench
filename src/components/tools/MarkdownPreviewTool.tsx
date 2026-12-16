@@ -101,7 +101,7 @@ export default function MarkdownPreviewTool({ tool }: { tool: Tool }) {
               {/* Safe: markdownToHtml() HTML-entity-encodes all user input before applying
                   markdown transforms — no raw HTML tags can survive. lgtm[js/xss] */}
               <div
-                className="flex-1 p-6 overflow-auto prose prose-sm dark:prose-invert max-w-none"
+                className="flex-1 p-6 overflow-auto prose prose-sm dark:prose-invert max-w-none [&_table]:w-full [&_table]:border-collapse [&_table]:my-4 [&_th]:border [&_th]:border-border [&_th]:px-3 [&_th]:py-2 [&_th]:font-semibold [&_td]:border [&_td]:border-border [&_td]:px-3 [&_td]:py-2 [&_.md-align-left]:text-left [&_.md-align-center]:text-center [&_.md-align-right]:text-right [&_pre]:bg-muted [&_pre]:rounded-md [&_pre]:p-3 [&_pre]:my-4 [&_pre]:overflow-auto [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_del]:line-through [&_.task-item]:list-none [&_.task-item]:-ml-5"
                 dangerouslySetInnerHTML={{ __html: rendered }} // CodeQL[js/xss]
               />
             </div>
