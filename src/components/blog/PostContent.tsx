@@ -144,7 +144,7 @@ function MarkdownTablesGuide() {
 
       <h2 className={h2}>Check the result</h2>
       <p className={prose}>
-        Paste the output into a preview before committing it. The <Link href="/tools/markdown-preview" className="text-accent hover:underline">Markdown Preview</Link> tool renders GFM tables, so you can confirm the columns line up and the alignment is what you wanted. For the rest of the syntax, see the <Link href="/blog/markdown-cheat-sheet" className="text-accent hover:underline">Markdown cheat sheet</Link>.
+        Paste the output into a renderer before committing it. GitHub, GitLab and most editors preview Markdown tables, so you can confirm the columns line up and the alignment is what you wanted. Our own <Link href="/tools/markdown-preview" className="text-accent hover:underline">Markdown Preview</Link> shows headings, bold, italic, inline code, links and lists, but it does not render tables yet. For the rest of the syntax, see the <Link href="/blog/markdown-cheat-sheet" className="text-accent hover:underline">Markdown cheat sheet</Link>.
       </p>
 
       <h2 className={h2}>A short checklist</h2>

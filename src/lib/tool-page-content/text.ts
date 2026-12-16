@@ -124,9 +124,9 @@ export const pageContentText: Record<string, ToolPageContent> = {
   "markdown-to-html": {
     title: "Markdown to HTML Converter — Free Online Tool",
     metaDescription:
-      "Convert Markdown to HTML online with GitHub Flavored Markdown — tables, task lists, fenced code blocks. Copy the HTML output. No signup, 100% in your browser.",
+      "Convert Markdown to HTML online. Headings, bold, italic, inline code, links and bullet lists. Copy the HTML output. No signup, 100% in your browser.",
     openingParagraph:
-      "Markdown to HTML converts any Markdown document to HTML using GitHub Flavored Markdown (GFM) — supporting tables, task lists, fenced code blocks with language tags, strikethrough, and auto-linked URLs. Copy the raw HTML output for pasting into CMS platforms, email templates, or static site generators. Runs entirely in your browser.",
+      "Markdown to HTML converts a Markdown document to HTML in your browser. It handles headings, bold, italic, inline code, links and bullet lists. Table syntax, task lists, strikethrough, fenced code blocks and bare URLs are not converted yet and come through as plain text. Copy the raw HTML output for pasting into CMS platforms, email templates, or static site generators.",
   },
 
   "html-to-markdown": {
