@@ -4,6 +4,7 @@ import AffiliateLink from "@/components/AffiliateLink";
 import {
   AFFILIATE_DISCLOSURE,
   getAffiliatePrograms,
+  getAffiliateProgramsForCategories,
   type AffiliateCategory,
 } from "@/lib/affiliates";
 
@@ -25,13 +26,20 @@ const CATEGORY_META: Record<AffiliateCategory, { label: string; icon: typeof Ser
 export default function AffiliateRecommendations({
   className,
   category,
+  categories,
 }: {
   className?: string;
   /** Render every live program in one category, including scoped ones. Omit
    * for the site-wide set (excludes programs scoped to specific pages). */
   category?: AffiliateCategory;
+  /** Render every live program across several categories in one card grid.
+   * Takes precedence over `category` when both are passed. */
+  categories?: readonly AffiliateCategory[];
 }) {
-  const programs = getAffiliatePrograms(category);
+  const programs =
+    categories && categories.length > 0
+      ? getAffiliateProgramsForCategories(categories)
+      : getAffiliatePrograms(category);
   if (programs.length === 0) return null;
 
   return (
