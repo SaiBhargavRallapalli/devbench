@@ -5,6 +5,7 @@ import { TOOL_PAGE_CONTENT } from "@/lib/tool-page-content";
 import ToolSeoContent from "@/components/tools/ToolSeoContent";
 import ToolFaqSection from "@/components/tools/ToolFaqSection";
 import AffiliateRecommendations from "@/components/AffiliateRecommendations";
+import type { AffiliateCategory } from "@/lib/affiliates";
 import TrackToolVisit from "@/components/TrackToolVisit";
 import ToolRating from "@/components/ToolRating";
 import Footer from "@/components/Footer";
@@ -33,6 +34,13 @@ const HOSTING_TOOL_SLUGS: ReadonlySet<string> = new Set([
   "dns-lookup",
   "ip-info",
 ]);
+
+/**
+ * Domain-relevant tool pages: the only surfaces that show domain-category
+ * affiliate programs (Namecheap). Looking up DNS records is what someone does
+ * while setting up or moving a domain, so the registrar card sits there.
+ */
+const DOMAIN_TOOL_SLUGS: ReadonlySet<string> = new Set(["dns-lookup"]);
 
 export function generateStaticParams() {
   // Workspace-backed tools redirect away from /tools/[slug] — skip static shells.
@@ -96,6 +104,13 @@ export default async function ToolSlugLayout({
   const faqs = TOOL_FAQS[slug] ?? [];
   const extra = tool ? TOOL_PAGE_CONTENT[slug] : undefined;
   const publicHref = tool ? publicHrefForToolSlug(tool.slug) : `/tools/${slug}`;
+
+  // One card grid per page: a tool that is both a hosting and a domain surface
+  // (DNS Lookup) shows both categories together instead of stacking sections.
+  const affiliateCategories: AffiliateCategory[] = [
+    ...(HOSTING_TOOL_SLUGS.has(slug) ? (["hosting"] as const) : []),
+    ...(DOMAIN_TOOL_SLUGS.has(slug) ? (["domains"] as const) : []),
+  ];
 
   const graph: object[] = [];
 
@@ -178,8 +193,8 @@ export default async function ToolSlugLayout({
         </div>
       )}
       <div className="max-w-6xl mx-auto px-4 pb-6 w-full">
-        {HOSTING_TOOL_SLUGS.has(slug) ? (
-          <AffiliateRecommendations category="hosting" />
+        {affiliateCategories.length > 0 ? (
+          <AffiliateRecommendations categories={affiliateCategories} />
         ) : (
           <AffiliateRecommendations />
         )}

@@ -5,6 +5,7 @@ import {
   AFFILIATE_PROGRAMS,
   affiliateRel,
   getAffiliatePrograms,
+  getAffiliateProgramsForCategories,
 } from "@/lib/affiliates";
 
 describe("affiliate rel", () => {
@@ -75,7 +76,8 @@ describe("affiliate registry", () => {
       const host = new URL(p.href).hostname;
       expect(
         host === "awin1.com" || host.endsWith(".awin1.com") ||
-        host === "jdoqocy.com" || host.endsWith(".jdoqocy.com"),
+        host === "jdoqocy.com" || host.endsWith(".jdoqocy.com") ||
+        host === "namecheap.pxf.io" || host.endsWith(".pxf.io"),
       ).toBe(true);
     }
   });
@@ -94,6 +96,29 @@ describe("affiliate registry", () => {
     }
     // Category calls never leak programs from other categories.
     expect(hosting.every((p) => p.category === "hosting")).toBe(true);
+  });
+});
+
+describe("multi-category surfaces", () => {
+  it("keeps domain-pages-scoped programs off the site-wide set but in the domains category", () => {
+    const scoped = AFFILIATE_PROGRAMS.filter(
+      (p) => p.live && p.surfaces === "domain-pages",
+    );
+    const siteWide = getAffiliatePrograms();
+    for (const p of scoped) {
+      expect(siteWide.find((s) => s.id === p.id)).toBeUndefined();
+      expect(getAffiliatePrograms("domains").find((s) => s.id === p.id)).toBeDefined();
+    }
+  });
+
+  it("merges categories into one set for pages that are both hosting and domain surfaces", () => {
+    const both = getAffiliateProgramsForCategories(["hosting", "domains"]);
+    const expected = AFFILIATE_PROGRAMS.filter(
+      (p) => p.live && (p.category === "hosting" || p.category === "domains"),
+    );
+    expect(both.map((p) => p.id).sort()).toEqual(expected.map((p) => p.id).sort());
+    expect(both.every((p) => p.category === "hosting" || p.category === "domains")).toBe(true);
+    expect(getAffiliateProgramsForCategories([])).toHaveLength(0);
   });
 });
 
