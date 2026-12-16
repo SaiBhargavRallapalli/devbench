@@ -58,8 +58,8 @@ export type AffiliateProgram = {
  * Master switch for showing affiliate recommendations.
  *
  * ON: DigitalOcean (below) carries its real Awin tracking link, so the
- * recommendation cards show. Other programs stay hidden via `live: false`
- * until their real tracked URLs are in place.
+ * recommendation cards show on the pages its `surfaces` allows. Programs stay
+ * hidden via `live: false` until their real tracked URLs are in place.
  */
 export const AFFILIATE_ENABLED = true;
 
@@ -83,6 +83,9 @@ export const AFFILIATE_PROGRAMS: AffiliateProgram[] = [
     isAffiliate: true,
     category: "hosting",
     live: true,
+    // Page-scoped like Contabo: the hosting, deployment and domain/DNS tools
+    // only. Kept off the homepage, blog posts and every unrelated tool page.
+    surfaces: "hosting-pages",
   },
   {
     id: "contabo",
