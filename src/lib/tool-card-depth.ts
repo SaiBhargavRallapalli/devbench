@@ -29,7 +29,7 @@ const TOOL_CARD_DEPTH_OVERRIDES: Record<string, ToolCardDepth> = {
   "json-formatter": {
     steps: [
       "Paste minified or invalid JSON into the editor.",
-      "Fix syntax errors using line/column hints.",
+      "Fix syntax errors: the editor marks the lines that contain the fault.",
       "Click Format for 2-space indent or Minify for production.",
       "Copy output or switch to tree view on /json for large objects.",
     ],

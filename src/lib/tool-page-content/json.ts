@@ -4,7 +4,7 @@ export const pageContentJson: Record<string, ToolPageContent> = {
   "json-formatter": {
     title: "JSON Formatter & Validator — Free Online Tool",
     metaDescription:
-      "Format, validate, and minify JSON online instantly. Syntax errors highlighted with line/column. Tree view, YAML/CSV conversion. No signup, 100% in your browser.",
+      "Format, validate, and minify JSON online instantly. Syntax errors highlighted by line block. Tree view, YAML/CSV conversion. No signup, 100% in your browser.",
     openingParagraph:
       "JSON Formatter validates and pretty-prints any JSON in real time — paste minified JSON and get a readable, indented structure with syntax errors highlighted at the exact line and column. Switch to the interactive tree view to expand and collapse nested objects and arrays, or use the toolbar to minify, convert to YAML, convert to CSV, generate TypeScript interfaces, or diff two JSON documents side by side. Nothing leaves your browser.",
   },

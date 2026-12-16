@@ -97,8 +97,9 @@ export default function JsonToolkitLayout({
             configurable indent (2 or 4 spaces) or minify to a single line
           </li>
           <li>
-            <strong>Validate &amp; repair</strong> — line/column errors, one-click
-            auto-fix (trailing commas, missing commas, truncated JSON, LLM markdown,
+            <strong>Validate &amp; repair</strong> — marks the lines that contain
+            the fault, one-click auto-fix (trailing commas, missing commas,
+            truncated JSON, LLM markdown,
             over-escaped quotes) with try-an-example chips — also at{" "}
             <a href="/json/repair" className="text-accent hover:underline">
               /json/repair
