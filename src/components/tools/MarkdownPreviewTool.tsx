@@ -13,12 +13,26 @@ Write **Markdown** on the left — see the rendered output on the right, live.
 ## Formatting
 
 - **Bold** and *italic*
-- \`inline code\`
-- [A link](https://example.com)
+- \`inline code\` and ~~strikethrough~~
+- [A link](https://example.com) and a bare one: https://www.devbench.co.in
 
-## What renders today
+## Code
 
-Headings, bold, italic, inline code, links and bullet lists. Table syntax, task lists, strikethrough, fenced code blocks and bare URLs appear as plain text in the preview.
+\`\`\`js
+const answer = 42;
+\`\`\`
+
+## Table
+
+| Feature | Renders |
+| --- | --- |
+| Tables | yes |
+| Task lists | yes |
+
+## Task list
+
+- [x] Write Markdown
+- [ ] Ship something
 `;
 
 type View = "split" | "edit" | "preview";

@@ -89,7 +89,7 @@ export const faqsText: Record<string, Faq[]> = {
   "markdown-to-html": [
     { q: "What is GitHub Flavored Markdown (GFM)?", a: "GFM is GitHub's extension of the original Markdown specification. It adds tables (| col1 | col2 |), task lists (- [x] done), fenced code blocks with syntax highlighting hints (```js), strikethrough (~~text~~), and auto-linked URLs. Most modern Markdown tools support GFM." },
     { q: "Can I use the HTML output directly in a web page?", a: "Yes. Copy the HTML output and paste it inside a <body> or a container div. You will need to add your own CSS for styling — the raw HTML output has semantic tags (h1, p, ul, pre, code) but no inline styles." },
-    { q: "How do I add a table in Markdown?", a: "Use pipe characters and dashes: | Header 1 | Header 2 | followed by | --- | --- | and then data rows. Alignment can be specified with colons: | :left | center: | :right: |. This converter does not turn table syntax into a table yet: the lines come through as plain text inside a paragraph." },
+    { q: "How do I add a table in Markdown?", a: "Use pipe characters and dashes: | Header 1 | Header 2 | followed by | --- | --- | and then data rows. Alignment can be specified with colons: | :left | center: | :right: |. The converter turns that into a real HTML table with the alignment applied to each column." },
     { q: "Is my Markdown safe here?", a: "Yes. Rendering runs in your browser. Nothing is sent to a server." },
   ],
 
@@ -130,8 +130,8 @@ export const faqsText: Record<string, Faq[]> = {
   ],
 
   "markdown-preview": [
-    { q: "What Markdown does this preview render?", a: "The preview renders headings, bold, italic, inline code, links and bullet lists, updated as you type. The GitHub Flavored Markdown extensions (tables, task lists, strikethrough, fenced code blocks and auto-linked URLs) are not rendered yet, so they appear as plain text." },
-    { q: "Does the preview render Markdown tables?", a: "Not yet. Table syntax appears as plain text in the preview pane. The same applies to task lists, strikethrough, fenced code blocks and bare URLs; headings, bold, italic, inline code, links and bullet lists do render." },
+    { q: "What Markdown does this preview render?", a: "The preview renders GitHub Flavored Markdown, updated as you type: headings, bold, italic, inline code, links and bullet lists, plus tables with per-column alignment, task lists with checked and unchecked boxes, strikethrough, fenced code blocks tagged with their language, and bare URLs turned into links." },
+    { q: "Does the preview render Markdown tables?", a: "Yes. A header row, a separator row of dashes and the data rows become a real HTML table, and colons in the separator row set left, centre or right alignment for each column." },
     { q: "Can I export the HTML output?", a: "Yes. Click the 'Copy HTML' button to copy the rendered HTML to your clipboard. You can then paste it into a CMS, email template, or any tool that accepts HTML input." },
     { q: "Is my Markdown safe here?", a: "Yes. Rendering runs in your browser. Nothing is sent to a server." },
   ],

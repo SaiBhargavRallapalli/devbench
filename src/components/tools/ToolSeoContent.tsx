@@ -1047,14 +1047,41 @@ function MarkdownToHtmlContent() {
       <h2 className={h2}>Markdown to HTML conversion</h2>
       <p className={prose}>
         This tool converts <strong>Markdown</strong> syntax to clean HTML in your
-        browser: headings, bold, italic, inline code, links and bullet lists. It
-        does not convert the GitHub Flavored Markdown block extensions, so table
-        syntax, task lists, strikethrough, fenced code blocks and bare URLs come
-        through as plain text. Check those by eye in the renderer you paste into
-        before you ship it.
+        browser using GitHub Flavored Markdown (GFM), the dialect GitHub uses for
+        README files, issues and pull requests. It handles the basics and the GFM
+        extensions: tables, task lists, strikethrough, fenced code blocks and
+        auto-linked URLs.
       </p>
 
-      <h2 className={h2}>What the converter handles</h2>
+      <h2 className={h2}>GFM extensions over standard Markdown</h2>
+      <ul className={ul}>
+        <li>
+          <strong>Tables</strong> — pipe-separated columns, with colons in the
+          separator row setting left, centre or right alignment per column
+        </li>
+        <li>
+          <strong>Task lists</strong> —{" "}
+          <code className="font-mono text-xs">- [x] done</code> and{" "}
+          <code className="font-mono text-xs">- [ ] todo</code> become a checked
+          or empty box
+        </li>
+        <li>
+          <strong>Strikethrough</strong> —{" "}
+          <code className="font-mono text-xs">~~text~~</code> becomes a{" "}
+          <code className="font-mono text-xs">del</code> element
+        </li>
+        <li>
+          <strong>Fenced code blocks</strong> — triple backticks with an optional
+          language, which becomes a{" "}
+          <code className="font-mono text-xs">language-</code> class on the code
+          element
+        </li>
+        <li>
+          <strong>Autolinks</strong> — bare URLs are converted to clickable links
+        </li>
+      </ul>
+
+      <h2 className={h2}>The basics</h2>
       <ul className={ul}>
         <li>
           <strong>Headings</strong> — <code className="font-mono text-xs">#</code>,{" "}
@@ -1073,7 +1100,6 @@ function MarkdownToHtmlContent() {
         <li>
           <strong>Links</strong> —{" "}
           <code className="font-mono text-xs">[text](url)</code> becomes an anchor
-          with target and rel already set
         </li>
         <li>
           <strong>Lists</strong> — lines starting with{" "}
@@ -1988,12 +2014,12 @@ function MarkdownPreviewContent() {
       <h2 className={h2}>Live Markdown preview editor</h2>
       <p className={prose}>
         A split-pane editor that renders your Markdown in real time alongside
-        the source. Headings, bold, italic, inline code, links and bullet
-        lists render as you type. The GitHub Flavored Markdown extensions
-        (tables, task lists, strikethrough, fenced code blocks and auto-linked
-        URLs) are not rendered yet, so they appear as plain text.
+        the source. Uses <strong>GitHub Flavored Markdown</strong> (GFM), the
+        same dialect GitHub uses for README files and issues. Write Markdown on
+        the left, see the rendered result on the right instantly.
       </p>
       <ul className={ul}>
+        <li>Tables with per-column alignment, task lists, strikethrough, fenced code blocks and auto-linked URLs</li>
         <li>Headings, bold, italic, inline code, links and bullet lists</li>
         <li>Copy the rendered HTML with one click for pasting into a CMS</li>
         <li>Great for drafting README files, blog posts, and API documentation</li>
