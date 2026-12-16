@@ -78,8 +78,8 @@ const CURATED_RELATED: Partial<Record<string, readonly string[]>> = {
   "px-to-rem": ["unit-converter", "color-converter", "css-minifier", "css-box-shadow"],
   "extract-emails-urls": ["find-replace", "line-sorter", "regex-tester", "url-parser"],
   "jsonl-converter": ["json-formatter", "json-to-csv", "json-diff", "csv-to-json"],
-  "markdown-table-generator": ["markdown-preview", "csv-to-json", "json-to-csv", "markdown-to-html"],
-  "markdown-preview": ["html-to-pdf", "regex-tester", "word-counter", "slug-generator", "notepad-plus-plus"],
+  "markdown-table-generator": ["markdown-preview", "csv-to-json", "json-to-csv", "markdown-to-html", "strip-markdown"],
+  "markdown-preview": ["markdown-to-html", "markdown-table-generator", "html-to-pdf", "word-counter", "slug-generator", "notepad-plus-plus"],
   "case-converter": ["slug-generator", "find-replace", "word-counter"],
   "word-counter": ["case-converter", "markdown-preview", "lorem-ipsum"],
   "slug-generator": ["case-converter", "url-encode", "word-counter"],
@@ -89,6 +89,15 @@ const CURATED_RELATED: Partial<Record<string, readonly string[]>> = {
   "line-sorter": ["find-replace", "whitespace-normalizer", "text-diff"],
   "whitespace-normalizer": ["line-sorter", "find-replace", "text-diff"],
   "lorem-ipsum": ["word-counter", "markdown-preview", "case-converter"],
+
+  // numbers cluster: both pages were unreachable from any other tool page
+  "number-to-words": ["roman-numerals", "word-counter", "text-to-hex", "text-to-binary"],
+  "roman-numerals": ["number-to-words", "word-counter", "text-to-binary"],
+
+  // markdown cluster: html-to-markdown and strip-markdown had no related links at all
+  "markdown-to-html": ["markdown-preview", "markdown-table-generator", "html-to-markdown", "strip-markdown"],
+  "html-to-markdown": ["markdown-to-html", "strip-markdown", "markdown-preview"],
+  "strip-markdown": ["markdown-preview", "html-to-markdown", "word-counter"],
 
   "hash-generator": ["password-generator", "uuid-generator", "aes-encrypt-decrypt", "jwt-debugger"],
   "uuid-generator": ["hash-generator", "password-generator", "semver-compare"],
