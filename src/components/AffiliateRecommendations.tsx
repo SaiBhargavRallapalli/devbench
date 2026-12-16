@@ -55,7 +55,11 @@ export default function AffiliateRecommendations({
       </h2>
       <p className="mt-1 text-xs text-muted-foreground">{AFFILIATE_DISCLOSURE}</p>
 
-      <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <ul
+        className={`mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2${
+          programs.length > 2 ? " lg:grid-cols-3" : ""
+        }`}
+      >
         {programs.map((program) => {
           const meta = CATEGORY_META[program.category];
           const Icon = meta.icon;
