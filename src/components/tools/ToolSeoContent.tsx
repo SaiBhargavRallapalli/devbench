@@ -1046,37 +1046,39 @@ function MarkdownToHtmlContent() {
     <Section>
       <h2 className={h2}>Markdown to HTML conversion</h2>
       <p className={prose}>
-        This tool converts <strong>Markdown</strong> syntax to clean HTML using
-        GitHub Flavored Markdown (GFM) — the same dialect used by GitHub README
-        files, issues, and pull request descriptions. GFM extends standard
-        CommonMark with tables, task lists, strikethrough, and fenced code
-        blocks with syntax highlighting hints.
+        This tool converts <strong>Markdown</strong> syntax to clean HTML in your
+        browser: headings, bold, italic, inline code, links and bullet lists. It
+        does not convert the GitHub Flavored Markdown block extensions, so table
+        syntax, task lists, strikethrough, fenced code blocks and bare URLs come
+        through as plain text. Check those by eye in the renderer you paste into
+        before you ship it.
       </p>
 
-      <h2 className={h2}>GFM extensions over standard Markdown</h2>
+      <h2 className={h2}>What the converter handles</h2>
       <ul className={ul}>
         <li>
-          <strong>Tables</strong> — pipe-separated columns with alignment
-          markers in the header separator row
+          <strong>Headings</strong> — <code className="font-mono text-xs">#</code>,{" "}
+          <code className="font-mono text-xs">##</code> and{" "}
+          <code className="font-mono text-xs">###</code> become h1, h2 and h3
         </li>
         <li>
-          <strong>Task lists</strong> —{" "}
-          <code className="font-mono text-xs">- [x] done</code> and{" "}
-          <code className="font-mono text-xs">- [ ] todo</code> render as
-          checkboxes
+          <strong>Emphasis</strong> — <code className="font-mono text-xs">**bold**</code>{" "}
+          becomes <strong>strong</strong> and{" "}
+          <code className="font-mono text-xs">*italic*</code> becomes <em>em</em>
         </li>
         <li>
-          <strong>Strikethrough</strong> —{" "}
-          <code className="font-mono text-xs">~~text~~</code> renders as{" "}
-          <s>text</s>
+          <strong>Inline code</strong> — single backticks become a{" "}
+          <code className="font-mono text-xs">code</code> element
         </li>
         <li>
-          <strong>Fenced code blocks</strong> — triple backticks with optional
-          language identifier for syntax highlighting
+          <strong>Links</strong> —{" "}
+          <code className="font-mono text-xs">[text](url)</code> becomes an anchor
+          with target and rel already set
         </li>
         <li>
-          <strong>Autolinks</strong> — bare URLs are automatically converted to
-          clickable links
+          <strong>Lists</strong> — lines starting with{" "}
+          <code className="font-mono text-xs">- </code> become list items in an
+          unordered list
         </li>
       </ul>
 

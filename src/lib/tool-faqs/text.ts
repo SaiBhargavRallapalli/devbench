@@ -89,7 +89,7 @@ export const faqsText: Record<string, Faq[]> = {
   "markdown-to-html": [
     { q: "What is GitHub Flavored Markdown (GFM)?", a: "GFM is GitHub's extension of the original Markdown specification. It adds tables (| col1 | col2 |), task lists (- [x] done), fenced code blocks with syntax highlighting hints (```js), strikethrough (~~text~~), and auto-linked URLs. Most modern Markdown tools support GFM." },
     { q: "Can I use the HTML output directly in a web page?", a: "Yes. Copy the HTML output and paste it inside a <body> or a container div. You will need to add your own CSS for styling — the raw HTML output has semantic tags (h1, p, ul, pre, code) but no inline styles." },
-    { q: "How do I add a table in Markdown?", a: "Use pipe characters and dashes: | Header 1 | Header 2 | followed by | --- | --- | and then data rows. Alignment can be specified with colons: | :left | center: | :right: |." },
+    { q: "How do I add a table in Markdown?", a: "Use pipe characters and dashes: | Header 1 | Header 2 | followed by | --- | --- | and then data rows. Alignment can be specified with colons: | :left | center: | :right: |. This converter does not turn table syntax into a table yet: the lines come through as plain text inside a paragraph." },
     { q: "Is my Markdown safe here?", a: "Yes. Rendering runs in your browser. Nothing is sent to a server." },
   ],
 
