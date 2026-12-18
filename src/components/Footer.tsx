@@ -73,11 +73,8 @@ export default function Footer() {
               <span className="text-[9px] font-bold bg-accent text-accent-foreground px-1.5 py-0.5 rounded-full uppercase tracking-wide">New</span>
             </a>
             {[
-              { name: "Bank Tools", href: "https://bank.devbench.co.in", initial: "B", color: "bg-emerald-500" },
-              { name: "Form 16", href: "https://form16.devbench.co.in", initial: "F", color: "bg-orange-500" },
               { name: "ITR Helper", href: "https://itr.devbench.co.in", initial: "I", color: "bg-blue-500" },
               { name: "Resume", href: "https://resume.devbench.co.in", initial: "R", color: "bg-purple-500" },
-              { name: "Receipts", href: "https://receipts.devbench.co.in", initial: "Rc", color: "bg-rose-600" },
             ].map((app) => (
               <a
                 key={app.href}
