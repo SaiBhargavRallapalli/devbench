@@ -32,7 +32,10 @@ const CSP = [
   // edge, not present in source — without this origin the console logs a CSP error.
   "connect-src 'self' https://cdn.jsdelivr.net https://esm.sh https://pypi.org https://files.pythonhosted.org https://*.google.com https://*.google https://*.googletagmanager.com https://*.doubleclick.net https://*.googlesyndication.com https://va.vercel-scripts.com https://*.vercel-insights.com https://fundingchoicesmessages.google.com https://cloudflare-dns.com https://speed.cloudflare.com https://ipapi.co https://api.ipify.org https://registry.npmjs.org https://api.npmjs.org https://api.frankfurter.app https://api.wikimedia.org https://static.cloudflareinsights.com ws: wss:",
   "worker-src 'self' blob: https://cdn.jsdelivr.net",
-  "frame-src 'self' https://www.googletagmanager.com https://*.doubleclick.net https://*.google.com https://*.google https://googleads.g.doubleclick.net https://fundingchoicesmessages.google.com",
+  // https://www.instagram.com — the frame <InstagramEmbed> mounts on click
+  // (src/components/InstagramEmbed.tsx). One named origin, no wildcard; the
+  // iframe loads no script from Instagram and cannot read our DOM or cookies.
+  "frame-src 'self' https://www.googletagmanager.com https://*.doubleclick.net https://*.google.com https://*.google https://googleads.g.doubleclick.net https://fundingchoicesmessages.google.com https://www.instagram.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self' mailto:",
