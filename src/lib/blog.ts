@@ -14,6 +14,22 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "google-sheets-habit-tracker",
+    title: "A habit tracker you'll still be using in March",
+    date: "2026-12-22",
+    excerpt:
+      "Build a habit tracker in Google Sheets in the order that works: a Habits tab, one month tab copied twelve times, then a dashboard. One tick a day, no app.",
+    tags: ["productivity", "reference", "sheets"],
+    readMinutes: 7,
+    relatedToolSlug: "date-calculator",
+    relatedToolLabel: "Date Calculator",
+    relatedToolHref: "/date-calculator",
+    relatedBlogSlugs: [
+      "add-subtract-days-from-date",
+      "timezones-dst-for-developers",
+    ],
+  },
+  {
     slug: "merge-images-side-by-side",
     title: "How to Merge Images Side by Side, Stacked, or in a Grid",
     date: "2026-12-06",
