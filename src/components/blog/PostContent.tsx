@@ -5717,15 +5717,15 @@ function GoogleSheetsHabitTracker() {
       </pre>
 
       <p className={prose}>
-        Weekly percentage, in AH6, then drag across to AL6:
+        Weekly percentages: paste these five lines into AH6:AL6, one per cell (AH6 through AL6), then fill each column down. Do not drag the first formula across: its columns are fixed.
       </p>
 
       <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">
-        <code>{"=IF($A6=\"\",\"\",IFERROR(COUNTIF($B6:$H6,TRUE)/COUNT($B$5:$H$5),\"\"))"}</code>
+        <code>{"=IF($A6=\"\",\"\",IFERROR(COUNTIF($B6:$H6,TRUE)/COUNT($B$5:$H$5),\"\"))\n=IF($A6=\"\",\"\",IFERROR(COUNTIF($I6:$O6,TRUE)/COUNT($I$5:$O$5),\"\"))\n=IF($A6=\"\",\"\",IFERROR(COUNTIF($P6:$V6,TRUE)/COUNT($P$5:$V$5),\"\"))\n=IF($A6=\"\",\"\",IFERROR(COUNTIF($W6:$AC6,TRUE)/COUNT($W$5:$AC$5),\"\"))\n=IF($A6=\"\",\"\",IFERROR(COUNTIF($AD6:$AF6,TRUE)/COUNT($AD$5:$AF$5),\"\"))"}</code>
       </pre>
 
       <p className={prose}>
-        The divisor is the count of real days in that week, not 7. <Link href="/tools/week-number-calculator" className="text-accent hover:underline">The last week of February</Link> has fewer than seven days, and a fixed 7 would report a miss you didn&apos;t have.
+        These are groups of days 1–7, 8–14, 15–21, 22–28 and 29–31, not <Link href="/tools/week-number-calculator" className="text-accent hover:underline">calendar weeks</Link>. Each divisor counts only actual days in its group. Leave the checkboxes after the last day of shorter months untouched. In a 28-day February, the fifth group is blank; in a 30-day month it divides by two.
       </p>
 
       <p className={prose}>
@@ -5781,7 +5781,7 @@ function GoogleSheetsHabitTracker() {
       </p>
 
       <p className={prose}>
-        Best streak: <code className={code}>{"=MAX($B$31:$AF$31)"}</code>
+        Best streak, in N3: <code className={code}>{"=MAX($B$31:$AF$31)"}</code>
       </p>
 
       <p className={prose}>
@@ -5809,7 +5809,7 @@ function GoogleSheetsHabitTracker() {
       </p>
 
       <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">
-        <code>{"=SUM('January 2027'!$AG$6:$AG$20,'February 2027'!$AG$6:$AG$20,...)"}</code>
+        <code>{"=SUM('January 2027'!$AG$6:$AG$20,'February 2027'!$AG$6:$AG$20,'March 2027'!$AG$6:$AG$20,'April 2027'!$AG$6:$AG$20,'May 2027'!$AG$6:$AG$20,'June 2027'!$AG$6:$AG$20,'July 2027'!$AG$6:$AG$20,'August 2027'!$AG$6:$AG$20,'September 2027'!$AG$6:$AG$20,'October 2027'!$AG$6:$AG$20,'November 2027'!$AG$6:$AG$20,'December 2027'!$AG$6:$AG$20)"}</code>
       </pre>
 
       <p className={prose}>
@@ -5821,25 +5821,29 @@ function GoogleSheetsHabitTracker() {
       </p>
 
       <p className={prose}>
-        Best streak of the year: <code className={code}>{"=MAX(...)"}</code> over the twelve months&apos; best-streak cells.
+        Best streak: the highest within-month streak of the year. A streak that spans two tabs is not joined here.
       </p>
+
+      <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">
+        <code>{"=MAX('January 2027'!$N$3,'February 2027'!$N$3,'March 2027'!$N$3,'April 2027'!$N$3,'May 2027'!$N$3,'June 2027'!$N$3,'July 2027'!$N$3,'August 2027'!$N$3,'September 2027'!$N$3,'October 2027'!$N$3,'November 2027'!$N$3,'December 2027'!$N$3)"}</code>
+      </pre>
 
       <h3 className={h3}>The year at a glance</h3>
 
       <p className={prose}>
-        One row per habit, one column per month, each cell pulling that habit&apos;s month percentage out of that month&apos;s tab:
+        One row per habit and one column per month. In B9, use this January formula and fill down. For February through December, change the tab name in each column&apos;s first formula before filling down:
       </p>
 
       <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">
-        <code>{"=IF($A9=\"\",\"\",'January 2027'!$AM$6)"}</code>
+        <code>{"=IF($A9=\"\",\"\",'January 2027'!$AM6)"}</code>
       </pre>
 
       <p className={prose}>
-        Then the Year % column: that habit&apos;s ticks across twelve months, divided by 365.
+        In N9, calculate Year % as that habit&apos;s ticks across twelve months divided by 365, then fill down. Use 366 in a leap year. These examples assume your tab names are January 2027 through December 2027.
       </p>
 
       <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">
-        <code>{"=IFERROR(SUM('January 2027'!AG6,'February 2027'!AG6,...)/365,\"\")"}</code>
+        <code>{"=IF($A9=\"\",\"\",IFERROR(SUM('January 2027'!AG6,'February 2027'!AG6,'March 2027'!AG6,'April 2027'!AG6,'May 2027'!AG6,'June 2027'!AG6,'July 2027'!AG6,'August 2027'!AG6,'September 2027'!AG6,'October 2027'!AG6,'November 2027'!AG6,'December 2027'!AG6)/365,\"\"))"}</code>
       </pre>
 
       <p className={prose}>
