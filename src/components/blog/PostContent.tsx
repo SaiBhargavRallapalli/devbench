@@ -5583,6 +5583,334 @@ function MergeImagesSideBySide() {
   );
 }
 
+function GoogleSheetsHabitTracker() {
+  return (
+    <div className="space-y-4">
+      <p className={prose}>
+        Most habit apps die in week three.
+      </p>
+
+      <p className={prose}>
+        Not because you stopped caring. Because opening an app is a decision, and you make it at 11pm when you&apos;re already tired. A spreadsheet you already have open makes it a click.
+      </p>
+
+      <p className={prose}>
+        I wanted three things: no account, no notifications, no subscription. One action per day. So I built the whole thing in Google Sheets, with one rule that keeps it alive: a single tick has to move everything else by itself.
+      </p>
+
+      <p className={prose}>
+        Here is the build, in the order that works.
+      </p>
+
+      <h2 className={h2}>Why a checkbox and not an X</h2>
+
+      <p className={prose}>
+        Select the grid, then Insert &gt; Checkbox. A ticked box holds TRUE. An empty box holds FALSE.
+      </p>
+
+      <p className={prose}>
+        That matters because a real TRUE is countable. <code className={code}>{"COUNTIF(B6:AF6,TRUE)"}</code> gives you the number of days. An X you type by hand can be x, X, ✓, or a space with a letter in it, and every one of those breaks the count without telling you. A checkbox can&apos;t be typed wrong.
+      </p>
+
+      <h2 className={h2}>The build order</h2>
+
+      <p className={prose}>
+        Habits tab first. One month tab second. Copy it eleven times. Dashboard last.
+      </p>
+
+      <p className={prose}>
+        Build the dashboard first and you&apos;ll write every formula twelve times, then rewrite all of them.
+      </p>
+
+      <h2 className={h2}>Step 1: the Habits tab</h2>
+
+      <p className={prose}>
+        Three columns: the habit, an emoji, and one line on why it matters.
+      </p>
+
+      <table className={table}>
+        <thead>
+          <tr>
+            <th className={th}>HABIT</th>
+            <th className={th}>EMOJI</th>
+            <th className={th}>WHY IT MATTERS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td className={td}>Read 10 pages</td><td className={td}>📖</td><td className={td}>It&apos;s the one thing that slows the day down</td></tr>
+          <tr><td className={td}>Stretch for 5 minutes</td><td className={td}>🧘</td><td className={td}>My back decides how the week goes</td></tr>
+          <tr><td className={td}>Practise guitar</td><td className={td}>🎸</td><td className={td}>I want to be able to play one song properly</td></tr>
+          <tr><td className={td}>No screens after 10</td><td className={td}>📵</td><td className={td}>Sleep is the habit under every other habit</td></tr>
+        </tbody>
+      </table>
+
+      <p className={prose}>
+        The reason column isn&apos;t decoration. In week three you will look at a habit and not remember why you wanted it. One line fixes that.
+      </p>
+
+      <p className={prose}>
+        Use 15 rows. Name the first 12 and leave three blank at the bottom, so a new habit is a typed name instead of a rebuild.
+      </p>
+
+      <p className={prose}>
+        This tab is the only place a habit gets named. Every month reads from here, so changing &quot;Stretch&quot; to &quot;Stretch for 5 minutes&quot; updates twelve tabs at once.
+      </p>
+
+      <h2 className={h2}>Step 2: one month tab, the skeleton</h2>
+
+      <p className={prose}>
+        Put the <Link href="/date-calculator" className="text-accent hover:underline">first of the month</Link> in B2 as a real date, not text. Everything else on the tab points at it.
+      </p>
+
+      <p className={prose}>
+        Row 4, weekday letters. In B4, then drag right:
+      </p>
+
+      <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">
+        <code>{"=IF(B$5=\"\",\"\",TEXT($B$2+B$5-1,\"ddd\"))"}</code>
+      </pre>
+
+      <p className={prose}>
+        Row 5, day numbers. In B5, then drag right across 31 columns:
+      </p>
+
+      <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">
+        <code>{"=IF(COLUMN()-1<=DAY(EOMONTH($B$2,0)),COLUMN()-1,\"\")"}</code>
+      </pre>
+
+      <p className={prose}>
+        <code className={code}>{"COLUMN()-1"}</code> gives 1 in column B, 2 in C, and so on, so one formula covers the whole month. <code className={code}>{"EOMONTH($B$2,0)"}</code> returns the last day of that month, so February stops at 28 or 29 and the rest of the row stays empty. That&apos;s what lets one tab be copied twelve times without editing it.
+      </p>
+
+      <p className={prose}>
+        Rows 6 to 20, the habits. In A6, then drag down:
+      </p>
+
+      <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">
+        <code>{"=IF(Habits!$A5=\"\",\"\",TRIM(Habits!$B5&\" \"&Habits!$A5))"}</code>
+      </pre>
+
+      <p className={prose}>
+        That pulls the emoji and the name from the Habits tab, and leaves the row empty where there&apos;s no habit. Blank rows cost nothing.
+      </p>
+
+      <p className={prose}>
+        Select B6:AF20 and Insert &gt; Checkbox. That&apos;s the grid you&apos;ll use every day.
+      </p>
+
+      <p className={prose}>
+        Row 21, the mood row. Select it, then Data &gt; Data validation &gt; Dropdown, and add a handful of emojis as the options. A dropdown and not free text, so nothing but an emoji can land in it.
+      </p>
+
+      <h2 className={h2}>Step 3: the formulas that make one tick move everything</h2>
+
+      <p className={prose}>
+        To the right of the grid, one block per habit row.
+      </p>
+
+      <p className={prose}>
+        Days ticked, in AG6:
+      </p>
+
+      <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">
+        <code>{"=IF($A6=\"\",\"\",COUNTIF($B6:$AF6,TRUE))"}</code>
+      </pre>
+
+      <p className={prose}>
+        Weekly percentage, in AH6, then drag across to AL6:
+      </p>
+
+      <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">
+        <code>{"=IF($A6=\"\",\"\",IFERROR(COUNTIF($B6:$H6,TRUE)/COUNT($B$5:$H$5),\"\"))"}</code>
+      </pre>
+
+      <p className={prose}>
+        The divisor is the count of real days in that week, not 7. <Link href="/tools/week-number-calculator" className="text-accent hover:underline">The last week of February</Link> has fewer than seven days, and a fixed 7 would report a miss you didn&apos;t have.
+      </p>
+
+      <p className={prose}>
+        Month percentage, in AM6:
+      </p>
+
+      <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">
+        <code>{"=IF($A6=\"\",\"\",IFERROR(COUNTIF($B6:$AF6,TRUE)/COUNT($B$5:$AF$5),\"\"))"}</code>
+      </pre>
+
+      <p className={prose}>
+        Longest streak in the month, in AN6:
+      </p>
+
+      <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">
+        <code>{"=MAX(SCAN(0,B6:AF6,LAMBDA(a,v,IF(v,a+1,0))))"}</code>
+      </pre>
+
+      <p className={prose}>
+        SCAN walks the row and keeps a running count, restarting at zero on every empty box. MAX takes the longest run it saw. This needs a Sheets with LAMBDA functions, which any current version has.
+      </p>
+
+      <p className={prose}>
+        <Link href="/tools/percentage-calc" className="text-accent hover:underline">Month completion</Link>, near the top of the tab:
+      </p>
+
+      <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">
+        <code>{"=IFERROR(COUNTIF($B$6:$AF$20,TRUE)/(COUNT($B$5:$AF$5)*COUNTIF($A$6:$A$20,\"?*\")),0)"}</code>
+      </pre>
+
+      <p className={prose}>
+        The denominator is the real days in the month times the number of named habits. <code className={code}>{"COUNTIF($A$6:$A$20,\"?*\")"}</code> counts only cells with at least one character in them, so the three spare rows don&apos;t drag the percentage down.
+      </p>
+
+      <p className={prose}>
+        Two helper rows below the mood row, out of the way:
+      </p>
+
+      <p className={prose}>
+        Row 30, ticks per day: <code className={code}>{"=COUNTIF(B$6:B$20,TRUE)"}</code>
+      </p>
+
+      <p className={prose}>
+        Row 31, days in a row with anything ticked: <code className={code}>{"=IF(B30>0,1,0)"}</code>, then from C31 onwards <code className={code}>{"=IF(C30>0,B31+1,0)"}</code>
+      </p>
+
+      <p className={prose}>
+        Back at the top of the tab:
+      </p>
+
+      <p className={prose}>
+        Days logged: <code className={code}>{"=COUNTIF($B$30:$AF$30,\">0\")"}</code>
+      </p>
+
+      <p className={prose}>
+        Best streak: <code className={code}>{"=MAX($B$31:$AF$31)"}</code>
+      </p>
+
+      <p className={prose}>
+        Two streaks on purpose. The per-habit one tells you which habit is holding. The all-habits one tells you whether the whole system is still alive.
+      </p>
+
+      <h2 className={h2}>Step 4: twelve months</h2>
+
+      <p className={prose}>
+        Right-click the tab, Duplicate, rename. Change B2 to the first of the new month. The formulas and the checkbox grid come with it and nothing else needs touching.
+      </p>
+
+      <p className={prose}>
+        Do all twelve before you start ticking. Copying a month you&apos;ve never used is the cheapest way to find the one formula that was quietly hardcoded.
+      </p>
+
+      <h2 className={h2}>Step 5: the dashboard</h2>
+
+      <p className={prose}>
+        Four cells at the top first.
+      </p>
+
+      <p className={prose}>
+        Ticks for the year: sum the days-ticked column from all twelve months.
+      </p>
+
+      <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">
+        <code>{"=SUM('January 2027'!$AG$6:$AG$20,'February 2027'!$AG$6:$AG$20,...)"}</code>
+      </pre>
+
+      <p className={prose}>
+        Habits: <code className={code}>{"=COUNTIF(Habits!$A$5:$A$19,\"?*\")"}</code>
+      </p>
+
+      <p className={prose}>
+        Year completion: <code className={code}>{"=IFERROR(D5/(365*J5),0)"}</code>, with the ticks in D5 and the habit count in J5. Use 366 in a leap year.
+      </p>
+
+      <p className={prose}>
+        Best streak of the year: <code className={code}>{"=MAX(...)"}</code> over the twelve months&apos; best-streak cells.
+      </p>
+
+      <h3 className={h3}>The year at a glance</h3>
+
+      <p className={prose}>
+        One row per habit, one column per month, each cell pulling that habit&apos;s month percentage out of that month&apos;s tab:
+      </p>
+
+      <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">
+        <code>{"=IF($A9=\"\",\"\",'January 2027'!$AM$6)"}</code>
+      </pre>
+
+      <p className={prose}>
+        Then the Year % column: that habit&apos;s ticks across twelve months, divided by 365.
+      </p>
+
+      <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">
+        <code>{"=IFERROR(SUM('January 2027'!AG6,'February 2027'!AG6,...)/365,\"\")"}</code>
+      </pre>
+
+      <p className={prose}>
+        Select the twelve month columns, B to M, and use Format &gt; Conditional formatting &gt; Color scale. A habit that&apos;s slipping turns pale long before the number means anything to you.
+      </p>
+
+      <h3 className={h3}>The growth column</h3>
+
+      <pre className="bg-muted rounded-lg px-4 py-3 text-xs font-mono overflow-x-auto my-3">
+        <code>{"=IF($A9=\"\",\"\",IF($N9=0,\"·\",IF($N9<0.34,\"🌱\",IF($N9<0.67,\"🌿\",\"🌳\"))))"}</code>
+      </pre>
+
+      <p className={prose}>
+        Put Year % in column N. This reads the same number a second way. You skim a percentage. You notice a seedling.
+      </p>
+
+      <h3 className={h3}>Two charts</h3>
+
+      <p className={prose}>
+        Insert &gt; Chart on the month percentages, as a column chart. Insert &gt; Chart on the habit Year % column, as a bar chart. Two is enough: one answers &quot;is this year working&quot;, the other answers &quot;which habit isn&apos;t&quot;.
+      </p>
+
+      <h3 className={h3}>The mood overview</h3>
+
+      <p className={prose}>
+        One row per month, each cell pulling that day&apos;s emoji out of the month tab. Read down a column and you see a week. Read across and you see the year.
+      </p>
+
+      <h2 className={h2}>The things that make it survive week three</h2>
+
+      <p className={prose}>
+        <strong className="text-foreground">One action per day.</strong> If a tick needs a second click, it stops happening.
+      </p>
+
+      <p className={prose}>
+        <strong className="text-foreground">Weekly percentages.</strong> A monthly total hides a lost week. The weekly number is the one that catches you on a Thursday.
+      </p>
+
+      <p className={prose}>
+        <strong className="text-foreground">The mood row.</strong> Two seconds a day, and it explains the empty weeks later. A bad week with three low emojis is information. A bad week with nothing in it is a mystery.
+      </p>
+
+      <p className={prose}>
+        <strong className="text-foreground">Freeze the name column and the header rows.</strong> View &gt; Freeze. You&apos;ll be scrolling right by February.
+      </p>
+
+      <p className={prose}>
+        <strong className="text-foreground">Protect the formula ranges.</strong> Data &gt; Protect sheets and ranges on the percentage and streak columns. One stray keystroke otherwise wipes a column, and you won&apos;t notice until the numbers look odd.
+      </p>
+
+      <p className={prose}>
+        <strong className="text-foreground">Test it before you trust it.</strong> Tick five boxes in a row and watch what moves: days, week, month, streak, dashboard, chart. If one of them doesn&apos;t move, fix it now. Debugging this in January with an empty sheet takes ten minutes. Debugging it in June with five months of data takes an evening.
+      </p>
+
+      <p className={prose}>
+        <strong className="text-foreground">Don&apos;t add a 16th habit in February.</strong> Fill one of the three blank rows you left. A row inserted in the middle arrives without the checkboxes and the formulas, and every range around it shifts.
+      </p>
+
+      <h2 className={h2}>What it actually costs</h2>
+
+      <p className={prose}>
+        A tick a day, and a look on Sunday.
+      </p>
+
+      <p className={prose}>
+        The sheet won&apos;t make you consistent. It just makes one day&apos;s answer a single click, and refuses to forget the days you&apos;d rather it did.
+      </p>
+    </div>
+  );
+}
+
 export const POST_CONTENT: Record<string, React.ReactNode> = {
   "merge-images-side-by-side": <MergeImagesSideBySide />,
   "add-subtract-days-from-date": <AddSubtractDaysFromDate />,
@@ -5638,4 +5966,5 @@ export const POST_CONTENT: Record<string, React.ReactNode> = {
   "remove-page-from-pdf": <RemovePageFromPdf />,
   "split-pdf-document": <SplitPdfDocument />,
   "timezones-dst-for-developers": <TimezonesDstForDevelopers />,
+  "google-sheets-habit-tracker": <GoogleSheetsHabitTracker />,
 };
