@@ -73,6 +73,7 @@ export default function Footer() {
               <span className="text-[9px] font-bold bg-accent text-accent-foreground px-1.5 py-0.5 rounded-full uppercase tracking-wide">New</span>
             </a>
             {[
+              { name: "Sift", href: "https://sift.devbench.co.in", initial: "S", color: "bg-teal-500", title: "Sift - one idea at a time" },
               { name: "Bank Tools", href: "https://bank.devbench.co.in", initial: "B", color: "bg-emerald-500" },
               { name: "Form 16", href: "https://form16.devbench.co.in", initial: "F", color: "bg-orange-500" },
               { name: "ITR Helper", href: "https://itr.devbench.co.in", initial: "I", color: "bg-blue-500" },
@@ -84,6 +85,7 @@ export default function Footer() {
                 href={app.href}
                 target="_blank"
                 rel="noopener noreferrer"
+                title={"title" in app ? app.title : undefined}
                 className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-border bg-card text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
               >
                 <span className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded ${app.color} text-[9px] font-bold text-white`}>{app.initial}</span>
