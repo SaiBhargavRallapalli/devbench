@@ -12,6 +12,7 @@ import { useState, useEffect } from "react";
 
 const DEVBENCH_APPS = [
   { name: "Porthole", href: "https://porthole.devbench.co.in", initial: "P", color: "bg-indigo-500", featured: true },
+  { name: "Sift", href: "https://sift.devbench.co.in", initial: "S", color: "bg-teal-500" },
   { name: "Bank", href: "https://bank.devbench.co.in", initial: "B", color: "bg-emerald-500" },
   { name: "Form 16", href: "https://form16.devbench.co.in", initial: "F", color: "bg-orange-500" },
   { name: "ITR", href: "https://itr.devbench.co.in", initial: "I", color: "bg-blue-500" },
