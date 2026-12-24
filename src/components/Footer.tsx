@@ -151,6 +151,12 @@ export default function Footer() {
               Terms
             </Link>
             <Link
+              href="/privacy-policy"
+              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Privacy Policy
+            </Link>
+            <Link
               href="/disclosure"
               className="text-sm text-muted-foreground transition-colors hover:text-foreground"
             >

@@ -39,6 +39,7 @@ const WORKSPACE_ROUTES = [
   { path: "/about",            priority: 0.5,  freq: "yearly"  },
   { path: "/contact",          priority: 0.5,  freq: "yearly"  },
   { path: "/privacy",          priority: 0.4,  freq: "yearly"  },
+  { path: "/privacy-policy",   priority: 0.4,  freq: "yearly"  },
   { path: "/terms",            priority: 0.4,  freq: "yearly"  },
   { path: "/disclosure",       priority: 0.3,  freq: "yearly"  },
 ] as const;
