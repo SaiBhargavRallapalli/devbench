@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PrivacyRetentionFaq from "@/components/PrivacyRetentionFaq";
+import { SITE_PRIVACY_EMAIL } from "@/lib/site-config";
 
 export default function PrivacyPage() {
   return (
@@ -17,13 +18,42 @@ export default function PrivacyPage() {
           Back to home
         </Link>
         <h1 className="text-3xl font-bold tracking-tight">Privacy Policy</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Last updated: November 2026</p>
+        <p className="mt-2 text-sm text-muted-foreground">Last updated: December 2026</p>
         <div className="mt-6 space-y-6 text-muted-foreground leading-relaxed">
 
           <p>
-            This Privacy Policy explains how DevBench (devbench.co.in) collects, uses, and
-            protects information when you visit and use the site. By using DevBench, you agree
-            to the practices described below.
+            This policy covers the DevBench website (devbench.co.in) and the SheetsUI
+            Android app. Both are published by Sai Bhargav Rallapalli, an independent
+            developer. It explains what happens to your information when you use either
+            of them.
+          </p>
+
+          <h2 className="text-lg font-semibold text-foreground pt-2">The short version</h2>
+          <ul className="list-disc list-inside space-y-1.5 text-sm">
+            <li>
+              There are no accounts and no signup, and we do not ask for your name or
+              email address to use a tool.
+            </li>
+            <li>
+              Tools run in your browser. We do not receive or store what you paste or
+              open, apart from the few features that need the network, listed below.
+            </li>
+            <li>
+              We do not set tracking cookies of our own. Google AdSense sets its own
+              cookies, and only after you accept.
+            </li>
+            <li>The SheetsUI app keeps your sheets on your device.</li>
+            <li>We do not sell or rent personal data.</li>
+          </ul>
+
+          <h2 className="text-lg font-semibold text-foreground pt-2">
+            The SheetsUI Android app
+          </h2>
+          <p>
+            SheetsUI keeps the sheets you create and its own settings on your device.
+            There is no account to sign in to, and the sheets you make are not sent to
+            us. Removing the app removes its data from your device, apart from anything
+            your device backup keeps.
           </p>
 
           <h2 className="text-lg font-semibold text-foreground pt-2">1. Tool inputs and data processing</h2>
@@ -447,9 +477,16 @@ export default function PrivacyPage() {
           </p>
 
           <p className="pt-2">
-            Questions about this policy?{" "}
+            Questions about this policy or about your data:{" "}
+            <a
+              href={`mailto:${SITE_PRIVACY_EMAIL}`}
+              className="text-accent hover:underline"
+            >
+              {SITE_PRIVACY_EMAIL}
+            </a>
+            , or use the{" "}
             <Link href="/contact" className="text-accent hover:underline">
-              Reach out via the contact page
+              contact page
             </Link>
             .
           </p>

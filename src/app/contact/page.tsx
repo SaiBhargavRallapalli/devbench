@@ -260,7 +260,7 @@ export default function ContactPage() {
 
               <p className="text-xs text-muted-foreground">
                 By sending, you agree we may use your email only to reply. See{" "}
-                <Link href="/privacy" className="text-accent hover:underline">Privacy</Link>.
+                <Link href="/privacy-policy" className="text-accent hover:underline">Privacy</Link>.
               </p>
             </div>
 

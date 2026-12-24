@@ -104,7 +104,7 @@ export default function ConsentBanner() {
       <div className="mx-auto flex max-w-4xl flex-col gap-3 sm:flex-row sm:items-center">
         <p className="flex-1 text-sm text-muted-foreground">
           We use cookies for ads and analytics to keep DevBench free. See our{" "}
-          <Link href="/privacy" className="underline hover:text-foreground">
+          <Link href="/privacy-policy" className="underline hover:text-foreground">
             Privacy Policy
           </Link>
           .

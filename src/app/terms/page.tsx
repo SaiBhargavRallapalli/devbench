@@ -81,7 +81,7 @@ export default function TermsPage() {
             Anything you paste into DevBench tools remains{" "}
             <strong className="text-foreground">yours</strong>. For client-side tools
             your input never reaches our servers (see section 1 of our{" "}
-            <Link href="/privacy" className="text-accent hover:underline">
+            <Link href="/privacy-policy" className="text-accent hover:underline">
               Privacy Policy
             </Link>
             ), and the results a tool produces — formatted text, generated files,
@@ -176,7 +176,7 @@ export default function TermsPage() {
           <h2 className="text-lg font-semibold text-foreground pt-2">9. Privacy</h2>
           <p>
             How we handle information is described in the{" "}
-            <Link href="/privacy" className="text-accent hover:underline">
+            <Link href="/privacy-policy" className="text-accent hover:underline">
               Privacy Policy
             </Link>
             , which forms part of these Terms.

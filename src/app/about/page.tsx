@@ -109,7 +109,7 @@ export default async function AboutPage() {
             If a workflow needs a network hop (CORS for the API Tester, go.dev for the Go
             playground, ephemeral notebook conversion), we document it plainly on the tool and
             in the{" "}
-            <Link href="/privacy" className="text-accent hover:underline">
+            <Link href="/privacy-policy" className="text-accent hover:underline">
               privacy policy
             </Link>
             .
@@ -124,7 +124,7 @@ export default async function AboutPage() {
             the JWTs, passwords, PDFs, or JSON you paste into tools. Tool inputs stay in your
             browser for client-side utilities. You can read the full advertising disclosure and
             opt-out links in our{" "}
-            <Link href="/privacy" className="text-accent hover:underline">
+            <Link href="/privacy-policy" className="text-accent hover:underline">
               privacy policy
             </Link>
             .

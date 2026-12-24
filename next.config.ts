@@ -139,6 +139,8 @@ const nextConfig: NextConfig = {
         destination: "https://www.devbench.co.in/:path*",
         permanent: true,
       },
+      // One canonical privacy policy: /privacy-policy. Old /privacy links keep working.
+      { source: "/privacy", destination: "/privacy-policy", permanent: true },
       // Workspace tools: keep /tools/[slug] URLs working via permanent redirects.
       // Keep in sync with TOOL_SLUG_TO_WORKSPACE in src/lib/devbench-workspaces.ts.
       { source: "/tools/json-formatter", destination: "/json", permanent: true },
