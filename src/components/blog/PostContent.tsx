@@ -4479,7 +4479,7 @@ function ChoosingPrivacyFirstOnlineDeveloperTools() {
         and image edits) run in your browser with Web Crypto, File APIs, and Web Workers. A
         small set of features use short-lived relays by design — API Tester, Webhook Simulator,
         Notebook → PDF, and the Go playground path to go.dev — and those are called out in the{" "}
-        <Link href="/privacy" className="text-accent hover:underline">
+        <Link href="/privacy-policy" className="text-accent hover:underline">
           privacy policy
         </Link>
         . Site analytics and AdSense fund hosting; they are not wired to receive tool payloads.

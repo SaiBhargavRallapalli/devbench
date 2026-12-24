@@ -139,7 +139,7 @@ export default function Footer() {
               Contact
             </Link>
             <Link
-              href="/privacy"
+              href="/privacy-policy"
               className="text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               Privacy
@@ -149,12 +149,6 @@ export default function Footer() {
               className="text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               Terms
-            </Link>
-            <Link
-              href="/privacy-policy"
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-            >
-              Privacy Policy
             </Link>
             <Link
               href="/disclosure"
@@ -199,7 +193,7 @@ export default function Footer() {
           </p>
           <p className="text-[11px] text-muted-foreground">
             Free forever ·{" "}
-            <Link href="/privacy" className="underline-offset-2 hover:underline">
+            <Link href="/privacy-policy" className="underline-offset-2 hover:underline">
               Supported by ads
             </Link>
             {" · "}no paywalls
