@@ -22,10 +22,14 @@ export default function PrivacyPage() {
         <div className="mt-6 space-y-6 text-muted-foreground leading-relaxed">
 
           <p>
-            This policy covers the DevBench website (devbench.co.in) and the SheetsUI
-            Android app. Both are published by Sai Bhargav Rallapalli, an independent
-            developer. It explains what happens to your information when you use either
-            of them.
+            This policy covers the DevBench website (devbench.co.in), published by Sai
+            Bhargav Rallapalli, an independent developer. It explains what happens to
+            your information when you use the site. The SheetsUI Android app is a
+            separate product with its own policy at{" "}
+            <Link href="/sheetsui-privacy" className="text-accent hover:underline">
+              /sheetsui-privacy
+            </Link>
+            .
           </p>
 
           <h2 className="text-lg font-semibold text-foreground pt-2">The short version</h2>
@@ -42,7 +46,6 @@ export default function PrivacyPage() {
               We do not set tracking cookies of our own. Google AdSense sets its own
               cookies, and only after you accept.
             </li>
-            <li>The SheetsUI app keeps your sheets on your device.</li>
             <li>We do not sell or rent personal data.</li>
           </ul>
 
@@ -50,10 +53,11 @@ export default function PrivacyPage() {
             The SheetsUI Android app
           </h2>
           <p>
-            SheetsUI keeps the sheets you create and its own settings on your device.
-            There is no account to sign in to, and the sheets you make are not sent to
-            us. Removing the app removes its data from your device, apart from anything
-            your device backup keeps.
+            The SheetsUI app is covered by its own policy, not this one: see the{" "}
+            <Link href="/sheetsui-privacy" className="text-accent hover:underline">
+              SheetsUI privacy policy
+            </Link>
+            . This page is about the website only.
           </p>
 
           <h2 className="text-lg font-semibold text-foreground pt-2">1. Tool inputs and data processing</h2>
