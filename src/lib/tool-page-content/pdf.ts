@@ -25,17 +25,17 @@ export const pageContentPdf: Record<string, ToolPageContent> = {
   },
 
   "split-pdf": {
-    title: "Split PDF Online Free — Extract Pages Instantly",
+    title: "Split PDF in Your Browser — No Upload, No Signup",
     metaDescription:
-      "Split a PDF into individual pages online — each page saved as a separate PDF in a ZIP. No upload, no signup, 100% client-side in your browser.",
+      "Split a PDF into single pages, each saved as its own PDF in a ZIP. Everything happens in your browser, so the file never leaves your machine: no upload, no signup.",
     openingParagraph:
       "Split PDF breaks a multi-page PDF into individual one-page PDF files, each packaged in a downloadable ZIP archive. Useful for extracting specific pages from contracts, reports, or scanned documents. All processing happens in your browser — your PDF is never sent to a server. Drop a PDF and download the split pages in seconds. Free, no account required.",
   },
 
   "organize-pdf": {
-    title: "Rearrange PDF Pages Free — Reorder & Organize PDF Online",
+    title: "Reorder PDF Pages — Your File Never Leaves Your Machine",
     metaDescription:
-      "Rearrange PDF pages free online — drag pages into a new order and download the reorganised PDF. Reorder and organize pages with no upload, no signup, 100% in your browser.",
+      "Drag pages into a new order and download the reorganised PDF. The file is opened and rewritten in your browser, so it never leaves your machine: no upload, no signup.",
     openingParagraph:
       "Organize PDF lets you drag and drop pages into any order and download the reorganised document. Load a PDF, see page thumbnails, drag to reorder, and export the new PDF. Useful for fixing scanned documents with out-of-order pages and reordering report sections. All processing runs in your browser with pdf-lib — nothing is ever uploaded.",
   },

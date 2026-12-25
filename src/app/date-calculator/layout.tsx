@@ -7,9 +7,9 @@ import { TOOL_FAQS } from "@/lib/tool-faqs";
 import { breadcrumbSchema } from "@/lib/breadcrumb-schema";
 import { webApplicationEnrichment } from "@/lib/web-application-schema";
 
-const title = "Date Calculator — Add Days, Months or Years to a Date";
+const title = "Date Calculator — Add Days, Months & Years, No Signup";
 const description =
-  "Add days, months or years to any date, or subtract them — calendar-safe date arithmetic with the weekday shown instantly. Free, no signup, runs in your browser.";
+  "Add or subtract days, months and years from any date and see the weekday instantly, with calendar-safe month arithmetic. It runs in your browser: nothing you type is uploaded, and there is no signup.";
 
 export const metadata: Metadata = {
   title,
