@@ -5,7 +5,7 @@ import { breadcrumbSchema } from "@/lib/breadcrumb-schema";
 
 const title = "SheetsUI Privacy Policy";
 const description =
-  "SheetsUI Android app privacy policy — data stays on your device, no account, what each permission is for, and how to get in touch.";
+  "SheetsUI Android privacy policy: Google sign-in; reads and writes your Sheets, Drive and Forms files; local cache and background sync; camera for barcode/OCR, mic for voice entry; no ads or analytics; how to delete your data.";
 
 export const metadata: Metadata = {
   title,

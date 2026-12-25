@@ -5,7 +5,7 @@ import { breadcrumbSchema } from "@/lib/breadcrumb-schema";
 
 const title = "Privacy Policy";
 const description =
-  "DevBench and SheetsUI privacy policy — no accounts, tools run in your browser, what Google AdSense cookies do, and where app data lives.";
+  "DevBench website privacy policy — no accounts, tools run in your browser, what Google AdSense cookies do, and where app data lives.";
 
 export const metadata: Metadata = {
   title,

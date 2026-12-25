@@ -25,7 +25,7 @@ export default function SheetsUiPrivacyPage() {
         </p>
         <div className="mt-6 space-y-6 text-muted-foreground leading-relaxed">
           <p>
-            SheetsUI is an Android app for updating Excel sheet data. It is
+            SheetsUI is an Android app for updating your spreadsheets. It is
             published by Sai Bhargav Rallapalli, an independent developer. This
             policy covers the app only. The DevBench website has its own policy
             at{" "}
@@ -39,76 +39,130 @@ export default function SheetsUiPrivacyPage() {
             The short version
           </h2>
           <ul className="list-disc list-inside space-y-1.5 text-sm">
-            <li>There is no account and no signup.</li>
+            <li>You sign in with a Google account to use the app.</li>
             <li>
-              The sheets you open or create stay on your device. We do not
-              receive them.
+              The app reads and writes your Google Sheets, Drive files and Forms
+              on your behalf, through Google&apos;s own APIs.
             </li>
-            <li>We do not sell or rent personal data.</li>
+            <li>
+              It keeps a copy of your spreadsheet data on your device so it
+              works offline, and syncs in the background.
+            </li>
+            <li>
+              We do not run a server that receives your data: Google&apos;s APIs
+              are the only destination.
+            </li>
+            <li>
+              No ads, no analytics, no crash reporting, no in-app purchases.
+            </li>
           </ul>
 
           <h2 className="text-lg font-semibold text-foreground pt-2">
-            1. What the app stores
+            1. Signing in
           </h2>
           <p>
-            SheetsUI keeps the sheets you open or create, and the app&apos;s own
-            settings, in the app&apos;s storage on your device. That data is not
-            uploaded to us, and we have no server that holds it. Removing the
-            app removes its data from your device, apart from anything your
-            device backup keeps.
-          </p>
-          <p>
-            If you open a file from another app or save an export, that copy
-            lives wherever you chose to put it, under that app&apos;s or your
-            own storage rules rather than ours.
+            SheetsUI uses Google Sign-In. You pick a Google account and grant
+            the app access; without that the app cannot do its job. Sign-in is
+            handled by Google, so the app never sees your Google password.
           </p>
 
           <h2 className="text-lg font-semibold text-foreground pt-2">
-            2. Permissions the app declares
+            2. What the app does with your Google data
           </h2>
           <p>
-            Android shows you these permissions, and you can refuse any of them;
-            the app just cannot use the feature that needs one if you do. Here
-            is what each is for:
+            With the access you grant, SheetsUI uses Google&apos;s Drive, Sheets
+            and Forms APIs to read the spreadsheets you open, write the changes
+            you make back to those files, and list the files you can choose
+            from. All of that happens between the app and Google. We do not
+            operate a server in between, and we do not receive copies of your
+            files or your account details.
+          </p>
+          <p>
+            SheetsUI&apos;s use of information received from Google APIs adheres
+            to the{" "}
+            <a
+              href="https://developers.google.com/terms/api-services-user-data-policy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-accent hover:underline"
+            >
+              Google API Services User Data Policy
+            </a>
+            , including the Limited Use requirements.
+          </p>
+
+          <h2 className="text-lg font-semibold text-foreground pt-2">
+            3. What is stored on your device
+          </h2>
+          <p>
+            The app keeps a local cache of your spreadsheet data and file
+            details in its own private storage, so it opens quickly and works
+            without a connection. It also keeps your app settings and which
+            account you signed in with. A background sync brings that cache up
+            to date when you are online.
+          </p>
+
+          <h2 className="text-lg font-semibold text-foreground pt-2">
+            4. What the app does not do
+          </h2>
+          <ul className="list-disc list-inside space-y-1.5 text-sm">
+            <li>No advertising, no analytics, no crash reporting.</li>
+            <li>No in-app purchases and no subscriptions.</li>
+            <li>
+              No selling or renting of personal data, and no server of ours
+              holding your spreadsheets.
+            </li>
+          </ul>
+
+          <h2 className="text-lg font-semibold text-foreground pt-2">
+            5. Permissions
+          </h2>
+          <p>
+            Android shows you these, and you can refuse any of them. The feature
+            that needs one stops working; the rest of the app keeps working.
           </p>
           <ul className="list-disc list-inside space-y-2 text-sm">
             <li>
-              <strong className="text-foreground">Camera</strong> — lets the app
-              take a photo when you choose to use the camera inside it. The
-              photo is handled on your device.
+              <strong className="text-foreground">Camera</strong> — scan a
+              barcode, or recognise text and put it into a cell.
             </li>
             <li>
-              <strong className="text-foreground">Microphone</strong> — lets the
-              app record audio when you choose to use a feature that needs it.
-              The recording is handled on your device.
+              <strong className="text-foreground">Microphone</strong> — the
+              &ldquo;Add via voice&rdquo; entry.
             </li>
             <li>
               <strong className="text-foreground">Files and storage</strong> —
-              lets the app open the spreadsheet files you pick and save the
-              files you export.
+              open the spreadsheet files you pick and save what you export.
             </li>
             <li>
               <strong className="text-foreground">Biometric unlock</strong> —
-              lets you lock the app behind your fingerprint or face. The check
-              is done by Android; the app is told only whether it succeeded, and
-              never sees your biometric data.
+              lock the app behind your fingerprint or face. Android does the
+              check and the app is told only whether it succeeded.
             </li>
           </ul>
-          <p>
-            Refusing a permission does not stop you using the rest of the app.
-          </p>
 
           <h2 className="text-lg font-semibold text-foreground pt-2">
-            3. What we do not do
+            6. Deleting your data
           </h2>
           <p>
-            We do not ask for your name, email address, or phone number to use
-            the app. We do not run a service that your sheets pass through. We
-            do not sell or rent personal data.
+            Sign out in the app to remove the signed-in account from the device.
+            Clear the app&apos;s data in Android settings, or uninstall the app,
+            to remove the local cache. To revoke the app&apos;s access to your
+            Google account, remove it at{" "}
+            <a
+              href="https://myaccount.google.com/permissions"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-accent hover:underline"
+            >
+              your Google account permissions
+            </a>
+            . Your spreadsheets stay in your Google account, and you delete
+            those in Drive or Sheets.
           </p>
 
           <h2 className="text-lg font-semibold text-foreground pt-2">
-            4. Children
+            7. Children
           </h2>
           <p>
             SheetsUI is not directed at children under 13, and we do not
@@ -116,16 +170,16 @@ export default function SheetsUiPrivacyPage() {
           </p>
 
           <h2 className="text-lg font-semibold text-foreground pt-2">
-            5. Changes to this policy
+            8. Changes to this policy
           </h2>
           <p>
             If this policy changes, the date at the top changes with it. If a
-            future version of the app starts sending data anywhere, this page
-            will say so before that version ships.
+            future version of the app starts collecting or sending anything new,
+            this page will say so before that version ships.
           </p>
 
           <h2 className="text-lg font-semibold text-foreground pt-2">
-            6. Contact
+            9. Contact
           </h2>
           <p>
             Questions about this policy or about the app:{" "}
